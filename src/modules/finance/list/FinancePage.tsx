@@ -54,12 +54,17 @@ export function FinancePage() {
 
   // Router 의 갱신은 지연될 수 있어(Transition) 연속 조작이 직전 변경을 덮어쓰지 않도록 최신 Query 를 직접 들고 있는다.
   const latest = useRef(sp);
+  const emitted = useRef(new Set<string>());
   useEffect(() => {
+    // 우리가 보낸 Query 가 뒤늦게 도착한 것이면 무시하고, 외부 변경(탭 이동 · 뒤로가기)일 때만 따라간다.
+    if (emitted.current.has(sp.toString())) return;
+    emitted.current.clear();
     latest.current = sp;
   }, [sp]);
   const update = useCallback(
     (patch: Partial<FinanceQuery>) => {
       latest.current = applyQuery(latest.current, patch);
+      emitted.current.add(latest.current.toString());
       setSp(latest.current, { replace: true });
     },
     [setSp],
@@ -116,6 +121,7 @@ export function FinancePage() {
             useSelectedTx.setState({ id: null });
             if (alive.current && latest.current.has('tx')) {
               latest.current = applyQuery(latest.current, { tx: null });
+              emitted.current.add(latest.current.toString());
               setSp(latest.current, { replace: true });
             }
           },
@@ -158,6 +164,10 @@ export function FinancePage() {
         </div>
       </header>
 
+      {error && !data ? (
+        <InlineError message="이번 달 요약을 불러오지 못했습니다." />
+      ) : (
+        <>
       <KpiCards loading={loading} income={totals.income} expense={totals.expense} budget={budget} monthLabel={`${Number(month.slice(5))}월`} />
       <CategorySummary
         loading={loading}
@@ -167,6 +177,8 @@ export function FinancePage() {
         showPct={!compact}
         monthLabel={`${Number(month.slice(5))}월`}
       />
+        </>
+      )}
 
       <section aria-label="거래내역" className="flex flex-col gap-3">
         <div className="flex flex-wrap items-baseline gap-x-3">

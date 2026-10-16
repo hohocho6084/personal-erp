@@ -64,12 +64,12 @@ export function TransactionDetail({ close }: { close: () => void }) {
           <Receipt receiptId={tx.receiptId} />
         </dd>
       </dl>
-      <div className="sticky bottom-0 flex justify-end gap-2 bg-canvas py-2">
+      <div className="sticky bottom-0 flex justify-start gap-2 bg-canvas py-2">
+        {/* 수정 Form 은 DEV-4-3 에서 연결한다 */}
+        <Button className="min-h-11 md:min-h-9">수정</Button>
         <Button variant="secondary" className="min-h-11 md:min-h-9" onClick={() => confirmDeleteTransaction({ tx, onDeleted: close })}>
           삭제
         </Button>
-        {/* 수정 Form 은 DEV-4-3 에서 연결한다 */}
-        <Button className="min-h-11 md:min-h-9">수정</Button>
       </div>
     </div>
   );

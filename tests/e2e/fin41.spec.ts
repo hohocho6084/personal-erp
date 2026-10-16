@@ -430,7 +430,7 @@ test.describe('@4-1 empty, loading, error', () => {
       history.pushState({}, '', '/finance');
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
-    await expect(page.getByRole('alert')).toContainText('거래를 불러오지 못했습니다.');
+    await expect(page.getByRole('alert').filter({ hasText: '거래를 불러오지 못했습니다.' })).toBeVisible();
     await page.evaluate(() => window.__myerp.fault.clear());
     await page.getByRole('button', { name: '다시 시도' }).click();
     await expect(page.getByTestId('kpi-skeleton')).toHaveCount(0);
@@ -568,5 +568,43 @@ test.describe('@4-1 a11y', () => {
     await open(page, '/finance', ['finance-budget-states'], '2026-03-20T09:00');
     await expect(kpi(page, 'remaining')).toContainText('⚠');
     await expect(kpi(page, 'remaining')).toContainText('92% 사용');
+  });
+});
+
+test.describe('@4-1 regression BUG-4-1-01..03', () => {
+  test('detail buttons order 수정 then 삭제 (BUG-4-1-01)', async ({ page }) => {
+    await open(page, '/finance');
+    await row(page, '스타벅스').click();
+    await expect(drawer(page).getByRole('button', { name: '삭제' })).toBeVisible();
+    const names = await drawer(page).locator('[data-testid="transaction-detail"] button').evaluateAll((els) =>
+      els.map((e) => ({ t: (e.textContent ?? '').trim(), x: e.getBoundingClientRect().x })).filter((b) => b.t === '수정' || b.t === '삭제'),
+    );
+    expect(names.map((n) => n.t)).toEqual(['수정', '삭제']);
+    expect(names[0].x).toBeLessThan(names[1].x);
+  });
+
+  test('read failure does not show fake KPI values (BUG-4-1-02)', async ({ page }) => {
+    await open(page, '/calendar');
+    await page.evaluate(() => window.__myerp.fault.set({ target: 'transactions.read', mode: 'fail' }));
+    await page.evaluate(() => {
+      history.pushState({}, '', '/finance');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await expect(page.getByText('이번 달 요약을 불러오지 못했습니다.')).toBeVisible();
+    await expect(page.locator('[data-kpi]')).toHaveCount(0);
+    await expect(page.getByText('이번 달 지출이 없습니다.')).toHaveCount(0);
+  });
+
+  test('back-to-back filter changes all land in URL (BUG-4-1-03)', async ({ page }) => {
+    for (let n = 0; n < 5; n++) {
+      await open(page, '/finance');
+      await expect(rows(page).first()).toBeVisible();
+      await page.getByRole('group', { name: '거래 유형' }).getByRole('button', { name: '지출' }).click();
+      await page.getByLabel('카테고리', { exact: true }).selectOption('cat_food');
+      await page.getByLabel('결제수단').selectOption('credit');
+      await expect(page).toHaveURL(/type=expense/);
+      await expect(page).toHaveURL(/category=cat_food/);
+      await expect(page).toHaveURL(/method=credit/);
+    }
   });
 });
