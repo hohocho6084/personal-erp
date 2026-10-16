@@ -24,7 +24,7 @@
 
 | DEV ID | Required | Scope | Status | Branch | Self Test Retry | QA Retry | Validation | QA | Commit | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|
-| DEV-G-01 | Yes | Scaffold · Token · App Shell · Overlay/Toast/Undo · DB Schema · Test Hook | SELF_TEST | feature/DEV-G-01-scaffold | 0/5 | 0/3 | - | - | - | - |
+| DEV-G-01 | Yes | Scaffold · Token · App Shell · Overlay/Toast/Undo · DB Schema · Test Hook | QA | feature/DEV-G-01-scaffold | 0/5 | 0/3 | PASS (check · e2e 30/30 · dist grep 0) | TESTING | 3bebc25 | - |
 | DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -96,6 +96,14 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 중간 — Overlay Stack/ReturnContext와 Non-modal Drawer의 Focus 규칙이 이후 모든 Unit의 기반. 도구 버전 호환(Node 20.18.1, TD-D03). Schema를 한 번에 확정해야 후속 Unit 충돌이 없다(Schema 변경 필요 시 dev-lead에 BLOCKED).
 - Evidence: (Command → Result → Reference)
+  - `npm install`(신규 clone) → EBADENGINE 0건 · `npm run check` PASS (typecheck · lint · vitest 19/19 · build) → 3bebc25
+  - `npx playwright test --grep "@G-01"` → 30 passed (3 Viewport × 10: Nav · Rail/BottomNav · 더보기 · Overlay 3종+Confirm 중첩 · Toast 5s · Font/Token/외부요청 0 · Dexie 재로드 · setNow/fault · weekStart 탭 동기 · axe Serious/Critical 0) → tests/e2e/g01.spec.ts
+  - `grep -r "__myerp\|MockProvider\|googleapis\|oauth\|installTestHooks" dist` → 0건 (AC18)
+  - Decision(L1): Node 20.18.1 engine-clean 위해 jsdom 26 · typescript-eslint 8.55.0로 고정 / Reason: jsdom 27 · tseslint 8.7x가 Node ≥20.19 요구 / Affected: package.json · package-lock.json
+  - Decision(L1): QA용 Test Hook에 overlay/toast/settings/writeTx/nowStr/dump 추가(DEV 전용) / Reason: 기능 화면 없는 Unit에서 Primitive 재현 / Affected: src/platform/testHooks.ts
+  - Decision(L1): Tablet Rail에서 연동 박스 미표시(AC25는 Desktop 기준) / Reason: AC01 Sidebar 하단 박스 = ≥1024, TD-A03 Rail은 아이콘만
+  - Known: `npm audit` dev 전용 vitest 3.x(tinypool) 취약 알림 3건 → Node 20.18.1에서 vitest 4 불가(TD-D03), 운영 번들 무관
+  - Environment: Install `npm install` · Dev `npm run dev` (http://localhost:5173, strictPort) · Test `npm run test` · E2E `npm run test:e2e`(최초 `npx playwright install chromium`) · Typecheck `npm run typecheck` · Lint `npm run lint` · Build `npm run build` · Preview `npm run preview` (4173) · Check `npm run check` · Required Local Service 없음
 
 ### DEV-2-1 — Calendar 월 뷰 · 일 뷰
 - Scope: `/calendar`(월 뷰) · `/calendar/day/:date`(일 뷰) 읽기 전용 화면과 Navigation, Year/Month Picker, Date Picker, 반복 일정 전개 엔진(`recurrence.ts`), Empty/Loading State, Mobile(Dot) 변형, 주 시작일 반영. 일정 생성/수정/삭제 UI는 DEV-2-3(이 Unit의 QA는 Seed로 데이터를 넣는다).
