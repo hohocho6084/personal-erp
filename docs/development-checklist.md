@@ -24,7 +24,7 @@
 
 | DEV ID | Required | Scope | Status | Branch | Self Test Retry | QA Retry | Validation | QA | Commit | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|
-| DEV-G-01 | Yes | Scaffold · Token · App Shell · Overlay/Toast/Undo · DB Schema · Test Hook | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-G-01 | Yes | Scaffold · Token · App Shell · Overlay/Toast/Undo · DB Schema · Test Hook | IN_PROGRESS | feature/DEV-G-01-scaffold | 0/5 | 0/3 | - | - | - | - |
 | DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | TODO | - | 0/5 | 0/3 | - | - | - | - |
