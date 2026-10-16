@@ -82,7 +82,9 @@ test.describe('@G-01 navigation', () => {
     await expect(page).toHaveURL(/localhost:5173\/$/);
     for (const r of ROUTES) {
       await page.goto(r);
-      await expect(page.getByTestId('route-placeholder')).toBeVisible();
+      // 캘린더(2-1 / 2-2)는 DEV-2-1에서 구현되어 placeholder 가 아니다.
+      if (r.startsWith('/calendar')) await expect(page.getByRole('region', { name: /월 뷰|일 뷰/ })).toBeVisible();
+      else await expect(page.getByTestId('route-placeholder')).toBeVisible();
     }
     await page.goto('/calendar/day/2026-09-01');
     await expect(page.getByRole('button', { name: /필터/ })).toHaveCount(0);

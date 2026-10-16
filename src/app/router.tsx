@@ -1,5 +1,7 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { AppShell } from './shell/AppShell';
+import { DayView } from '../modules/calendar/DayView';
+import { MonthView } from '../modules/calendar/MonthView';
 import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
 
 // Screen ID ↔ Route (TD §4). 구현 전 Unit은 RoutePlaceholder.
@@ -14,8 +16,8 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, ...page('대시보드', '1-1') },
       { path: 'search', ...page('통합 검색', '1-1-4') },
-      { path: 'calendar', ...page('캘린더', '2-1') },
-      { path: 'calendar/day/:date', ...page('캘린더 일 뷰', '2-2') },
+      { path: 'calendar', element: <MonthView />, handle: { title: '캘린더' } },
+      { path: 'calendar/day/:date', element: <DayView />, handle: { title: '캘린더 일 뷰' } },
       { path: 'mail', ...page('메일', '3-1') },
       {
         path: 'finance',

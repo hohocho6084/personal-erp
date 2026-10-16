@@ -25,7 +25,7 @@
 | DEV ID | Required | Scope | Status | Branch | Self Test Retry | QA Retry | Validation | QA | Commit | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|
 | DEV-G-01 | Yes | Scaffold · Token · App Shell · Overlay/Toast/Undo · DB Schema · Test Hook | DONE | feature/DEV-G-01-scaffold (merged, deleted) | 0/5 | 0/3 | PASS (check · e2e 30/30 · dist grep 0) | PASS 12/12 | bfe5ee4 (impl 3bebc25) | - |
-| DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | QA | feature/DEV-2-1-calendar | 3/5 | 0/3 | PASS (check · e2e @2-1 43 pass/2 skip · @G-01 30/30) | - | - | - |
 | DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -144,6 +144,18 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 중간 — 반복 전개/월 경계/말일 처리 버그, Day View 겹침 레이아웃. Domain Unit Test 우선.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → typecheck · lint · vitest 39/39(recurrence 단위 + calendar component 포함) · build PASS
+  - `npm run test:e2e -- --grep "@2-1"` → 43 passed / 2 skipped(Mobile 제외 항목: Preview·키보드) (3 Viewport) → tests/e2e/cal21.spec.ts
+  - `npm run test:e2e -- --grep "@G-01"` → 30 passed (calendar 라우트가 placeholder 아님으로 g01.spec 갱신)
+  - `grep -rl "__myerp\|calendar-basic\|seedFixture" dist` → 0건 (Fixture도 운영 번들 미포함)
+  - Self Test 실패 3회(원인: e2e 시계 초기화 순서 · 텍스트 중복 매칭 · gridcell role · 회색 날짜 대비 · Tailwind oklch) 모두 수정 후 PASS
+  - Seed Fixture(QA용): `await __myerp.seedFixture('calendar-basic' | 'calendar-recurring' | 'calendar-dense')` 후 `setNow('2026-09-16T09:30')`. 새로고침하면 시계가 초기화되므로 setNow 후에는 앱 내 이동(링크/pushState)으로 Route 이동
+  - Decision(L1): 일정 Preview/카드 클릭(→2-4), ＋/[+ 일정]/빈 시간대 클릭(→2-3)은 `src/modules/calendar/entry.ts requestAddEvent`(no-op)까지만 연결 / Reason: Form·Detail은 DEV-2-3 범위 / Affected: MonthView · DayView · entry.ts
+  - Decision(L1): Date Selector 열림 상태 Picker는 Desktop Popover · Mobile Sheet(overlay store 재사용), 일 뷰 Date Picker는 `src/ui/DatePicker.tsx` / Reason: CAL2 2-1·2-2 State, M
+  - Decision(L1): Day View 빈 시간대 = 06:00–24:00 사이 일정 없는 60분 이상 구간에 점선 블록, 종료 시간 없는 일정은 60분 높이, 최소 30분 / Reason: CAL2 빈 시간대·D2 / Affected: dayLayout.ts
+  - Decision(L1): Mobile 겹침 Stack은 클러스터 안에서 카드를 세로로 쌓음(최소 28px) / Reason: D3 / Affected: DayView.tsx
+  - Decision(L1): 주 시작일은 Settings Store(`weekStart`) 직접 구독 / Reason: SET1 G1, TD-A21
+  - Changed: domain/{dates,recurrence}.ts · platform/storage/repositories/events.ts · platform/{testFixtures,testHooks}.ts · modules/calendar/** · ui/DatePicker.tsx · app/router.tsx · tests/{unit/recurrence,component/calendar}.test.ts(x) · tests/e2e/{cal21,g01}.spec.ts
 
 ### DEV-2-3 — 일정 추가/수정 · 반복 설정 · 상세 · 삭제
 - Scope: 2-3 공용 Form(Modal ≥768 / Full-height Sheet ≤767), 2-3-1 반복 설정(Popover / Sheet), 2-4 상세, 2-4-1 삭제 확인(일반/반복 범위), Toast+Undo, Save Error. 월·일 뷰의 진입점(＋ · [+ 일정] · 빈 시간대 · 빈 월 CTA · Preview/카드 클릭) 연결. `openEventForm()` 공개 함수(Memo/QuickAdd/Dashboard가 사용).
