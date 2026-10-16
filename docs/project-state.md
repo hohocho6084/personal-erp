@@ -3,8 +3,8 @@
      Stage 6~8 동안 dev-lead가 Active Agent / Active Work Unit / Environment / Last Handoff를 갱신한다(Current Stage는 CEO만).
      다른 Agent는 이 파일을 수정하지 않고 결과를 반환한다. -->
 
-- Current Stage: 6 Technical Design (진입 대기 · dev-lead 미실행)
-- Stage Status: PENDING · Stage 5 SKIPPED 처리 완료 → 다음 = dev-lead Technical Design
+- Current Stage: 7 Implementation (진입 준비 완료 · fullstack-dev 미실행)
+- Stage Status: IMPLEMENTATION_READY · Stage 6 Close(25f69aa) · 다음 = DEV-G-01(Scaffold)부터 dev-lead Stage 7 루프
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
 - Active Agent: -
 - Active Work Unit: -
@@ -27,7 +27,7 @@
 | Mail | docs/wireframe/Personal ERP Mail v1 Wireframe.dc.html | CURRENT | Inbox Viewer 3-1 · 3-2 · E1–E22 · Gmail API = 후속 Integration (구현 범위 아님) |
 | Settings | docs/wireframe/Personal ERP Settings v1 Wireframe.dc.html | CURRENT | Global Settings 5-1 · 5-1-1 · 5-2 · 5-3 · ST1–ST8 |
 | IA | docs/wireframe/Personal ERP IA v5.dc.html | CURRENT | Structure / Navigation / Screen hierarchy / Canonical Screen ID / Cross-module route · 모듈 Wireframe 상세 UI를 덮어쓰지 않음 |
-| Technical | - | PENDING | tech-design · Environment는 Stage 6 dev-lead가 작성 |
+| Technical | docs/tech-design.md | CURRENT | Architecture · Routing · Data Model · Integration Boundary · Technical Decisions TD-D01~D22 · Assumptions TD-A01~25 · Work Unit 상세 = docs/development-checklist.md(22 DEV) · QA Coverage = docs/qa-checklist.md(237 Case) |
 | Decision History | docs/wireframe/Personal ERP Decision Log v5.dc.html | HISTORY | 결정 이력 · 변경 이유 · 제외 대안만 · 구현 기준 아님 · 다음 번호 DB42– · F55– · M22– · E23– · ST9– |
 | Design Reference | docs/design/references/ | REFERENCE ONLY | VISUAL REFERENCE · DESIGN.md = 구현 Visual의 기본 출발점(Tone · Color 방향 · Surface / Card · Typography 위계 분위기 · Spacing · Border / Radius · Density · Component 시각 처리만 참고) · 타 서비스(Ease Health) 자료이므로 기능 · IA · 화면 구조 · 헬스케어 전용 Component는 참고 금지 · 기능 / 정책 / Screen ID / Navigation / Widget / Layout Authority 아님 · 원본 폰트(유료 · 한글 미지원)는 Technical Design에서 구현 가능한 대체 폰트 제안 |
 | Design Concepts (미채택) | docs/design/시안1-그린하우스.html · 시안2-슬레이트.html · 시안3-워밍-그래파이트.html | OLD | 미채택 Draft (fc577e3) · 구현 기준 아님 · Final Design / Product Source로 승격하지 않음 |
