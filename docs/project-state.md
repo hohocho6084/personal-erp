@@ -42,25 +42,25 @@
 ## Environment
 <!-- Owner: dev-lead. 실제 저장소에서 확인한 값만. 없으면 "-" -->
 
-- Runtime / Version: -
-- Package Manager: -
-- Install Command: -
-- Dev Command: -
-- Test Command: -
-- Typecheck / Lint Command: -
-- Build Command: -
-- Local URL / Port: -
-- Required Local Service: -
-- Default Branch: -
+- Runtime / Version: Node v20.18.1 · npm 10.8.2
+- Package Manager: npm (pnpm 미설치)
+- Install Command: (DEV-G-01 scaffold 후 확정)
+- Dev Command: (DEV-G-01 scaffold 후 확정)
+- Test Command: (DEV-G-01 scaffold 후 확정)
+- Typecheck / Lint Command: (DEV-G-01 scaffold 후 확정)
+- Build Command: (DEV-G-01 scaffold 후 확정)
+- Local URL / Port: (DEV-G-01 scaffold 후 확정)
+- Required Local Service: (DEV-G-01 scaffold 후 확정)
+- Default Branch: main (원격 없음)
 
 ## Last Handoff
 <!-- 덮어쓴다. 누적하지 않는다. -->
 
-- From: CEO
-- To: dev-lead (Stage 6 Technical Design · 아직 실행하지 않음)
-- Stage / Work Unit: Stage 5 SKIPPED · Stage 6 진입 대기
-- Completed IDs: -
-- Changed Files: docs/project-state.md
-- Validation / Evidence: Manifest(47e0401) 유지 · Stage 5 SKIP 사용자 확정(2026-10-16) · ui-designer 시안 3종(fc577e3) = 미채택 Draft · Product docs 변경 없음
-- Open Issues / Blockers: none
-- Next Entry Condition: dev-lead가 Manifest CURRENT(Wireframe · Policy · IA) + Visual Reference(DESIGN.md · 대체 폰트 제안 포함)로 tech-design · development-checklist · Environment 작성
+- From: dev-lead
+- To: CEO
+- Stage / Work Unit: Stage 6 Technical Design 완료
+- Completed IDs: tech-design(TD-D01~22 · TD-A01~25) · development-checklist(DEV 22개 · AC 319) · qa-checklist(Case 237 · QA-REG 17) · qa-issues(빈 표) · Environment
+- Changed Files: docs/tech-design.md · docs/development-checklist.md · docs/qa-checklist.md · docs/qa-issues.md · docs/project-state.md
+- Validation / Evidence: 22개 정의 = 행 표 일치 · AC 319개 전부 Src 포함 · 22개 DEV 모두 QA Case 연결 · AC 319 전부 Case 매핑(Gap 0) · Product docs diff 0
+- Open Issues / Blockers: none (Level 3 Gate 없음)
+- Next Entry Condition: CEO가 Manifest Technical 행 CURRENT(docs/tech-design.md) 처리 후 DEV-G-01(Scaffold) 시작

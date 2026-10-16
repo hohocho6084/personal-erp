@@ -1,0 +1,269 @@
+# QA Checklist
+<!--
+[Ownership] qa-tester만 Case 상태를 바꾼다. 테스트하지 않은 Case를 PASS/DONE으로 바꾸지 않는다.
+[생성 시점] Tech Design 확정 시 Manifest CURRENT Source + Work Unit Source + Acceptance Criteria로 미리 TODO 생성.
+[QA Status] TODO → TESTING → PASS → DONE   (비적용 확인 시: → N/A)
+            TESTING → FAIL → FIX_REQUESTED  (qa-issues에 Issue OPEN)
+            Retest 시작 시 FIX_REQUESTED → RETEST
+              RETEST PASS → DONE (Issue RESOLVED)
+              RETEST FAIL → FIX_REQUESTED (Issue OPEN)
+[N/A]       Current Product Source 기준으로 실제로 적용되지 않는 Case만 qa-tester가 지정한다.
+            조건: Required=No와 함께 쓰고, Evidence에 사유를 반드시 적는다. 테스트를 피할 목적으로 쓰지 않는다.
+            Coverage 준비 단계에서 처음부터 적용되지 않는 Case는 만들지 않는 것이 기본이다.
+            N/A는 Case를 만든 뒤 검토 과정에서 적용되지 않음이 확인된 경우에만 쓴다.
+[Required]  기본 Yes. 선택 범위일 때만 No(근거 기록). 필수 검증을 피하려고 No로 바꾸지 않는다.
+[완료 Gate] 대상 범위의 Required Case 중 TODO·TESTING·PASS·FAIL·FIX_REQUESTED·RETEST = 0 (모두 DONE).
+            Terminal(종료) 상태는 DONE과 N/A다. N/A는 Required=No Case에만 쓸 수 있다.
+            미충족이면 "QA 완료"라고 보고하지 않는다.
+[Type]      Feature | XFlow | Regression | Negative | Policy | Responsive | Navigation | Scope(Out-of-Scope/Phase2 미구현) | Auto
+-->
+
+- 생성: 2026-10-16 (qa-tester, Coverage 모드) · 기준 = `docs/development-checklist.md` Acceptance Criteria(총 319개)·Manifest CURRENT.
+- Source 열: `DEV-xx ACnn (Src: …)` — AC 번호가 해당 Case의 판정 기준이며 Src는 AC에 기재된 근거 ID(약칭은 development-checklist 상단 참조).
+- Viewport: Desktop 1280×800 / Tablet 900×1000 / Mobile 390×844. Test Hook(`window.__myerp`)으로 시계·Seed·장애 통제.
+
+| QA ID | Required | Source/DEV ID | Scope | Type | Status | Evidence | Issue |
+|---|---|---|---|---|---|---|---|
+| QA-G-01-01 | Yes | DEV-G-01 AC01–04, AC08, AC25 (Src: IA5 §2; §8 Desktop; §3 Sitemap 순서 주석; §8; TD §4; IA5 §8; §10 B; SET1 S2; M1; IA5 §8 상단바; Mobile "검색·알림은 각 P…) | Sidebar 6모듈 · Route 이동 · Finance/Settings 탭 · 상단바 자리 · 연동 박스 이동(Desktop) | Navigation | TODO | - | - |
+| QA-G-01-02 | Yes | DEV-G-01 AC05–07 (Src: IA5 §8 Mobile; IA5 §8 Mobile 더보기; TD-A03; FIN3 Tablet) | Responsive Shell: Bottom Nav(≤767) · 더보기 Sheet · Tablet Rail(768–1023) | Responsive | TODO | - | - |
+| QA-G-01-03 | Yes | DEV-G-01 AC09–10 (Src: TD §13.1; IA5 §5; CAL2 D14–D16; TD §4) | NotFound · 전 Route 렌더 · Console Error 0 · 2-1-1 미존재 | Navigation | TODO | - | - |
+| QA-G-01-04 | Yes | DEV-G-01 AC11–13 (Src: IA5 §9; FIN3 FIN-4-1-3 M1 Close; TD §13.2; FIN3 4-1-1 ⑩ Layer; IA5 §5 Modal 중첩 예외; FIN3 4-5-1) | Overlay: Modal(ESC/Backdrop/Focus Trap) · Drawer Non-modal 352px · Sheet+ConfirmDialog 중첩 | Feature | TODO | - | - |
+| QA-G-01-05 | Yes | DEV-G-01 AC14 (Src: FIN3 D11 연속 삭제; CAL2 D7) | 단일 Slot Toast · Undo 5초 만료 | Feature | TODO | - | - |
+| QA-G-01-06 | Yes | DEV-G-01 AC15–16 (Src: POL2 C §4 Density Token; TD-D19; TD §14.2) | DensityRow Token · Font Self-host(외부 CDN 0) | Feature | TODO | - | - |
+| QA-G-01-07 | Yes | DEV-G-01 AC17, AC21 (Src: TD §7.1; SET1 5-2 G2 기본값; TD §7.2) | Dexie Schema v1 전 Table 재로드 유지 · weekStart 기본 월요일/localStorage 동기 | Feature | TODO | - | - |
+| QA-G-01-08 | Yes | DEV-G-01 AC19–20 (Src: TD-D10; TD-D14) | Test Hook: setNow/reset · fault fail/delay | Feature | TODO | - | - |
+| QA-G-01-09 | Yes | DEV-G-01 AC18 (Src: TD-D10; TD-D09) | 운영 빌드에 __myerp/MockProvider/Mock Seed 미포함(Dev는 존재) | Negative | TODO | - | - |
+| QA-G-01-10 | Yes | DEV-G-01 AC22 (Src: IA5 §1 State 원칙) | Skeleton/EmptyState/InlineError Primitive 계약 | Feature | TODO | - | - |
+| QA-G-01-11 | Yes | DEV-G-01 AC23 (Src: TD §13.2) | Shell A11y: Landmark · axe Serious/Critical 0 (3 Viewport) | Feature | TODO | - | - |
+| QA-G-01-12 | Yes | DEV-G-01 AC24 (Src: TD-D03) | 신규 clone npm install + npm run check PASS | Auto | TODO | - | - |
+| QA-2-1-01 | Yes | DEV-2-1 AC01–03 (Src: CAL2 2-1; D14; IA5 2-1-1 Reserved; CAL2 요일 헤더; SET1 G1; CAL2 오늘 Cell) | 월 뷰 헤더 · 요일 순서(주 시작일) · 오늘 Cell · Filter/Toggle 미존재 | Feature | TODO | - | - |
+| QA-2-1-02 | Yes | DEV-2-1 AC04–06 (Src: CAL2 ‹ 이전 월; CAL2 2-1 StatePicker; D11; D13; CAL2 [오늘]) | 월 이동 ‹ › · Year/Month Picker · [오늘] (Route/Query 유지) | Navigation | TODO | - | - |
+| QA-2-1-03 | Yes | DEV-2-1 AC07–09 (Src: CAL2 2-1 설명 "최대 3건"; CAL2 종일 일정; 일정 Preview; CAL2 D9; Cell ＋) | Cell Preview 5건 처리 · 종일/시간 표기 · Cell/더보기 → 일 뷰 | Feature | TODO | - | - |
+| QA-2-1-04 | Yes | DEV-2-1 AC10, AC18, AC23 (Src: CAL2 선택 날짜 Cell; 이전/다음 달 날짜; CAL2 2-2 State Picker; D12; CAL2 [‹ 월간 보기]) | Return Context: 일 뷰 ↔ 월 뷰 선택 월/날짜 유지 · ‹ 월간 보기 · 일 뷰 ‹ › | Navigation | TODO | - | - |
+| QA-2-1-05 | Yes | DEV-2-1 AC11, AC14 (Src: CAL2 2-1 하단; CAL2 2-3-1; 2-4-1) | 월 합계 N건/범례 · 반복 일정 전개(매일/주/월/년·종료) | Feature | TODO | - | - |
+| QA-2-1-06 | Yes | DEV-2-1 AC12, AC22 (Src: CAL2 State ①; CAL2 State ②) | Empty: 월 0건 · 일 뷰 일정 없음 | Feature | TODO | - | - |
+| QA-2-1-07 | Yes | DEV-2-1 AC13 (Src: CAL2 State ③) | Loading: 조회 지연 시 Header/Grid 유지 Skeleton | Feature | TODO | - | - |
+| QA-2-1-08 | Yes | DEV-2-1 AC15 (Src: TD-A09; TD §8) | 반복 경계: 월 31일 · 윤년/평년 · 2/29 · 연말→연초 | Negative | TODO | - | - |
+| QA-2-1-09 | Yes | DEV-2-1 AC16 (Src: CAL2 M; D10) | Mobile 월 뷰 Dot(최대 3) · 종일 ▪ · 더보기 | Responsive | TODO | - | - |
+| QA-2-1-10 | Yes | DEV-2-1 AC17, AC19–21 (Src: CAL2 2-2; D8; CAL2 현재 시각 라인; CAL2 D3; CAL2 빈 시간대) | 일 뷰: 헤더 · 현재 시각 · 겹침 2열 · 빈 시간대 점선 | Feature | TODO | - | - |
+| QA-2-1-11 | Yes | DEV-2-1 AC24 (Src: IA5 §9; TD §4) | URL month Query 새로고침 유지 · 잘못된 값 Fallback | Feature | TODO | - | - |
+| QA-2-1-12 | Yes | DEV-2-1 AC25 (Src: CAL2 Date Selector 상태 정의; TD §13.2) | 월 Grid 키보드 접근성(화살표/Enter) | Feature | TODO | - | - |
+| QA-2-3-01 | Yes | DEV-2-3 AC01, AC03, AC04, AC06 (Src: CAL2 2-3; CAL2 D1; 종일 토글; CAL2 D2; CAL2 [저장] Add) | 일정 추가 Form: 열기(Modal/Sheet) · 시간 비움=종일 · 종료 제안값 · 저장 후 복귀 | Feature | TODO | - | - |
+| QA-2-3-02 | Yes | DEV-2-3 AC02, AC21 (Src: CAL2 2-3 필수; ⑩; TD-A08) | 검증: 제목 비움 · 종료<시작 | Negative | TODO | - | - |
+| QA-2-3-03 | Yes | DEV-2-3 AC07, AC16 (Src: CAL2 State ④; CAL2 "삭제 실패도 같은 방식으로 Toast + 재시도") | 쓰기 실패(fault): 저장 · 삭제 시 데이터 보존 + 오류 안내 | Negative | TODO | - | - |
+| QA-2-3-04 | Yes | DEV-2-3 AC05 (Src: CAL2 D17; 2-3 날짜; Navigation Flow) | 진입 경로별 날짜 Prefill | Feature | TODO | - | - |
+| QA-2-3-05 | Yes | DEV-2-3 AC08 (Src: CAL2 [취소]) | Form 닫기/취소/ESC 폐기 + 호출 화면 복귀 | Feature | TODO | - | - |
+| QA-2-3-06 | Yes | DEV-2-3 AC09, AC10 (Src: CAL2 2-3-1; CAL2 [적용]) | 반복 설정 Popover/Sheet · 요약 텍스트 반영 | Feature | TODO | - | - |
+| QA-2-3-07 | Yes | DEV-2-3 AC11, AC12 (Src: CAL2 2-4; CAL2 D4; TD-A07) | 일정 상세 · 수정 Form(기존 값) | Feature | TODO | - | - |
+| QA-2-3-08 | Yes | DEV-2-3 AC13–15, AC22 (Src: CAL2 2-4-1; D7; D6; CAL2 D7; TD §8; TD-A09) | 삭제: 단일 확인 · 반복 범위 선택 · Undo 5초 · 첫 회차 '이후 삭제' | Feature | TODO | - | - |
+| QA-2-3-09 | Yes | DEV-2-3 AC17 (Src: IA5 §9; CAL2 Navigation) | Return Context: Day View에서 연 Form/상세 후 Day View 유지 | Navigation | TODO | - | - |
+| QA-2-3-10 | Yes | DEV-2-3 AC18 (Src: CAL2 State ① ②) | Empty CTA(+ 첫 일정 추가 / + 일정 추가) → Add | Feature | TODO | - | - |
+| QA-2-3-11 | Yes | DEV-2-3 AC19 (Src: CAL2 M) | Mobile: Full-height Sheet Form · 상세 Sheet · 반복 Sheet | Responsive | TODO | - | - |
+| QA-2-3-12 | Yes | DEV-2-3 AC20 (Src: TD-D05) | 추가·수정·삭제 새로고침 유지 | Feature | TODO | - | - |
+| QA-2-3-13 | Yes | DEV-2-3 AC23 (Src: TD §13.2) | Modal/Sheet Focus 이동·복귀 A11y | Feature | TODO | - | - |
+| QA-2-3-14 | Yes | DEV-2-3 AC24 (Src: CAL2 D14–D16; IA5 §14) | Out-of-Scope: Google Calendar Source/Filter/카테고리/예정 결제 미노출 | Scope | TODO | - | - |
+| QA-4-1-01 | Yes | DEV-4-1 AC01, AC02 (Src: FIN3 ①; 4-1-3 진입; FIN3 ②; ⑤) | 가계부 헤더 · KPI 4개 값 | Feature | TODO | - | - |
+| QA-4-1-02 | Yes | DEV-4-1 AC03, AC04 (Src: FIN3 ② Budget State 경계값; TD-A14; FIN3 FIN-4-2 State A) | 예산 KPI 임계(50/90/92%…) 상태 · 예산 미설정 표기 | Policy | TODO | - | - |
+| QA-4-1-03 | Yes | DEV-4-1 AC05 (Src: FIN3 ③) | 카테고리 요약 상위 4개/전체 보기 | Feature | TODO | - | - |
+| QA-4-1-04 | Yes | DEV-4-1 AC06, AC10 (Src: FIN3 ④; FIN3 ⑧ ⑨) | 거래 목록 보조 텍스트 · 날짜 Group Header(최신순) | Feature | TODO | - | - |
+| QA-4-1-05 | Yes | DEV-4-1 AC07–09 (Src: FIN3 ⑤; FIN3 ⑥; FIN3 ⑦) | Filter: 기간(이번 달/30일/직접) · 유형 · 카테고리 · 검색어 | Feature | TODO | - | - |
+| QA-4-1-06 | Yes | DEV-4-1 AC11, AC12 (Src: FIN3 ⑨; D1; D9; FIN3 D1–D6; State C) | 거래 상세 Drawer(Non-modal)/Sheet · 상세 구성 | Feature | TODO | - | - |
+| QA-4-1-07 | Yes | DEV-4-1 AC13 (Src: FIN3 D10; IA5 4-1-2) | 영수증 썸네일 → 미리보기 Modal | Feature | TODO | - | - |
+| QA-4-1-08 | Yes | DEV-4-1 AC14–16 (Src: FIN3 D8; D11; FIN3 D11 Undo·연속 삭제·유지 범위; FIN3 D11 재계산) | 삭제 확인 · Toast + Undo · 일/KPI/요약 갱신 | Feature | TODO | - | - |
+| QA-4-1-09 | Yes | DEV-4-1 AC17 (Src: FIN3 State B C D Combination; D11 Empty) | Empty 상태별 문구(기간 0건/Filter 결과 0건 등) | Feature | TODO | - | - |
+| QA-4-1-10 | Yes | DEV-4-1 AC18 (Src: IA5 States "로딩"; FIN3 구조 유지 원칙) | Loading: Header/Filter 조작 가능 · 영역 Skeleton | Feature | TODO | - | - |
+| QA-4-1-11 | Yes | DEV-4-1 AC19 (Src: FIN3 Responsive Rule; Mobile) | Responsive: Desktop/Tablet/Mobile 레이아웃(KPI 열·Row·Drawer) | Responsive | TODO | - | - |
+| QA-4-1-12 | Yes | DEV-4-1 AC20 (Src: IA5 §9; DASH3 1-1-4 지출 결과→4-1-1) | Filter/기간/검색 URL Query 새로고침 유지 | Feature | TODO | - | - |
+| QA-4-1-13 | Yes | DEV-4-1 AC21 (Src: FIN3 ② ⑤) | 경계: 지출 0 · ₩999,999,999 · 월말/월초 날짜 | Negative | TODO | - | - |
+| QA-4-1-14 | Yes | DEV-4-1 AC22 (Src: IA5 §9; §6 KPI 이번 달 지출; 카테고리 막대) | Dashboard 진입 Query(period/type/category) 반영 | Navigation | TODO | - | - |
+| QA-4-1-15 | Yes | DEV-4-1 AC23 (Src: FIN3 Color 단독 구분 금지) | 목록 키보드/스크린리더 접근성 | Feature | TODO | - | - |
+| QA-4-3-01 | Yes | DEV-4-3 AC01, AC05, AC06 (Src: FIN3 FIN-4-3 T1–T11; FIN3 T5; FIN3 T6 T7) | 거래 입력 Form 구성: 유형 Segmented · 카테고리 13+내 카테고리 · 날짜 Picker | Feature | TODO | - | - |
+| QA-4-3-02 | Yes | DEV-4-3 AC02 (Src: FIN3 T2; T7) | 유형 전환 시 카테고리 유지/결제수단 처리 | Feature | TODO | - | - |
+| QA-4-3-03 | Yes | DEV-4-3 AC03, AC04, AC17 (Src: FIN3 T4; T13; FIN3 T3 T5 T7 T13) | 금액 입력 정제(숫자만/천단위) · 필수값 Inline 오류 · 경계 입력(1, 999,999,999, '1,234원') | Negative | TODO | - | - |
+| QA-4-3-04 | Yes | DEV-4-3 AC07, AC16 (Src: FIN3 T11 New 성공; TD §7.1) | 저장 성공(저장 중 상태·Disabled) · 새로고침 유지(정수 원/카테고리 ID) | Feature | TODO | - | - |
+| QA-4-3-05 | Yes | DEV-4-3 AC08 (Src: FIN3 T14) | 쓰기 실패 시 Form 유지 · 입력값 보존 | Negative | TODO | - | - |
+| QA-4-3-06 | Yes | DEV-4-3 AC09 (Src: FIN3 D7 D12; State C) | 상세에서 [수정] 같은 Container 전환 | Feature | TODO | - | - |
+| QA-4-3-07 | Yes | DEV-4-3 AC10, AC11 (Src: FIN3 T9; State F; TD-A17; FIN3 T9 제거) | 영수증 첨부/제거/교체 · 취소 시 기존 상태 복원 | Feature | TODO | - | - |
+| QA-4-3-08 | Yes | DEV-4-3 AC12 (Src: FIN3 T12) | Unsaved 변경 이탈 확인(✕/ESC/Backdrop/취소/다른 거래) | Feature | TODO | - | - |
+| QA-4-3-09 | Yes | DEV-4-3 AC13, AC14 (Src: FIN3 T12 예시; FIN3 진입·복귀 표; IA5 §4-3 Prefill) | Prefill 계약: openTransactionForm 공개 함수 · lockType · returnContext · onSaved | Feature | TODO | - | - |
+| QA-4-3-10 | Yes | DEV-4-3 AC15 (Src: FIN3 Mobile; T1 Close) | Mobile Sheet Form | Responsive | TODO | - | - |
+| QA-4-3-11 | Yes | DEV-4-3 AC18 (Src: TD §13.2) | Drawer/Sheet Focus·ESC A11y | Feature | TODO | - | - |
+| QA-4-1-3-01 | Yes | DEV-4-1-3 AC01, AC09 (Src: FIN3 M1–M6; FIN3 재진입) | 카테고리 관리 열기 · 재오픈 시 Initial State | Feature | TODO | - | - |
+| QA-4-1-3-02 | Yes | DEV-4-1-3 AC02 (Src: FIN3 M7) | 새 카테고리 검증(빈 값/중복 이름) | Negative | TODO | - | - |
+| QA-4-1-3-03 | Yes | DEV-4-1-3 AC03, AC04 (Src: FIN3 M8) | 수정: 동일 이름 저장 Disabled · 사용 중 카테고리 이름 변경 확인 | Feature | TODO | - | - |
+| QA-4-1-3-04 | Yes | DEV-4-1-3 AC05, AC06 (Src: FIN3 M9; FIN3 M5 M10) | 삭제: 0건 확인 삭제 · 사용 중 삭제 차단/안내 | Feature | TODO | - | - |
+| QA-4-1-3-05 | Yes | DEV-4-1-3 AC07, AC08 (Src: FIN3 공통 규칙 Layer·단일 작업; FIN3 M11) | 편집 중 다른 Action 비활성 · 변경 있음 닫기 확인 | Feature | TODO | - | - |
+| QA-4-1-3-06 | Yes | DEV-4-1-3 AC10 (Src: FIN3 M12) | Empty: 내 카테고리 0개 | Feature | TODO | - | - |
+| QA-4-1-3-07 | Yes | DEV-4-1-3 AC11 (Src: FIN3 즉시 반영; ⑥; M9) | 변경 즉시 4-1 필터/요약 반영 | Feature | TODO | - | - |
+| QA-4-1-3-08 | Yes | DEV-4-1-3 AC12 (Src: FIN3 진입 정리) | Overlay 공존: Detail Drawer/4-3 Form과 동시 열림 Return | Navigation | TODO | - | - |
+| QA-4-1-3-09 | Yes | DEV-4-1-3 AC13 (Src: FIN3 ≤767 Manager) | Mobile Bottom Sheet | Responsive | TODO | - | - |
+| QA-4-2-01 | Yes | DEV-4-2 AC01 (Src: FIN3 B1–B5) | 예산 현황 화면 구성 · Summary | Feature | TODO | - | - |
+| QA-4-2-02 | Yes | DEV-4-2 AC02, AC07 (Src: FIN3 State B C D; F2; FIN3 B5; BS3 수정 시) | 상태 임계(62/92/100/110%) 4-1 KPI와 일치 · 월 경계 값 계산 | Policy | TODO | - | - |
+| QA-4-2-03 | Yes | DEV-4-2 AC03 (Src: FIN3 State A) | Empty: 예산 미설정 | Feature | TODO | - | - |
+| QA-4-2-04 | Yes | DEV-4-2 AC04–06 (Src: FIN3 BS1–BS3; FIN3 State B; FIN3 BS4) | 예산 설정 Sheet · 0/빈 금액 검증 · 저장 후 4-1 반영 | Feature | TODO | - | - |
+| QA-4-2-05 | Yes | DEV-4-2 AC08 (Src: FIN3 State E) | Loading Skeleton | Feature | TODO | - | - |
+| QA-4-2-06 | Yes | DEV-4-2 AC09 (Src: FIN3 Mobile M1) | Mobile 재배치 | Responsive | TODO | - | - |
+| QA-4-2-07 | Yes | DEV-4-2 AC10 (Src: FIN3 B5 없음) | 저장 값 새로고침/월 변경 유지 | Feature | TODO | - | - |
+| QA-4-5-01 | Yes | DEV-4-5 AC01 (Src: FIN3 P1–P3 P6) | 예정·반복 결제 화면 구성 | Feature | TODO | - | - |
+| QA-4-5-02 | Yes | DEV-4-5 AC02, AC12 (Src: FIN3 P5; RS7; TD-A10 TD-A11) | 다음 예정일 계산 · 경계(윤년/월말/과거 시작일) | Negative | TODO | - | - |
+| QA-4-5-03 | Yes | DEV-4-5 AC03 (Src: FIN3 P3; TD-A10) | 지난 결제 미기록 표시 | Feature | TODO | - | - |
+| QA-4-5-04 | Yes | DEV-4-5 AC04, AC05 (Src: FIN3 P4; State B; FIN3 P4 저장 후; P6; IA5 4-1-1 States) | [지출로 기록] → 4-3 Prefill(지출 고정) → 저장 후 기록 완료 반영 | XFlow | TODO | - | - |
+| QA-4-5-05 | Yes | DEV-4-5 AC06–08 (Src: FIN3 RS1–RS7; FIN3 RS2–RS5; RS8; FIN3 State B; IA5 Modal 중첩 예외) | 규칙 Sheet 추가/수정 · 검증 · 삭제 확인 Modal | Feature | TODO | - | - |
+| QA-4-5-06 | Yes | DEV-4-5 AC09 (Src: FIN3 State A) | Empty: 규칙 0개 | Feature | TODO | - | - |
+| QA-4-5-07 | Yes | DEV-4-5 AC10 (Src: FIN3 State C) | Loading: 목록 Skeleton | Feature | TODO | - | - |
+| QA-4-5-08 | Yes | DEV-4-5 AC11 (Src: FIN3 Mobile M3) | Mobile Row/Sheet | Responsive | TODO | - | - |
+| QA-4-5-09 | Yes | DEV-4-5 AC13 (Src: TD-D05) | 규칙·기록 상태 새로고침 유지 | Feature | TODO | - | - |
+| QA-4-4-01 | Yes | DEV-4-4 AC01 (Src: FIN3 R1–R3) | 리포트 화면 구성 | Feature | TODO | - | - |
+| QA-4-4-02 | Yes | DEV-4-4 AC02 (Src: FIN3 R4 R5) | 월별 추이 Chart(수입/지출 2막대) | Feature | TODO | - | - |
+| QA-4-4-03 | Yes | DEV-4-4 AC03 (Src: FIN3 State A B D) | Empty: 2개월 미만/0건/수입 View | Feature | TODO | - | - |
+| QA-4-4-04 | Yes | DEV-4-4 AC04 (Src: FIN3 State C) | Loading Skeleton | Feature | TODO | - | - |
+| QA-4-4-05 | Yes | DEV-4-4 AC05 (Src: FIN3 R6) | 카테고리별 View 순위·비율 | Feature | TODO | - | - |
+| QA-4-4-06 | Yes | DEV-4-4 AC06 (Src: FIN3 R7) | 카테고리 클릭 → /finance Filter 이동 | Navigation | TODO | - | - |
+| QA-4-4-07 | Yes | DEV-4-4 AC07 (Src: FIN3 Mobile M2) | Mobile Chart/Segmented | Responsive | TODO | - | - |
+| QA-4-4-08 | Yes | DEV-4-4 AC08 (Src: FIN3 R5 값 표기) | 경계: 12개월·연도 걸침·0·큰 값 | Negative | TODO | - | - |
+| QA-4-4-09 | Yes | DEV-4-4 AC09 (Src: FIN3 R4 R6 "없음") | 차트 접근성(패턴+범례) | Feature | TODO | - | - |
+| QA-6-1-01 | Yes | DEV-6-1 AC01, AC04, AC05 (Src: MEMO1 ① ③ ④; MEMO1 ⑤ ⑨ State D; MEMO1 ⑥ ⑦; TD-A15) | 메모·할 일 화면 구성 · Active List 정렬 · 카드 구성 | Feature | TODO | - | - |
+| QA-6-1-02 | Yes | DEV-6-1 AC02 (Src: MEMO1 ②) | 한 줄 입력(Enter) 순수 메모 저장 | Feature | TODO | - | - |
+| QA-6-1-03 | Yes | DEV-6-1 AC03 (Src: MEMO1 ③ ④; TD-A21) | 기간 Filter 기준일(오늘/이번 주) | Feature | TODO | - | - |
+| QA-6-1-04 | Yes | DEV-6-1 AC06 (Src: MEMO1 ⑥ ⑨; 오늘 할 일 KPI) | Checkbox 완료/복원 | Feature | TODO | - | - |
+| QA-6-1-05 | Yes | DEV-6-1 AC07 (Src: MEMO1 State E F G) | Empty 상태별 문구 | Feature | TODO | - | - |
+| QA-6-1-06 | Yes | DEV-6-1 AC08 (Src: MEMO1 State A; IA5 §6) | Dashboard ctx=due-today 조건 칩 Navigation | Navigation | TODO | - | - |
+| QA-6-1-07 | Yes | DEV-6-1 AC09–11 (Src: MEMO1 S1–S5; State A B; MEMO1 State E; S10; MEMO1 S10; 진입·복귀 표) | New/Edit 시트: 필드 · 본문 검증 · 저장 후 복귀 | Feature | TODO | - | - |
+| QA-6-1-08 | Yes | DEV-6-1 AC12 (Src: MEMO1 6-2 Detail; State C) | Detail 보기 전용 구성 | Feature | TODO | - | - |
+| QA-6-1-09 | Yes | DEV-6-1 AC13, AC18 (Src: MEMO1 S4; State F; MEMO1 오늘 할 일 KPI; TD R8) | 할 일 ON↔OFF · 자정/긴 본문 등 경계 | Negative | TODO | - | - |
+| QA-6-1-10 | Yes | DEV-6-1 AC14 (Src: MEMO1 S11) | Unsaved 이탈 확인 | Feature | TODO | - | - |
+| QA-6-1-11 | Yes | DEV-6-1 AC15 (Src: MEMO1 S12; State H) | 삭제 확인(연결 안내) | Feature | TODO | - | - |
+| QA-6-1-12 | Yes | DEV-6-1 AC16 (Src: MEMO1 Mobile) | Mobile(≤480) Filter/카드 | Responsive | TODO | - | - |
+| QA-6-1-13 | Yes | DEV-6-1 AC17 (Src: IA5 §9) | 메모/체크/삭제/Filter 새로고침 유지 | Feature | TODO | - | - |
+| QA-6-1-14 | Yes | DEV-6-1 AC19 (Src: MEMO1 범위 밖) | Out-of-Scope: 시간 입력·반복 할 일·알림·우선순위 미노출 | Scope | TODO | - | - |
+| QA-6-2-01 | Yes | DEV-6-2 AC01, AC02 (Src: MEMO1 ⑥ S8; CAL2 2-3 ⑨; FIN3 진입·복귀) | [일정으로]/[지출로] Prefill 생성 (메모 연결) | XFlow | TODO | - | - |
+| QA-6-2-02 | Yes | DEV-6-2 AC03, AC07 (Src: MEMO1 ⑥ S8 비활성; MEMO1 State B C D) | 연결 한도(종류당 1) · 선택 목록 상태(이미 연결/결과 없음) | Negative | TODO | - | - |
+| QA-6-2-03 | Yes | DEV-6-2 AC04 (Src: MEMO1 S8 Dirty; S11) | Dirty Edit에서 만들기 시 Unsaved 확인 | Feature | TODO | - | - |
+| QA-6-2-04 | Yes | DEV-6-2 AC05, AC06 (Src: MEMO1 6-2-1 C1–C5; MEMO1 C4; 진입·복귀) | 기존 항목 연결 Picker → 즉시 반영 | Feature | TODO | - | - |
+| QA-6-2-05 | Yes | DEV-6-2 AC08, AC10 (Src: MEMO1 S6; 진입·복귀; MEMO1 S6 S9 State D) | Detail 연결 항목 표시 · 삭제된 원본 Disabled | Feature | TODO | - | - |
+| QA-6-2-06 | Yes | DEV-6-2 AC09 (Src: MEMO1 S9) | 연결 해제 | Feature | TODO | - | - |
+| QA-6-2-07 | Yes | DEV-6-2 AC11, AC12 (Src: CAL2 2-4 ⑥; FIN3 D13; MEMO1 진입·복귀; MEMO1 ⑥ ⑧; TD-A15) | 역방향 표시(일정/거래 상세) · 카드 둘째 줄 요약 | XFlow | TODO | - | - |
+| QA-6-2-08 | Yes | DEV-6-2 AC13 (Src: MEMO1 State H S12) | 메모 삭제/Undo 시 Link 상태 | Feature | TODO | - | - |
+| QA-6-2-09 | Yes | DEV-6-2 AC14 (Src: MEMO1 ≤767) | Mobile Sheet 흐름 | Responsive | TODO | - | - |
+| QA-3-1-01 | Yes | DEV-3-1 AC01, AC03 (Src: MAIL1 ① ③ ⑪; MAIL1 ④–⑩) | 메일 목록 화면 구성 · Row 상태 표기 | Feature | TODO | - | - |
+| QA-3-1-02 | Yes | DEV-3-1 AC02, AC15 (Src: MAIL1 표시 범위·④·예시 표; MAIL1 ⑧ 수신 시각) | 가시성 규칙(안 읽음/읽음 기간 경계) · 자정/긴 제목/첨부 없음 | Negative | TODO | - | - |
+| QA-3-1-03 | Yes | DEV-3-1 AC04, AC05 (Src: MAIL1 3-2 D1–D7; MAIL1 D1 D7) | 메일 상세 Modal/Sheet · 읽음 상태 불변 | Feature | TODO | - | - |
+| QA-3-1-04 | Yes | DEV-3-1 AC12 (Src: MAIL1 D6 HTML Mail = Integration 단계; TD §13.3) | 본문 HTML/script 이스케이프(XSS) | Negative | TODO | - | - |
+| QA-3-1-05 | Yes | DEV-3-1 AC06 (Src: MAIL1 State C; TD-D09) | Empty: 미연동 | Feature | TODO | - | - |
+| QA-3-1-06 | Yes | DEV-3-1 AC07 (Src: MAIL1 State D E F) | Empty: 연결됨 + 목록 비어 있음 | Feature | TODO | - | - |
+| QA-3-1-07 | Yes | DEV-3-1 AC08 (Src: MAIL1 State G; 3-2 C) | Loading Skeleton | Feature | TODO | - | - |
+| QA-3-1-08 | Yes | DEV-3-1 AC09 (Src: MAIL1 State H; 3-2 D) | Error: Mock 오류 + 다시 시도 | Feature | TODO | - | - |
+| QA-3-1-09 | Yes | DEV-3-1 AC10 (Src: MAIL1 State I) | Gmail 상태 Chip 4종 | Feature | TODO | - | - |
+| QA-3-1-10 | Yes | DEV-3-1 AC11 (Src: IA5 §1; MAIL1 기술 설계(이후); TD-D09) | MailProvider 인터페이스 경계(번들 검사) | Policy | TODO | - | - |
+| QA-3-1-11 | Yes | DEV-3-1 AC13 (Src: MAIL1 Mobile M1) | Mobile Row 구성 | Responsive | TODO | - | - |
+| QA-3-1-12 | Yes | DEV-3-1 AC14 (Src: IA5 §6; MAIL1 State A) | filter Query(unread/all/read) 반영 | Navigation | TODO | - | - |
+| QA-5-1-01 | Yes | DEV-5-1 AC01–03 (Src: SET1 S1–S3; SET1 S4 S5 State A–C; SET1 S6; CAL2 D16) | 연동 화면 구성 · Gmail 상태별 Card · Google Calendar Phase 2 표기 | Feature | TODO | - | - |
+| QA-5-1-02 | Yes | DEV-5-1 AC04, AC05 (Src: SET1 X1–X3; SET1 X3) | 연결 해제 확인 Modal/Sheet (취소/확정) | Feature | TODO | - | - |
+| QA-5-1-03 | Yes | DEV-5-1 AC06 (Src: SET1 S5; TD-A06) | 연결/재인증 provider 호출 | Feature | TODO | - | - |
+| QA-5-1-04 | Yes | DEV-5-1 AC07 (Src: DASH3 사이드바; TD-A23) | Sidebar 연동 박스 상태 동기화 | Feature | TODO | - | - |
+| QA-5-1-05 | Yes | DEV-5-1 AC08 (Src: SET1 M1 M2) | Mobile Card 세로 배치 | Responsive | TODO | - | - |
+| QA-5-1-06 | Yes | DEV-5-1 AC09 (Src: SET1 S5) | 상태 전이 Matrix | Negative | TODO | - | - |
+| QA-5-2-01 | Yes | DEV-5-2 AC01, AC02 (Src: SET1 G1 G2; SET1 G3) | 주 시작일 설정 화면 · 즉시 저장 '저장됨 ✓' | Feature | TODO | - | - |
+| QA-5-2-02 | Yes | DEV-5-2 AC03 (Src: CAL2 요일 헤더; TD-A21) | 캘린더 월 Grid에 주 시작일 반영 | XFlow | TODO | - | - |
+| QA-5-2-03 | Yes | DEV-5-2 AC04 (Src: SET1 5-2 없음; ST4) | Out-of-Scope: 통화/Theme/알림/언어 등 미노출 | Scope | TODO | - | - |
+| QA-5-2-04 | Yes | DEV-5-2 AC05 (Src: TD §7.2) | 새로고침/다른 탭 유지 | Feature | TODO | - | - |
+| QA-5-2-05 | Yes | DEV-5-2 AC06 (Src: SET1 M3) | Mobile Segmented | Responsive | TODO | - | - |
+| QA-G-02-01 | Yes | DEV-G-02 AC01, AC02 (Src: DASH3 1-1-2; IA5 §7 "모든 Page 상단바에서 동일"; DASH3 1-1-2 설명; IA5 §9) | [+ 빠른 등록] Dropdown 전 Page 노출 · 항목별 Add 진입 | Feature | TODO | - | - |
+| QA-G-02-02 | Yes | DEV-G-02 AC03 (Src: DASH3 1-1-2 최근 입력) | 최근 입력 목록 | Feature | TODO | - | - |
+| QA-G-02-03 | Yes | DEV-G-02 AC04 (Src: IA5 1-1-2 States) | Empty: 최근 항목 없음 | Feature | TODO | - | - |
+| QA-G-02-04 | Yes | DEV-G-02 AC05 (Src: DASH3 ⌘1/⌘2; TD R4) | 단축키 ⌘1/⌘2(Ctrl) | Feature | TODO | - | - |
+| QA-G-02-05 | Yes | DEV-G-02 AC06 (Src: IA5 §8 Mobile) | Mobile 중앙 ＋ Sheet | Responsive | TODO | - | - |
+| QA-G-02-06 | Yes | DEV-G-02 AC07 (Src: TD §13.2) | Dropdown 키보드 접근성 | Feature | TODO | - | - |
+| QA-G-02-07 | Yes | DEV-G-02 AC08 (Src: DASH3 1-1-2 설명) | 메모 입력 경계(대시보드 위젯 한 줄 입력과 비교) | Negative | TODO | - | - |
+| QA-G-03-01 | Yes | DEV-G-03 AC01, AC09 (Src: DASH3 1-1-3; DASH3 1-1-3 샘플 형식) | 알림 배지·상대 시간 표기 | Feature | TODO | - | - |
+| QA-G-03-02 | Yes | DEV-G-03 AC02 (Src: DASH3 "모두 읽음 = 배지 숫자를 0으로") | [모두 읽음] | Feature | TODO | - | - |
+| QA-G-03-03 | Yes | DEV-G-03 AC03, AC06 (Src: DASH3 파란 줄; IA5 §7; DASH3) | 알림 클릭 Navigation(일정/예산 경고) | Navigation | TODO | - | - |
+| QA-G-03-04 | Yes | DEV-G-03 AC04, AC05 (Src: DASH3 "지출로 기록"; IA5 §7; DASH3 "결제 당일 아침에 다시 알림"; TD-A01) | 결제 알림 [지출로 기록]/[나중에] | XFlow | TODO | - | - |
+| QA-G-03-05 | Yes | DEV-G-03 AC07 (Src: TD-A01 TD-D21) | NOTIFICATION_RULES 기본값 평가 | Policy | TODO | - | - |
+| QA-G-03-06 | Yes | DEV-G-03 AC08 (Src: IA5 1-1-3 States) | Empty: 알림 없음 | Feature | TODO | - | - |
+| QA-G-03-07 | Yes | DEV-G-03 AC10 (Src: IA5 §8 Mobile) | Mobile 알림 Sheet | Responsive | TODO | - | - |
+| QA-G-03-08 | Yes | DEV-G-03 AC11 (Src: TD §13.2) | 패널 Focus A11y | Feature | TODO | - | - |
+| QA-G-04-01 | Yes | DEV-G-04 AC01 (Src: DASH3 1-1-4) | 상단바 검색 입력 → 결과 Page(범위 선택) | Feature | TODO | - | - |
+| QA-G-04-02 | Yes | DEV-G-04 AC02, AC03 (Src: DASH3 1-1-4; DASH3 지출 합계 줄) | 결과 Page 탭·건수·지출 합계 | Feature | TODO | - | - |
+| QA-G-04-03 | Yes | DEV-G-04 AC04, AC09 (Src: DASH3 통합 검색창; MAIL1 R; TD-A02; TD R8) | 매칭 대상 · IME 조합/긴 검색어/공백 경계 | Negative | TODO | - | - |
+| QA-G-04-04 | Yes | DEV-G-04 AC05, AC06 (Src: DASH3; IA5 §7; DASH3 × 버튼 설명) | 결과 클릭 Navigation · × 이전 화면 복귀 | Navigation | TODO | - | - |
+| QA-G-04-05 | Yes | DEV-G-04 AC07 (Src: TD-A02) | 기간 Control | Feature | TODO | - | - |
+| QA-G-04-06 | Yes | DEV-G-04 AC08 (Src: IA5 1-1-4 States) | Empty/Loading: 결과 없음 | Feature | TODO | - | - |
+| QA-G-04-07 | Yes | DEV-G-04 AC10 (Src: IA5 §8 Mobile) | Mobile 헤더 검색 | Responsive | TODO | - | - |
+| QA-G-04-08 | Yes | DEV-G-04 AC11 (Src: IA5 §9) | URL q/tab/range 새로고침 유지 | Feature | TODO | - | - |
+| QA-1-1-01 | Yes | DEV-1-1 AC01–05 (Src: DASH3 1-1; POL2 §01 §02; DASH3 KPI 오늘 할 일; POL2 §16; DASH3 KPI 안 읽은 메일; TD-A19; DASH3 KPI 이번 달 지출; TD-A13; …) | KPI 4개: 오늘 할 일 · 안 읽은 메일 · 이번 달 지출(전월 대비) · 예산 | Feature | TODO | - | - |
+| QA-1-1-02 | Yes | DEV-1-1 AC06 (Src: POL2 C §1; P1-1 ③) | Default Layout 렌더 | Feature | TODO | - | - |
+| QA-1-1-03 | Yes | DEV-1-1 AC07, AC08 (Src: DASH3 1-1 타임라인; POL2 C §3; POL2 C §2 §3) | 오늘 타임라인 Medium/Large/Wide | Feature | TODO | - | - |
+| QA-1-1-04 | Yes | DEV-1-1 AC09 (Src: POL2 §30; C §3) | 월간 캘린더 위젯 Medium/Large | Feature | TODO | - | - |
+| QA-1-1-05 | Yes | DEV-1-1 AC10 (Src: POL2 C §3; DASH3 메일 항목) | 최근 메일 위젯 S/M/L | Feature | TODO | - | - |
+| QA-1-1-06 | Yes | DEV-1-1 AC11, AC13 (Src: IA5 5-1 진입점; TD-A18; IA5 1-1 States "위젯 없음"; POL2 §19) | Empty: Gmail 미연동 위젯 / Layout 위젯 0개 | Feature | TODO | - | - |
+| QA-1-1-07 | Yes | DEV-1-1 AC12 (Src: POL2 C §4; §3 공통 규칙) | DensityRow 일관(Size별 Row 높이 불변) | Policy | TODO | - | - |
+| QA-1-1-08 | Yes | DEV-1-1 AC14 (Src: IA5 1-1 States "로딩") | Loading: KPI/위젯 Skeleton | Feature | TODO | - | - |
+| QA-1-1-09 | Yes | DEV-1-1 AC15 (Src: POL2 §28; C §6) | 손상/버전 불일치 Layout 복구 | Negative | TODO | - | - |
+| QA-1-1-10 | Yes | DEV-1-1 AC16 (Src: POL2 P1-1 모바일; §14; TD-A05) | Mobile 1열 레이아웃 | Responsive | TODO | - | - |
+| QA-1-1-11 | Yes | DEV-1-1 AC17 (Src: TD-A03) | Tablet/Desktop KPI 열 구성 | Responsive | TODO | - | - |
+| QA-1-1-12 | Yes | DEV-1-1 AC18 (Src: IA5 §9; POL2 §07/KPI 이동 규칙) | Return Context: 모듈 이동 후 뒤로가기 | Navigation | TODO | - | - |
+| QA-1-1-13 | Yes | DEV-1-1 AC19 (Src: MEMO1 Dashboard 동기화) | 데이터 변경 후 대시보드 반영 | XFlow | TODO | - | - |
+| QA-1-1-14 | Yes | DEV-1-1 AC20 (Src: TD §13.2) | KPI 접근성(Link 역할) | Feature | TODO | - | - |
+| QA-1-1-W-01 | Yes | DEV-1-1-W AC01 (Src: POL2 C §3; DASH3 카테고리 막대·리포트 보기) | 카테고리별 지출 위젯 S/M/L | Feature | TODO | - | - |
+| QA-1-1-W-02 | Yes | DEV-1-1-W AC02 (Src: DASH3; IA5 §6; §13) | 위젯 클릭 Navigation(Filter Query/지출 입력) | Navigation | TODO | - | - |
+| QA-1-1-W-03 | Yes | DEV-1-1-W AC03 (Src: POL2 C §3; DASH3 다가오는 결제; TD-A11) | 다가오는 결제 위젯 S/M/L | Feature | TODO | - | - |
+| QA-1-1-W-04 | Yes | DEV-1-1-W AC04 (Src: POL2 C §2 §3; TD-A12) | 예산 현황 위젯 S/M | Feature | TODO | - | - |
+| QA-1-1-W-05 | Yes | DEV-1-1-W AC05–07 (Src: POL2 C §3; DASH3 메모; TD-A16; DASH3 메모 입력줄; 1-1-7; DASH3 메모 카드; TD-A15) | 메모 위젯: 목록 · Wide 한 줄 입력 · 체크/클릭 | Feature | TODO | - | - |
+| QA-1-1-W-06 | Yes | DEV-1-1-W AC08 (Src: POL2 모바일 크기) | Mobile Compact | Responsive | TODO | - | - |
+| QA-1-1-W-07 | Yes | DEV-1-1-W AC09 (Src: POL2 §4; TD-A12) | 경계: 데이터 0건·예산 미설정·지난달 0 | Negative | TODO | - | - |
+| QA-1-1-W-08 | Yes | DEV-1-1-W AC10 (Src: TD R6) | WidgetPlaceholder 제거 확인 | Feature | TODO | - | - |
+| QA-1-2-01 | Yes | DEV-1-2 AC01, AC02 (Src: DASH3 1-2-1; POL2 §02; DASH3 1-2-1 ⑨) | 편집 모드 진입 · 위젯 헤더 컨트롤 | Feature | TODO | - | - |
+| QA-1-2-02 | Yes | DEV-1-2 AC03, AC04 (Src: DASH3 1-2-2; POL2 §06; POL2 §24; C §5; 4배치·자동 정리; TD §9.3) | 드래그 이동 · 점유 자리 Drop | Feature | TODO | - | - |
+| QA-1-2-03 | Yes | DEV-1-2 AC05 (Src: DASH3 1-2-3; POL2 §25) | ◢ 핸들 리사이즈 | Feature | TODO | - | - |
+| QA-1-2-04 | Yes | DEV-1-2 AC06, AC07 (Src: DASH3 1-2-4; TD-A22; POL2 §17) | ⋯ 메뉴: 크기 변경 · 대시보드에서 제거 | Feature | TODO | - | - |
+| QA-1-2-05 | Yes | DEV-1-2 AC08 (Src: DASH3 1-2-5; POL2 §18) | [기본값으로 초기화] 확인 | Feature | TODO | - | - |
+| QA-1-2-06 | Yes | DEV-1-2 AC09 (Src: POL2 P1-1 ⑤; §14; C §6) | 이동/크기/추가/제거/초기화 새로고침 유지 | Feature | TODO | - | - |
+| QA-1-2-07 | Yes | DEV-1-2 AC10 (Src: POL2 §15; P1-1 레이아웃 분리) | Desktop/Mobile Layout 독립 저장 | Feature | TODO | - | - |
+| QA-1-2-08 | Yes | DEV-1-2 AC11 (Src: POL2 §28) | 손상 Layout 복구 | Negative | TODO | - | - |
+| QA-1-2-09 | Yes | DEV-1-2 AC12, AC13 (Src: POL2 모바일 ②④; §12; POL2 모바일 ③; §19) | Mobile 편집 바 · 크기 메뉴 | Responsive | TODO | - | - |
+| QA-1-2-10 | Yes | DEV-1-2 AC14 (Src: POL2 §26 보조 기능; TD §13.2) | 키보드 이동 대체 경로 A11y | Feature | TODO | - | - |
+| QA-1-2-11 | Yes | DEV-1-2 AC15 (Src: POL2 §02; §27) | 편집 중 KPI 영역 조작 불가 | Negative | TODO | - | - |
+| QA-1-2-12 | Yes | DEV-1-2 AC16 (Src: TD §9.3) | Layout Engine 단위 테스트(placeAt/compact/resize) | Auto | TODO | - | - |
+| QA-1-3-01 | Yes | DEV-1-3 AC01 (Src: DASH3 1-3-1; IA5 1-3-1) | 위젯 추가 Drawer 열기(Non-modal) | Feature | TODO | - | - |
+| QA-1-3-02 | Yes | DEV-1-3 AC02 (Src: POL2 §27) | 이미 추가된 위젯 Dimmed '추가됨' | Feature | TODO | - | - |
+| QA-1-3-03 | Yes | DEV-1-3 AC03 (Src: DASH3 1-3-2; IA5 1-3-2) | Hover/선택 Size Preview | Feature | TODO | - | - |
+| QA-1-3-04 | Yes | DEV-1-3 AC04 (Src: POL2 §26; C §5; 1-3-1 설명) | Drag Add: 놓일 칸 표시 후 추가 | Feature | TODO | - | - |
+| QA-1-3-05 | Yes | DEV-1-3 AC05 (Src: POL2 P1-1 ④; §08; TD §9.3) | Click Add(접근성 보조) | Feature | TODO | - | - |
+| QA-1-3-06 | Yes | DEV-1-3 AC06 (Src: IA5 1-3-1 States) | Empty: 검색 결과 없음 | Feature | TODO | - | - |
+| QA-1-3-07 | Yes | DEV-1-3 AC07 (Src: TD-A04; TD-A24; POL2 모바일 크기) | Mobile Full-height Sheet | Responsive | TODO | - | - |
+| QA-1-3-08 | Yes | DEV-1-3 AC08 (Src: POL2 §26 접근성 보조; TD §13.2) | 키보드 Enter/Space Add | Feature | TODO | - | - |
+| QA-1-3-09 | Yes | DEV-1-3 AC09 (Src: POL2 C §1; §5) | 경계: 가득 찬 Layout · 4칸 경계 · 큰 Size | Negative | TODO | - | - |
+| QA-5-3-01 | Yes | DEV-5-3 AC01 (Src: SET1 DM1–DM4) | 데이터 관리 화면 구성 | Feature | TODO | - | - |
+| QA-5-3-02 | Yes | DEV-5-3 AC02 (Src: SET1 DM1 DM2; TD-D20) | JSON 내보내기 | Feature | TODO | - | - |
+| QA-5-3-03 | Yes | DEV-5-3 AC03 (Src: SET1 State A B C) | JSON 파일 선택 · 검증 요약 | Feature | TODO | - | - |
+| QA-5-3-04 | Yes | DEV-5-3 AC04, AC05 (Src: SET1 State D E F; SET1 DM2 복원 후; ST8; FIN3 State C) | 복원 확인 문구 · 기존 데이터 대체 결과 | Feature | TODO | - | - |
+| QA-5-3-05 | Yes | DEV-5-3 AC06 (Src: SET1 State G; TD-D20) | Error: 손상 JSON/다른 앱/필드 누락/상위 버전 | Negative | TODO | - | - |
+| QA-5-3-06 | Yes | DEV-5-3 AC07 (Src: TD-D20; POL2 §28) | 복원 중 쓰기 실패 → 단일 Transaction 롤백 | Negative | TODO | - | - |
+| QA-5-3-07 | Yes | DEV-5-3 AC08 (Src: SET1 DM2 포함 범위) | Export → 변경 → Import Roundtrip 일치 | XFlow | TODO | - | - |
+| QA-5-3-08 | Yes | DEV-5-3 AC09 (Src: SET1 M1 M3) | Mobile 세로 Card | Responsive | TODO | - | - |
+| QA-5-3-09 | Yes | DEV-5-3 AC10 (Src: SET1 State G) | 경계: 대용량·빈 데이터·한글/이모지·중복 ID | Negative | TODO | - | - |
+| QA-5-3-10 | Yes | DEV-5-3 AC11 (Src: TD §13.2) | 진행 State 스크린리더 안내 | Feature | TODO | - | - |
+
+## Final Regression
+<!-- 모든 Required DEV DONE 후, default branch 기준 -->
+
+| QA ID | Required | Scope | Type | Status | Evidence | Issue |
+|---|---|---|---|---|---|---|
+| QA-REG-01 | Yes | 주요 Journey 1: 일정 추가 → 월/일 뷰 → 수정 → 삭제 → Undo (Calendar 전체) | XFlow | TODO | - | - |
+| QA-REG-02 | Yes | 주요 Journey 2: 거래 입력 → 목록/KPI/요약 갱신 → 상세 수정 → 삭제/Undo → 카테고리 관리 반영 | XFlow | TODO | - | - |
+| QA-REG-03 | Yes | 주요 Journey 3: 예산 설정 → KPI/예산 현황/대시보드 위젯 일관 · 예정 결제 [지출로 기록] → 거래 반영 → 알림 연동 | XFlow | TODO | - | - |
+| QA-REG-04 | Yes | 주요 Journey 4: 메모 작성 → 일정/지출로 연결 → 역방향 표시 → 메모 삭제/Undo | XFlow | TODO | - | - |
+| QA-REG-05 | Yes | 주요 Journey 5: 대시보드 KPI/위젯 클릭 → 모듈 이동 → 뒤로가기 Return Context · Dashboard Query 진입 | Navigation | TODO | - | - |
+| QA-REG-06 | Yes | 주요 Journey 6: 빠른 등록 · 통합 검색 · 알림 패널에서 각 모듈 Add/상세 진입 후 복귀 | XFlow | TODO | - | - |
+| QA-REG-07 | Yes | Journey 7: 대시보드 편집(이동/리사이즈/추가/제거/초기화) 후 재로드 및 Desktop/Mobile Layout 분리 | XFlow | TODO | - | - |
+| QA-REG-08 | Yes | Journey 8: 설정 일반 주 시작일 변경 → Calendar/Settings 반영 · 연동 상태 변경 → Sidebar/메일 위젯/메일 목록 일관 | XFlow | TODO | - | - |
+| QA-REG-09 | Yes | 전 Viewport Smoke: Desktop 1280×800 · Tablet 900×1000 · Mobile 390×844 (전 Route 렌더·Overlay 종류·가로 스크롤 없음) | Responsive | TODO | - | - |
+| QA-REG-10 | Yes | Persistence: 전 모듈 데이터·Filter·Layout·설정 새로고침/재방문 후 유지 | Regression | TODO | - | - |
+| QA-REG-11 | Yes | Export/Import Roundtrip: 전 Table 데이터 내보내기 → 변경 → 가져오기 후 전 모듈 화면 일치 | XFlow | TODO | - | - |
+| QA-REG-12 | Yes | Loading/Empty/Error 상태 총점검(fault delay/fail 주입, 전 모듈) | Regression | TODO | - | - |
+| QA-REG-13 | Yes | Scope 미노출 총점검: Google Calendar 연동/2-1-1/Phase 2/Reserved 기능, 메모 시간·반복·알림·우선순위, 설정 확장 항목 미노출 | Scope | TODO | - | - |
+| QA-REG-14 | Yes | 운영 빌드 점검: dist에 __myerp/MockProvider/Mock 데이터 미포함 · 외부 Font CDN 0 | Auto | TODO | - | - |
+| QA-REG-15 | Yes | Console/Network 총점검: 전 Route Console Error 0 · 외부 요청 없음 | Regression | TODO | - | - |
+| QA-REG-16 | Yes | 접근성 총점검: 3 Viewport axe Serious/Critical 0 · 키보드 Overlay Focus | Regression | TODO | - | - |
+| QA-REG-17 | Yes | 자동 검증: npm run check(typecheck · lint · test · build) + Playwright e2e 전체 PASS | Auto | TODO | - | - |
