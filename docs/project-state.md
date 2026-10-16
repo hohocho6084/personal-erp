@@ -3,13 +3,13 @@
      Stage 6~8 동안 dev-lead가 Active Agent / Active Work Unit / Environment / Last Handoff를 갱신한다(Current Stage는 CEO만).
      다른 Agent는 이 파일을 수정하지 않고 결과를 반환한다. -->
 
-- Current Stage: 5 Design
-- Stage Status: IN_PROGRESS · ui-designer 시안 작성 → 사용자 확정 전 Final 아님 · Stage 6 Technical Design 미시작
-- Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = Stage 5 Design을 ui-designer로 진행(A안) · DESIGN.md는 REFERENCE ONLY · Screen ID · Navigation · 기능 · Layout · Responsive 구조 변경 없음
-- Active Agent: ui-designer
+- Current Stage: 6 Technical Design (진입 대기 · dev-lead 미실행)
+- Stage Status: PENDING · Stage 5 SKIPPED 처리 완료 → 다음 = dev-lead Technical Design
+- Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
+- Active Agent: -
 - Active Work Unit: -
 - Blockers: none
-- Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
+- Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
 
 ## Source of Truth
@@ -27,17 +27,17 @@
 | Mail | docs/wireframe/Personal ERP Mail v1 Wireframe.dc.html | CURRENT | Inbox Viewer 3-1 · 3-2 · E1–E22 · Gmail API = 후속 Integration (구현 범위 아님) |
 | Settings | docs/wireframe/Personal ERP Settings v1 Wireframe.dc.html | CURRENT | Global Settings 5-1 · 5-1-1 · 5-2 · 5-3 · ST1–ST8 |
 | IA | docs/wireframe/Personal ERP IA v5.dc.html | CURRENT | Structure / Navigation / Screen hierarchy / Canonical Screen ID / Cross-module route · 모듈 Wireframe 상세 UI를 덮어쓰지 않음 |
-| Visual | - | PENDING | design-system · final design 미작성 (Stage 5). DESIGN.md는 아래 Design Reference |
 | Technical | - | PENDING | tech-design · Environment는 Stage 6 dev-lead가 작성 |
 | Decision History | docs/wireframe/Personal ERP Decision Log v5.dc.html | HISTORY | 결정 이력 · 변경 이유 · 제외 대안만 · 구현 기준 아님 · 다음 번호 DB42– · F55– · M22– · E23– · ST9– |
-| Design Reference | docs/design/references/ | REFERENCE ONLY | DESIGN.md = 시각 참고 자료 (타 서비스 스타일 레퍼런스) · 기능 / 정책 / Screen ID / Navigation Authority 아님 |
+| Design Reference | docs/design/references/ | REFERENCE ONLY | VISUAL REFERENCE · DESIGN.md = 구현 Visual의 기본 출발점(Tone · Color 방향 · Surface / Card · Typography 위계 분위기 · Spacing · Border / Radius · Density · Component 시각 처리만 참고) · 타 서비스(Ease Health) 자료이므로 기능 · IA · 화면 구조 · 헬스케어 전용 Component는 참고 금지 · 기능 / 정책 / Screen ID / Navigation / Widget / Layout Authority 아님 · 원본 폰트(유료 · 한글 미지원)는 Technical Design에서 구현 가능한 대체 폰트 제안 |
+| Design Concepts (미채택) | docs/design/시안1-그린하우스.html · 시안2-슬레이트.html · 시안3-워밍-그래파이트.html | OLD | 미채택 Draft (fc577e3) · 구현 기준 아님 · Final Design / Product Source로 승격하지 않음 |
 
 **구현 해석 우선순위** (같은 내용을 여러 문서가 설명하면 상위 Authority 기준 · 새 충돌 해결 규칙 아님 · CURRENT끼리 실제 충돌 시 CEO Escalate)
 1. 해당 기능을 소유한 최신 Module Wireframe + 적용되는 최신 Policy (CURRENT)
 2. IA v5 — 구조 / Navigation / Canonical ID (CURRENT)
 3. Decision Log v5 — History / Rationale (HISTORY)
 4. Design Reference — Visual reference only (REFERENCE ONLY)
-5. OLD / Archive / Prototype — 구현 기준 사용 금지 (현재 저장소에 해당 파일 없음)
+5. OLD / Archive / Prototype — 구현 기준 사용 금지 (현재 해당 = 미채택 Design Concepts 3종)
 
 ## Environment
 <!-- Owner: dev-lead. 실제 저장소에서 확인한 값만. 없으면 "-" -->
@@ -57,10 +57,10 @@
 <!-- 덮어쓴다. 누적하지 않는다. -->
 
 - From: CEO
-- To: ui-designer (Stage 5 Design)
-- Stage / Work Unit: Stage 5 진입 · Visual System 시안
+- To: dev-lead (Stage 6 Technical Design · 아직 실행하지 않음)
+- Stage / Work Unit: Stage 5 SKIPPED · Stage 6 진입 대기
 - Completed IDs: -
 - Changed Files: docs/project-state.md
-- Validation / Evidence: Stage 4 Exit = Manifest 확정(47e0401) · Platform / Visual 진행 방식 사용자 확정(2026-10-16)
+- Validation / Evidence: Manifest(47e0401) 유지 · Stage 5 SKIP 사용자 확정(2026-10-16) · ui-designer 시안 3종(fc577e3) = 미채택 Draft · Product docs 변경 없음
 - Open Issues / Blockers: none
-- Next Entry Condition: 시안 중 사용자 선택 → design-system · final design 사용자 확정 → Manifest Visual CURRENT → Stage 6 dev-lead
+- Next Entry Condition: dev-lead가 Manifest CURRENT(Wireframe · Policy · IA) + Visual Reference(DESIGN.md · 대체 폰트 제안 포함)로 tech-design · development-checklist · Environment 작성
