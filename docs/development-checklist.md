@@ -26,7 +26,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | DEV-G-01 | Yes | Scaffold · Token · App Shell · Overlay/Toast/Undo · DB Schema · Test Hook | DONE | feature/DEV-G-01-scaffold (merged, deleted) | 0/5 | 0/3 | PASS (check · e2e 30/30 · dist grep 0) | PASS 12/12 | bfe5ee4 (impl 3bebc25) | - |
 | DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | DONE | feature/DEV-2-1-calendar (merged, deleted) | 3/5 | 0/3 | PASS (check · e2e @2-1 43 pass/2 skip · @G-01 30/30) | PASS 12/12 | 2c1bef0 (impl 50d8757) | - |
-| DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | SELF_TEST | feature/DEV-2-3-event-form | 0/5 | 0/3 | PASS (check · vitest 44/44 · e2e 전체 131 pass/5 skip · @2-3 + @2-1 43/2skip) | - (Self Test PASS 후 QA 진입 대기) | - | ST Retry 초기화(dev-lead, L2): 5회 실패 원인은 개별 수정된 버그 2건+테스트 오류 3건으로 전부 해소, 최종 전체 Self Test PASS. 반복 원인 아님, 설계 문제 없음 |
+| DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | QA | feature/DEV-2-3-event-form | 0/5 | 0/3 | PASS (check · vitest 44/44 · e2e 전체 131 pass/5 skip · @2-3 + @2-1 43/2skip) | TESTING | - | ST Retry 초기화(dev-lead, L2): 5회 실패 원인은 개별 수정된 버그 2건+테스트 오류 3건으로 전부 해소, 최종 전체 Self Test PASS. 반복 원인 아님, 설계 문제 없음 |
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | TODO | - | 0/5 | 0/3 | - | - | - | - |
