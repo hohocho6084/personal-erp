@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"><style>
+body{margin:0;background:#f0eee9;font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+a{color:#2a78d6}a:hover{color:#1b5599}
+.turn{padding:40px 44px 32px}
+.thd{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.tid{font:700 10px 'Space Mono',monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px}
+.tname{font:700 16.3px/1.2 'IBM Plex Sans KR',sans-serif;color:#1a1a1a}
+.tnote{font:400 12px 'IBM Plex Sans KR',sans-serif;color:rgba(0,0,0,.42)}
+.sec{box-sizing:border-box;width:1240px;background:#fff;border:2px solid #1a1a1a;border-radius:6px;padding:16px 18px 18px;margin:0 0 22px;scroll-margin-top:16px}
+.shd{display:flex;align-items:baseline;gap:9px;margin:0 0 10px;padding-bottom:7px;border-bottom:1.5px dashed rgba(0,0,0,.22)}
+.sid{font:700 10.5px 'Space Mono',monospace;padding:3px 7px;background:#ffe6cc;border:1.5px solid #1a1a1a;color:#1a1a1a;border-radius:5px;text-decoration:none}
+.sname{font:700 14.6px 'IBM Plex Sans KR',sans-serif;color:#1a1a1a}
+.snote{font:400 11.6px 'IBM Plex Sans KR',sans-serif;color:rgba(0,0,0,.45)}
+p{margin:0 0 9px;font:400 13.3px/1.5 'IBM Plex Sans KR',sans-serif;color:rgba(0,0,0,.62)}
+p b,li b{color:rgba(0,0,0,.88);font-weight:700}
+ul{margin:0 0 9px;padding-left:19px}
+li{font:400 13.3px/1.5 'IBM Plex Sans KR',sans-serif;color:rgba(0,0,0,.62);margin:0 0 2px}
+pre{margin:0;font:400 12.5px/1.6 'Space Mono',monospace;color:#333;background:#fbfaf7;border:1.5px solid rgba(0,0,0,.2);border-radius:4px;padding:12px 14px;overflow:auto}
+table{border-collapse:collapse;width:100%;background:#fff;border:1.5px solid rgba(0,0,0,.45)}
+th{background:#f2f0ec;border-bottom:1.5px solid rgba(0,0,0,.45);border-right:1px solid rgba(0,0,0,.12);padding:5px 8px;font:700 11.2px 'IBM Plex Sans KR',sans-serif;color:rgba(0,0,0,.75);text-align:left;vertical-align:middle}
+td{border-bottom:1px solid rgba(0,0,0,.12);border-right:1px solid rgba(0,0,0,.12);padding:5px 8px;font:400 11.6px/1.35 'IBM Plex Sans KR',sans-serif;color:rgba(0,0,0,.7);vertical-align:top}
+td:first-child{font:700 11px 'Space Mono',monospace;color:#1a1a1a;white-space:nowrap}
+tr.mod td{background:#1a1a1a;color:#fff;font:700 12px 'IBM Plex Sans KR',sans-serif}
+.ty{font:700 11px 'Space Mono',monospace;color:#1a1a1a;white-space:nowrap}
+.box{box-sizing:border-box;border:2px solid #1a1a1a;border-radius:4px;background:#fbfaf7;padding:9px 11px}
+.box h6{margin:0 0 5px;font:700 12.9px 'IBM Plex Sans KR',sans-serif;color:#1a1a1a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{background:#ffe6cc}
+.chip{display:inline-block;border:1.5px solid #1a1a1a;border-radius:4px;padding:1px 7px;font:700 10.3px 'IBM Plex Sans KR',sans-serif;background:#ffe6cc;color:#1a1a1a}
+</style></helmet>
+<section class="turn">
+<div class="thd"><span class="tid">IA v5</span><span class="tname">MY.ERP 전체 서비스 IA · Personal ERP v5</span><span class="tnote">v1 IA Freeze · 기준 문서 = 최신 Wireframe + 최신 Policy (Source of Truth) · v4 = Finance v2 Wireframe 동기화(4-1-3 카테고리 관리 추가 · 4-1-1 / 4-3 Type · 진입점 정정) · v5 = Memo v1 Wireframe 동기화(6-1 · 6-2 · 6-2-1 상세 · 오늘 할 일 KPI Context · 6-2-1 Presentation) · Mail v1 Wireframe 동기화(3-1 Filter · 3-1 목적 · 3-2 Action · Gmail 상태 Chip) · Dashboard 정책/구조 변경 없음</span></div>
+<p style="width:1240px;box-sizing:border-box">이 문서는 화면 UI가 아니라 <b>모듈 · 화면 · 관계 · 진입 경로</b>를 확정합니다. Dashboard(1-x)는 UX Freeze 상태를 그대로 옮겨 적었고, 새로 정의한 것은 2~6번 모듈의 화면 범위와 번호입니다. 이후 Calendar → Finance → Memo/Task → Mail → Settings Wireframe은 이 번호 체계를 그대로 씁니다.</p>
+
+<div class="sec" id="ia-1">
+<div class="shd"><span class="sid">1</span><span class="sname">IA 설계 원칙</span></div>
+<ul>
+<li><b>Dashboard = Summary + Custom Widget Grid.</b> 상단 Summary 4개는 고정(이동·크기 변경·제거 불가)이고, 그 아래 4칸 Custom Widget Grid 만 사용자가 구성한다. Dashboard 의 월간 캘린더는 Calendar 전체 페이지(2-x)를 대체하지 않고 <b>빠른 월간 Scan · 특정 날짜 Preview</b> 역할만 한다.</li>
+<li><b>Dashboard는 View / Aggregation Layer.</b> 데이터의 소유자는 각 모듈이고, Dashboard는 요약과 진입만 담당한다. KPI 클릭 = Summary → Module Detail.</li>
+<li><b>한 기능은 한 곳에만.</b> 같은 기능을 두 메뉴에 두지 않는다. 다른 모듈에서 필요하면 메뉴를 복제하지 않고 그 화면으로 이동한다.</li>
+<li><b>Page는 최소, 나머지는 State.</b> 목록·상세처럼 독립적으로 링크·복귀할 대상만 Page. 입력·확인·미리보기는 Modal / Sheet / Panel / Popover.</li>
+<li><b>Add와 Edit는 같은 Form.</b> 같은 데이터를 다루면 mode(add/edit)만 다른 하나의 화면으로 관리한다.</li>
+<li><b>Empty / Loading / Error는 화면이 아니라 State.</b> Screen Inventory의 States 컬럼으로만 관리한다.</li>
+<li><b>필터는 화면이 아니라 파라미터.</b> "이번 달 지출", "카테고리별 지출", "안 읽은 메일"은 모두 같은 목록 화면의 진입 파라미터다.</li>
+<li><b>2~3단계 도달.</b> 핵심 행동(일정 추가 · 지출 입력 · 메모 작성)은 어느 화면에서든 빠른 등록으로 1단계에 도달한다.</li>
+<li><b>Context 유지.</b> 모듈 간 이동은 되돌아올 경로를 항상 남긴다(§9).</li>
+<li><b>과도한 확장 금지.</b> v1에 근거가 없는 기능·메뉴는 만들지 않는다. Mail은 Gmail 대체가 아니라 확인 창구다.</li>
+<li><b>하나의 실제 Screen은 하나의 Canonical ID만 가진다.</b> 기존 Wireframe 번호가 존재하는 경우 삭제·변경하지 않고 Reference Mapping(§13)으로만 유지한다.</li>
+<li><b>미확정 기능은 확정 Flow에 넣지 않는다.</b> 검토가 끝나지 않은 연동·필드는 Sitemap·Navigation Map에 넣지 않고 Open Issue(§14)에만 남긴다.</li>
+<li><b>외부 서비스 연동 화면은 현재 단계에서 UI/UX 구조와 상태를 정의하며, 실제 API 연동 구현 완료를 의미하지 않는다.</b> Gmail API Integration = 후속 Integration 단계 · Google Calendar Integration = Phase 2. 현재 IA에서는 연동 화면 구조(3-1 · 3-2 · 5-1)와 UX State만 관리한다. 실제 API가 연결되기 전에는 실사용 데이터 조회·처리가 불가능한 것으로 본다.</li>
+</ul>
+</div>
+
+<div class="sec" id="ia-2">
+<div class="shd"><span class="sid">2</span><span class="sname">최종 Top-level Navigation</span><span class="snote">모듈 6개 + Global Utility 3개</span></div>
+<div class="two">
+<div class="box"><h6>Desktop · Sidebar</h6>
+<ul style="margin-bottom:0">
+<li>대시보드 <span style="font:700 11px 'Space Mono'">1</span></li>
+<li>캘린더 <span style="font:700 11px 'Space Mono'">2</span></li>
+<li>메일 <span style="font:700 11px 'Space Mono'">3</span></li>
+<li>가계부 <span style="font:700 11px 'Space Mono'">4</span> — 거래 / 예산 현황 / 예정 결제 / 리포트</li>
+<li>메모 · 할 일 <span style="font:700 11px 'Space Mono'">6</span></li>
+<li>설정 <span style="font:700 11px 'Space Mono'">5</span> (사이드바 최하단)</li>
+</ul>
+</div>
+<div class="box"><h6>Mobile · Bottom Navigation</h6>
+<ul style="margin-bottom:0">
+<li>대시보드 · 캘린더 · <b>＋ 빠른 등록</b>(중앙) · 가계부 · 더보기</li>
+<li><b>더보기</b> 안: 메모·할 일 / 메일 / 설정</li>
+<li>Reports는 Top-level Navigation이 아니며, 가계부 내부 탭으로 접근한다.</li>
+</ul>
+</div>
+</div>
+<p style="margin-top:10px"><b>모듈명 검토 결과.</b> 취향이 아니라 기능 범위 기준으로 두 곳만 바꿉니다. ① <b>Finance → "가계부"</b>(UI 표기): v1 범위가 개인의 수입·지출·예산이고, "재정/Finance"는 자산·투자까지 기대하게 만든다. 수입도 다루므로 "지출"은 쓰지 않는다. 코드/문서상 모듈 코드명은 Finance 유지. ② <b>Memo/Task → "메모 · 할 일"</b>: 두 성격을 한 모듈에서 다루는 구조(§11)를 이름이 그대로 설명한다. Dashboard / Calendar / Mail / Settings는 기능 범위와 이름이 일치해 변경하지 않고, <b>Reports는 Top-level에서 제외</b>(§10)합니다.</p>
+</div>
+
+<div class="sec" id="ia-3">
+<div class="shd"><span class="sid">3</span><span class="sname">전체 Sitemap Tree</span></div>
+<pre>MY.ERP
+│
+├ 1  대시보드 ................................. Dashboard v3 Wireframe 기준
+│   ├ 1-1    대시보드 홈                        Page
+│   │   │
+│   │   │   Summary (고정 · 이동 · 크기 변경 · 제거 불가)
+│   │   │      오늘 할 일 · 안 읽은 메일 · 이번 달 지출 · 예산
+│   │   │
+│   │   │   Custom Widget Grid (4칸 · 편집 가능)
+│   │   │      기본   오늘 타임라인 · 최근 메일 · 카테고리별 지출 · 다가오는 결제 · 메모
+│   │   │      선택   예산 현황 · 월간 캘린더
+│   │   │
+│   │   ├ 1-1-2  빠른 등록                      Dropdown   ← Global Utility
+│   │   ├ 1-1-3  알림 패널                      Panel      ← Global Utility
+│   │   ├ 1-1-4  통합 검색 결과                 Page       ← Global Utility
+│   │   ├ 1-1-5a → 4-1-2  영수증 미리보기       Modal      Reference only
+│   │   ├ 1-1-5b → 4-2-1  예산 설정             Sheet      Reference only
+│   │   ├ 1-1-6  → 6-1    메모 · 할 일 목록     Page       Reference only
+│   │   └ 1-1-7  → 6-2    메모 시트             Sheet      Reference only
+│   ├ 1-2    대시보드 편집 모드
+│   │   ├ 1-2-1  편집 모드 기본                 State
+│   │   ├ 1-2-2  위젯 드래그 · Auto Reflow      State      Collision Detection · Grid Snap
+│   │   ├ 1-2-3  위젯 리사이즈 · Size Snap      State      Span + 정보량 동시 변경
+│   │   ├ 1-2-4  위젯 옵션 메뉴                 Popover    크기 변경 · 위젯 설정 · 대시보드에서 제거
+│   │   └ 1-2-5  기본값 초기화 확인             Modal
+│   └ 1-3    위젯 시스템
+│       ├ 1-3-1  위젯 추가 드로어               Drawer     추가된 위젯 = Dimmed · 재추가 불가
+│       ├ 1-3-2  Size Preview Panel             State      지원 Size별 실제 UI · Drag Add 출발점
+│       └ 1-3-3  Size · Footprint · Density 정책 Policy    (화면 아님 · 정책 문서)
+│
+├ 2  캘린더 ................................... Calendar  ← 기준 = Personal ERP Calendar v2
+│   ├ 2-1    월 뷰                              Page
+│   │   └ 2-1-1  캘린더 필터                    Popover    (Phase 2 Reserved · v1 미노출 · Calendar v2 D14–D16)
+│   ├ 2-2    일 뷰                              Page
+│   ├ 2-3    일정 추가 / 수정                   Modal(D) · Sheet(M)  ※ 하나의 Form
+│   │   └ 2-3-1  반복 설정                      Popover
+│   └ 2-4    일정 상세                          Modal
+│       └ 2-4-1  일정 삭제 확인                 Modal
+│
+├ 3  메일 ..................................... Mail (확인 창구 · Gmail 대체 아님 · Gmail 연동 전제 UI/UX 설계 범위)
+│   ├ 3-1    받은편지함                         Page   (필터: 전체 · 안 읽음 · 읽음 · Header Gmail 상태 Chip → 5-1)
+│   └ 3-2    메일 상세                          Modal  → [Gmail에서 열기] 외부 링크
+│
+├ 4  가계부 ................................... Finance
+│   ├ 4-1    거래 목록                          Page   (기간 · 타입 · 카테고리 파라미터)
+│   │   ├ 4-1-1  거래 상세                      Drawer(≥768) · Sheet(≤767)
+│   │   ├ 4-1-2  영수증 미리보기                Modal  (Ref 1-1-5a)
+│   │   └ 4-1-3  카테고리 관리                  Modal(≥768) · Sheet(≤767)  ※ 4-1 Modal State · Page 아님
+│   ├ 4-2    예산 현황                          Page   View
+│   │   └ 4-2-1  예산 설정                      Sheet  Edit (Ref 1-1-5b)
+│   ├ 4-3    거래 입력 / 수정                   Drawer(≥768) · Sheet(≤767) ※ 수입·지출 공용
+│   ├ 4-4    리포트                             Page   (탭: 월별 추이 · 카테고리별)
+│   └ 4-5    예정 · 반복 결제                   Page
+│       └ 4-5-1  반복 결제 설정                 Sheet
+│
+├ 5  설정 ..................................... Settings
+│   ├ 5-1    연동                               Page   (Gmail · Google Calendar · UI/UX 구조와 State만 정의)
+│   │   └ 5-1-1  연동 해제 확인                 Modal
+│   ├ 5-2    일반                               Page   (주 시작일 · 통화 KRW 고정)
+│   └ 5-3    데이터 관리                        Page   (내보내기 · 가져오기)
+│
+└ 6  메모 · 할 일 ............................. Memo / Task
+    ├ 6-1    메모 · 할 일 목록                  Page   (Ref 1-1-6)
+    └ 6-2    메모 상세 / 작성 / 수정 시트       Sheet  (Ref 1-1-7)
+        └ 6-2-1  연결 대상 선택                 Modal(≥768) · Sheet(≤767)  (기존 일정 · 거래 연결)</pre>
+<p style="margin:10px 0 0">Top-level 순서는 <b>사이드바 노출 순서(1 대시보드 · 2 캘린더 · 3 메일 · 4 가계부 · 6 메모·할 일 · 5 설정)</b>와 번호를 분리했습니다. 번호 5 = 설정은 Dashboard v2가 이미 <b>5-1 = 설정 › 연동</b>으로 참조하고 있어 유지하고, 메모·할 일은 신규 번호 6을 받되 사이드바에서는 설정 위에 놓습니다. 번호는 참조용 식별자, 순서는 UI 결정으로 봅니다.</p>
+</div>
+
+<div class="sec" id="ia-4">
+<div class="shd"><span class="sid">4</span><span class="sname">화면 번호 체계</span></div>
+<ul>
+<li><b>N</b> = 모듈, <b>N-n</b> = 독립 Page, <b>N-n-m</b> = 그 Page에 종속된 Modal / Sheet / Popover / State.</li>
+<li>Modal · Drawer · Sheet · Popover · Dropdown · Panel도 <b>모두 고유 번호</b>를 받는다(참조 가능해야 하므로).</li>
+<li>같은 Page의 상태(편집 모드, 드래그, 필터, 리사이즈)는 <b>하위 번호 또는 States 컬럼</b>으로 관리하고 새 Page를 만들지 않는다.</li>
+<li>Empty / Loading / Error는 번호를 만들지 않고 <b>States 컬럼</b>에만 적는다.</li>
+<li>Add / Edit가 같은 Form이면 <b>한 번호</b>(2-3, 4-3, 6-2)에 mode만 다르게 둔다.</li>
+<li><b>Canonical ID는 소유 모듈 번호.</b> Dashboard에서 진입하는 타 모듈 화면의 Canonical ID는 4-1-2(영수증) · 4-2-1(예산 설정) · 6-1(메모·할 일 목록) · 6-2(메모 시트)이고, 1-1-5a · 1-1-5b · 1-1-6 · 1-1-7은 <b>Wireframe v2 Entry Reference</b>로만 쓴다(§13). Screen Inventory에서 중복 카운트하지 않는다.</li>
+<li><b>Policy 성격의 항목도 번호를 받는다.</b> 1-3-3처럼 사용자가 이동하는 화면이 아닌 정책·규격은 Type을 <b>Policy</b>로 표기해 Page와 구분한다.</li>
+<li>한 번 부여한 번호는 이후 Wireframe에서 변경하지 않는다. 화면 추가는 <b>뒤 번호 추가</b>로만 한다.</li>
+</ul>
+</div>
+
+<div class="sec" id="ia-5">
+<div class="shd"><span class="sid">5</span><span class="sname">Screen Inventory</span><span class="snote">이후 Wireframe 작업의 기준 표 · Canonical ID 기준 38행 (Page 13 · Modal 8 · Sheet 3 · 추가/수정 공용 Form 2 · Dropdown·Panel·Popover·Drawer 7 · State 4 · Policy 1 · 중복 없음) · Dashboard 참조 번호는 §13</span></div>
+<table>
+<tr><th style="width:56px">ID</th><th style="width:150px">화면명</th><th style="width:82px">Type</th><th style="width:78px">Parent</th><th style="width:132px">진입점</th><th>목적</th><th style="width:150px">주요 액션</th><th style="width:150px">이동</th><th style="width:170px">States</th></tr>
+<tr class="mod"><td style="color:#fff">1</td><td colspan="8">대시보드 · Dashboard — UX Freeze (Dashboard v3 Wireframe 기준)</td></tr>
+<tr><td>1-1</td><td>대시보드 홈</td><td class="ty">Page</td><td>—</td><td>로그인 직후 · 사이드바</td><td>고정 KPI 4개 + 내 위젯으로 오늘 상태 파악</td><td>KPI 클릭 · 위젯 CTA</td><td>1-1-2 · 1-1-3 · 1-1-4 · 1-2-1 · 1-3-1 · 2-x · 3-1 · 4-x · 6-x</td><td>위젯 없음 · 로딩 · Gmail 미연동</td></tr>
+<tr><td>1-1-2</td><td>빠른 등록</td><td class="ty">Dropdown</td><td>Global</td><td>상단바 [+ 빠른 등록]</td><td>무엇을 만들지만 고르고 입력 화면으로</td><td>종류 선택</td><td>2-3 · 4-3 · 6-2</td><td>최근 항목 없음</td></tr>
+<tr><td>1-1-3</td><td>알림 패널</td><td class="ty">Panel</td><td>Global</td><td>상단바 🔔</td><td>임박 일정 · 결제 예정 · 예산 경고 모아 보기</td><td>줄 클릭 · 모두 읽음</td><td>2-4 · 4-3 · 4-2</td><td>알림 없음</td></tr>
+<tr><td>1-1-4</td><td>통합 검색 결과</td><td class="ty">Page</td><td>Global</td><td>상단바 검색창</td><td>일정 · 메일 · 거래 동시 검색</td><td>탭 전환 · 결과 클릭</td><td>2-4 · 3-2 · 4-1-1</td><td>결과 없음 · 로딩</td></tr>
+<tr><td>1-2-1</td><td>편집 모드 기본</td><td class="ty">State</td><td>1-1</td><td>[대시보드 편집]</td><td>위젯 배치 편집 상태</td><td>드래그 · 리사이즈 · 제거</td><td>1-2-2~5 · 1-3-1</td><td>KPI 잠김 · 조작 즉시 저장</td></tr>
+<tr><td>1-2-2</td><td>위젯 드래그</td><td class="ty">State</td><td>1-2-1</td><td>헤더 핸들 드래그</td><td>순서 변경 중 피드백</td><td>드롭</td><td>1-2-1</td><td>드롭 가능 · 불가</td></tr>
+<tr><td>1-2-3</td><td>위젯 리사이즈</td><td class="ty">State</td><td>1-2-1</td><td>◢ 핸들 드래그</td><td>지원 크기 안에서 칸 수 변경</td><td>드롭</td><td>1-2-1</td><td>지원 크기 외 거부</td></tr>
+<tr><td>1-2-4</td><td>위젯 옵션 메뉴</td><td class="ty">Popover</td><td>1-2-1</td><td>위젯 헤더 ⋯</td><td>크기 변경 · 설정 · 대시보드에서 제거</td><td>메뉴 선택</td><td>1-2-1 · 1-3-2</td><td>—</td></tr>
+<tr><td>1-2-5</td><td>기본값 초기화 확인</td><td class="ty">Modal</td><td>1-2-1</td><td>[기본값으로 초기화]</td><td>배치만 초기화 확인</td><td>확인 · 취소</td><td>1-2-1</td><td>5초 되돌리기</td></tr>
+<tr><td>1-3-1</td><td>위젯 추가 드로어</td><td class="ty">Drawer</td><td>1-1 / 1-2-1</td><td>[+ 위젯 추가]</td><td>위젯 선택 · 이미 추가된 위젯 상태 확인 · Size Preview 진입</td><td>위젯 [선택]</td><td>1-3-2</td><td>이미 추가됨 · 검색 결과 없음</td></tr>
+<tr><td>1-3-2</td><td>Size Preview Panel</td><td class="ty">State</td><td>1-3-1</td><td>1-3-1 위젯 [선택]</td><td>Size별 실제 UI 확인 · 원하는 Size Preview Card Drag → Grid 위치 Drop → Widget 생성</td><td><b>Drag Add</b>(Primary) · Click Add(접근성 보조)</td><td>1-3-1</td><td>미지원 크기 비활성</td></tr>
+<tr><td>1-3-3</td><td>반응형 · 레이아웃 정책</td><td class="ty">Policy</td><td>1-3</td><td>화면 아님 (Wireframe v2 정의 · UX 규격)</td><td>Desktop 4-column Grid · S/M/L/W · Column×Row Span · Drag/Resize/Reorder · Auto Compact / Mobile 1-column · Compact·Standard 2단계 · Resize Handle 없음 · Vertical Reorder</td><td>—</td><td>1-1 · 1-2-1 · 1-3-1 구현 규격</td><td>Persistence: Local Storage · Auto Save · Desktop/Mobile 레이아웃 분리 / Reset: 기본 레이아웃 · Undo</td></tr>
+<tr class="mod"><td style="color:#fff">2</td><td colspan="8">캘린더 · Calendar — 기준 = Personal ERP Calendar v2</td></tr>
+<tr><td>2-1</td><td>월 뷰</td><td class="ty">Page</td><td>—</td><td>사이드바 · 위젯 [캘린더 전체 보기]</td><td>월간 일정 확인</td><td>날짜 선택 · 월 이동</td><td>2-2 · 2-3 · 2-4</td><td>Empty · Loading · Save Error (Calendar v2 기준 · Google Sync State 없음)</td></tr>
+<tr><td>2-1-1</td><td>캘린더 필터</td><td class="ty">Popover</td><td>2-1</td><td>—</td><td>Phase 2 Reserved · v1 미노출 (Calendar v2 D14–D16). v1에서는 Filter Entry · Source Toggle · Google Calendar 관련 UI를 노출하지 않음</td><td>—</td><td>—</td><td>Screen ID 유지</td></tr>
+<tr><td>2-2</td><td>일 뷰</td><td class="ty">Page</td><td>2-1</td><td>월 뷰 날짜 클릭 · 위젯 "이후 n건 더"</td><td>하루 일정 시간순 확인</td><td>일정 클릭 · 빈 시간대 클릭</td><td>2-4 · 2-3(시간 프리필)</td><td>해당 날짜 일정 없음</td></tr>
+<tr><td>2-3</td><td>일정 추가 / 수정</td><td class="ty">Modal · Sheet</td><td>2-1 / 2-2 / 2-4</td><td>[+ 일정 추가] · 빠른 등록 · 빈 시간대 · 상세 [수정] · 메모 [일정으로 만들기]</td><td>하나의 Form으로 추가와 수정 모두 처리</td><td>저장</td><td>호출한 화면으로 복귀</td><td>추가 · 수정 · 날짜/시간 프리필 · 종일 · 반복 · 저장 실패</td></tr>
+<tr><td>2-3-1</td><td>반복 설정</td><td class="ty">Popover</td><td>2-3</td><td>Form 반복 필드</td><td>반복 주기 지정</td><td>주기 선택</td><td>2-3</td><td>반복 없음(기본)</td></tr>
+<tr><td>2-4</td><td>일정 상세</td><td class="ty">Modal</td><td>2-1 / 2-2</td><td>일정 클릭 · 알림 · 검색 결과</td><td>일정 내용과 연결된 메모 확인</td><td>수정 · 삭제</td><td>2-3 · 2-4-1 · 6-2</td><td>반복 일정</td></tr>
+<tr><td>2-4-1</td><td>일정 삭제 확인</td><td class="ty">Modal</td><td>2-4</td><td>상세 [삭제]</td><td>삭제 범위 확인</td><td>확인 · 취소</td><td>2-1 / 2-2 복귀</td><td>단일 일정 · 반복(이 일정만 / 이후 모두)</td></tr>
+<tr class="mod"><td style="color:#fff">3</td><td colspan="8">메일 · Mail — 확인 창구 범위 고정 · Gmail 연동을 전제로 한 UI/UX 설계 범위 (실제 Gmail API 구현 = 후속 Integration 단계 · 연결 전에는 실사용 데이터 조회·처리 불가)</td></tr>
+<tr><td>3-1</td><td>받은편지함</td><td class="ty">Page</td><td>—</td><td>사이드바 · KPI 안 읽은 메일(필터=안 읽음) · 최근 메일 위젯 [메일 전체 보기](필터=전체) · 위젯 Row = 3-2 직접 진입</td><td>최근 메일과 아직 읽지 않은 메일을 빠르게 확인 (서비스가 중요 · 확인 필요 여부를 판단하지 않음) · Filter = 전체 / 안 읽음 / 읽음 (중요 Filter 없음 · 중요도 / Label은 Gmail Integration 이후 재검토)</td><td>필터 전환 · 메일 클릭 · Gmail 상태 Chip</td><td>3-2 · 5-1 · Gmail(외부)</td><td>연동 필요 · 로딩 · 동기화 오류 · 안 읽은 메일 없음</td></tr>
+<tr><td>3-2</td><td>메일 상세</td><td class="ty">Modal</td><td>3-1</td><td>메일 행 · 검색 결과</td><td>본문 확인 후 원본으로 이동</td><td>[Gmail에서 열기] (읽음 / 안 읽음은 표시만 · 진입 시 Gmail 읽음 변경 여부 = Integration 단계 결정)</td><td>Gmail(외부) · 3-1 복귀</td><td>로딩 · 본문 로드 실패</td></tr>
+<tr class="mod"><td style="color:#fff">4</td><td colspan="8">가계부 · Finance — Reports 포함</td></tr>
+<tr><td>4-1</td><td>거래 목록</td><td class="ty">Page</td><td>—</td><td>사이드바 · KPI 이번 달 지출 · 카테고리 막대(카테고리 필터) · 검색</td><td>기간·타입·카테고리 기준 수입/지출 확인</td><td>필터 · 행 클릭 · [카테고리 관리]</td><td>4-1-1 · 4-3 · 4-1-2 · 4-1-3</td><td>거래 없음 · 로딩 · 필터 결과 없음</td></tr>
+<tr><td>4-1-1</td><td>거래 상세</td><td class="ty">Drawer · Sheet</td><td>4-1</td><td>거래 행 클릭</td><td>단일 거래 내용·영수증·연결 메모 확인</td><td>수정 · 삭제</td><td>4-3 · 4-1-2 · 6-2</td><td>영수증 있음/없음 · 반복 결제에서 생성됨</td></tr>
+<tr><td>4-1-2</td><td>영수증 미리보기 <span class="chip">Ref 1-1-5a</span></td><td class="ty">Modal</td><td>4-1 / 4-1-1</td><td>영수증 Thumbnail / Image 클릭 (대시보드 거래 행 📎 = Ref 1-1-5a)</td><td>실제 첨부 영수증 이미지 확대 확인 (보기 전용 · 첨부 / 교체 / 제거는 4-3)</td><td>Close</td><td>기존 4-1-1 Detail Context 유지</td><td>이미지 없음 · 로딩 실패</td></tr>
+<tr><td>4-1-3</td><td>카테고리 관리</td><td class="ty">Modal · Sheet</td><td>4-1</td><td>4-1 Header [카테고리 관리] (≥768) · Header ⋯ 더보기 › 카테고리 관리 (≤767)</td><td>공통 Category Master 중 내 카테고리 추가 · 이름 수정 · 삭제 (4-1의 Modal State · 별도 Page 아님)</td><td>추가 · 수정 · 삭제 (모두 Inline)</td><td>4-1 복귀</td><td>Initial · 추가 중 · 수정 중 · 이름 변경 확인 · 삭제 확인 · 사용 중 삭제 불가 · 변경사항 경고 · 내 카테고리 없음</td></tr>
+<tr><td>—</td><td colspan="8"><b>Modal 중첩 예외</b> · 4-1-3의 "Popup 위 Popup 금지"는 4-1-3 내부 상호작용(Card Interaction · Menu 등)에만 적용 · 파괴적 Action 확인용 Confirmation Modal은 Sheet 위 중첩 허용 (예: 4-5-1 삭제 확인) · Modal Open 시 배경 Sheet Dimmed / 비활성 · Focus는 Modal에 고정 · 확인 / 취소 후 기존 Sheet Context 유지</td></tr>
+<tr><td>4-2</td><td>예산 현황</td><td class="ty">Page</td><td>—</td><td>사이드바 · KPI 예산(현재 월)</td><td>이번 달 예산 소진 현황 확인 (View)</td><td>[예산 수정] (월 전체 예산 1개 · 카테고리별 예산 없음)</td><td>4-2-1</td><td>예산 미설정 · 90% 경고 · 초과</td></tr>
+<tr><td>4-2-1</td><td>예산 설정 <span class="chip">Ref 1-1-5b</span></td><td class="ty">Sheet</td><td>4-2</td><td>4-2 State A [예산 수정] (대시보드 예산 카드 → 4-2 경유 · 직접 진입 없음)</td><td>월 전체 예산 금액 1개 설정 (Edit) · 현재 월부터 적용 · 소급 없음 · 다음 달 자동 유지</td><td>금액 입력 · 저장</td><td>4-2</td><td>신규 설정 · 수정</td></tr>
+<tr><td>4-3</td><td>거래 입력 / 수정</td><td class="ty">Drawer · Sheet</td><td>4-1</td><td>[+ 거래 입력] · 빠른 등록 · 결제 알림 · 상세 [수정] · 메모 [지출로 만들기]</td><td>수입·지출 하나의 Form</td><td>저장 · 영수증 첨부</td><td>호출한 화면으로 복귀</td><td>수입/지출 전환 · 추가 · 수정 · Prefill(반복 결제 [지출로 기록]: 거래명·금액·카테고리·결제수단·거래일자(예정일), 메모는 Prefill하지 않음)</td></tr>
+<tr><td>4-4</td><td>리포트</td><td class="ty">Page</td><td>—</td><td>가계부 탭 · 위젯 [리포트 보기]</td><td>월별 추이와 카테고리 비중</td><td>탭·기간 전환 · 항목 클릭</td><td>4-1(필터 적용)</td><td>데이터 부족 · 빈 리포트 · 지출 데이터 없음(수입만 있고 지출 0건 · 카테고리 리포트) · 로딩</td></tr>
+<tr><td>4-5</td><td>예정 · 반복 결제</td><td class="ty">Page</td><td>—</td><td>가계부 탭 · 다가오는 결제 위젯</td><td>예정 결제일과 반복 규칙 관리</td><td>규칙 추가·수정 · [지출로 기록] → 4-3 거래 입력, Prefill: 거래명·금액·카테고리·결제수단·거래일자(예정일), 메모는 Prefill하지 않음</td><td>4-5-1 · 4-3</td><td>예정 결제 없음 · 지난 결제 미기록</td></tr>
+<tr><td>4-5-1</td><td>반복 결제 설정</td><td class="ty">Sheet</td><td>4-5</td><td>[+ 반복 결제] · 목록 Row(수정)</td><td>거래명 · 금액 · 카테고리 · 결제수단 · 반복 주기(매주 / 매월 / 매년) · 시작일 지정 · 지정일 없는 달 = 말일 처리 · ≥768 오른쪽 Sheet / ≤767 하단 Sheet</td><td>저장 · 삭제(확인 Modal · Sheet 위 중첩 허용 = Modal 중첩 예외 · Undo 없음) · 저장한 Rule의 [지출로 기록] → 4-3, Prefill: 거래명·금액·카테고리·결제수단·거래일자(예정일), 메모는 Prefill하지 않음</td><td>4-5</td><td>추가 · 수정 · 삭제 확인</td></tr>
+<tr class="mod"><td style="color:#fff">5</td><td colspan="8">설정 · Settings — 다른 모듈 기능 중복 없음 · 5-1 연동 화면은 UI/UX 구조와 State 정의 범위 (실제 API 연동 구현 완료 아님)</td></tr>
+<tr><td>5-1</td><td>연동</td><td class="ty">Page</td><td>—</td><td>사이드바 설정 · 사이드바 연동 박스 · 3-1 Header Gmail 상태 Chip · Gmail 미연동 State [Gmail 연결] (Recent Mail Widget은 5-1로 직접 이동하지 않음)</td><td>Gmail · Google Calendar 연결 관리 구조 (Gmail API Integration = 후속 Integration 단계 · Google Calendar Integration = Phase 2)</td><td>연결 · 해제 · 재인증</td><td>5-1-1 · 3-1 (2-1 복귀 = Phase 2)</td><td>연결됨 · 미연결 · 인증 오류 · 동기화 중</td></tr>
+<tr><td>5-1-1</td><td>연동 해제 확인</td><td class="ty">Modal</td><td>5-1</td><td>[연결 해제]</td><td>해제 후 영향 안내</td><td>확인 · 취소</td><td>5-1</td><td>—</td></tr>
+<tr><td>5-2</td><td>일반</td><td class="ty">Page</td><td>—</td><td>설정 탭</td><td>기본 사용자 환경 설정. v1 확정 항목은 <b>주 시작일</b> 하나 (월요일 기본 · 즉시 저장)이며, 통화는 KRW 고정으로 설정 UI를 두지 않는다. 표시·알림·기본 카테고리 설정은 v1 범위에 두지 않는다 (Settings v1 Wireframe 5-2 · ST4)</td><td>값 변경(즉시 저장)</td><td>—</td><td>기본값 상태</td></tr>
+<tr><td>5-3</td><td>데이터 관리</td><td class="ty">Page</td><td>—</td><td>설정 탭</td><td>내보내기 · 가져오기</td><td>내보내기 · 파일 선택</td><td>—</td><td>진행 중 · 완료 · 형식 오류</td></tr>
+<tr class="mod"><td style="color:#fff">6</td><td colspan="8">메모 · 할 일 · Memo / Task — 단일 모듈</td></tr>
+<tr><td>6-1</td><td>메모 · 할 일 목록 <span class="chip">Ref 1-1-6</span></td><td class="ty">Page</td><td>—</td><td>사이드바 · KPI 오늘 할 일("오늘 기한 할 일" Context) · 메모 위젯</td><td>기록과 할 일을 한 목록에서 관리</td><td>완료 체크 · 필터(기간 · 상태) · 한 줄 입력 · 카드 [일정으로] [지출로] [지출 열기]</td><td>6-2 · 2-3 · 4-3 · 4-1-1</td><td>메모 없음 · 오늘 / 이번 주 없음 · 필터 결과 없음 · 오늘 기한 할 일 Context · 완료 접힘 / 펼침 · 삭제 Undo</td></tr>
+<tr><td>6-2</td><td>메모 상세 / 작성 / 수정 <span class="chip">Ref 1-1-7</span></td><td class="ty">Sheet</td><td>6-1</td><td>[+ 길게 쓰기] · 카드 클릭 · 빠른 등록 · 2-4 / 4-1-1 연결된 메모</td><td>본문 · 설명 · 할 일로 표시 · 기한(할 일만) · 연결(일정 1 + 거래 1)</td><td>Detail [수정] · [삭제] / Edit 저장 · 일정으로 만들기 · 지출로 만들기 · 기존 항목 연결 · 연결 해제</td><td>2-3 · 4-3 · 6-2-1 · 호출 Context</td><td>New · Detail(보기) · Edit · 할 일 표시 · 연결됨 · 연결 원본 삭제됨 · Dirty · 저장 실패 · 삭제 확인 + 5초 Undo</td></tr>
+<tr><td>6-2-1</td><td>연결 대상 선택</td><td class="ty">Modal · Sheet</td><td>6-2</td><td>6-2 Edit [기존 항목 연결]</td><td>[일정] / [거래] Tab에서 일정 제목 · 거래명 검색해 연결</td><td>검색 · 선택</td><td>6-2 복귀(연결 표시)</td><td>결과 없음 · 이미 연결됨 · 종류별 연결 한도 도달</td></tr>
+</table>
+</div>
+
+<div class="sec" id="ia-6">
+<div class="shd"><span class="sid">6</span><span class="sname">Dashboard → 각 모듈 Destination Map</span><span class="snote">Wireframe v2에 이미 존재하는 참조 전수</span></div>
+<table>
+<tr><th style="width:230px">Dashboard 요소</th><th style="width:100px">Wireframe 참조</th><th style="width:280px">IA Destination</th><th>파라미터 / 조건</th></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">KPI · 오늘 할 일</td><td>1-1-6 → 6-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">6-1 메모 · 할 일 목록</td><td>"오늘 기한 할 일" Context (기한 = 오늘인 미완료 할 일)</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">KPI · 안 읽은 메일</td><td>3-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">3-1 받은편지함</td><td>필터 = 안 읽음 · 미연동 시 연동 필요 State</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">KPI · 이번 달 지출</td><td>4-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-1 거래 목록</td><td>기간 = 이번 달 · 거래 Type = 전체</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">KPI · 예산</td><td>(번호 없음 → 4-2)</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-2 예산 현황 → [예산 수정] → 4-2-1 예산 설정</td><td>현재 월 · View → Edit</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">오늘 타임라인 · "이후 n건 더"</td><td>2-2</td><td style="font:400 11.6px 'IBM Plex Sans KR'">2-2 일 뷰</td><td>오늘 날짜</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">캘린더 전체 보기 →</td><td>2-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">2-1 월 뷰</td><td>이번 달</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">+ 일정 추가 · 빈 시간대 클릭</td><td>2-3</td><td style="font:400 11.6px 'IBM Plex Sans KR'">2-3 일정 추가</td><td>오늘 날짜 프리필 / 클릭한 시각 프리필</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">메일 항목 클릭</td><td>3-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">3-2 메일 상세</td><td>해당 메일 · 연동 상태에 따라 Gmail 외부 열기</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">최근 메일 [메일 전체 보기]</td><td>3-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">3-1 받은편지함</td><td>Filter = 전체 · Mail v1 Wireframe 기준 · Row Click → 3-2 · Gmail 외부 열기는 3-2 [Gmail에서 열기 ↗]</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">카테고리별 지출 막대</td><td>4-1 <span class="chip">4-2에서 변경</span></td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-1 거래 목록</td><td>기간 = 이번 달 · Category = 선택한 카테고리 <b>(확정 · §13)</b></td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">차트 + 지출 입력</td><td>4-3</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-3 거래 입력</td><td>Type = 지출 프리필</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">리포트 보기 →</td><td>4-4</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-4 리포트</td><td>월별 추이 탭 · 최근 6개월 (이번 달 포함)</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">다가오는 결제 위젯</td><td>(번호 없음 → 4-5)</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-5 예정 · 반복 결제</td><td>결제 알림 줄 → 4-3 (Prefill: 거래명·금액·카테고리·결제수단·거래일자(예정일), 메모는 Prefill하지 않음)</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">메모 전체 보기 →</td><td>1-1-6 → 6-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">6-1 메모 · 할 일 목록</td><td>필터 없음</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">+ 길게 쓰기</td><td>1-1-7 → 6-2</td><td style="font:400 11.6px 'IBM Plex Sans KR'">6-2 메모 시트</td><td>신규 작성</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">📎 영수증</td><td>1-1-5 → 4-1-2</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-1-2 영수증 미리보기</td><td>해당 거래</td></tr>
+<tr><td style="font:400 11.6px 'IBM Plex Sans KR';color:rgba(0,0,0,.7)">사이드바 연동 박스</td><td>5-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">5-1 연동</td><td>—</td></tr>
+</table>
+</div>
+
+<div class="sec" id="ia-7">
+<div class="shd"><span class="sid">7</span><span class="sname">Cross-Module Navigation Map</span></div>
+<pre>[Dashboard 1-1] ── KPI / 위젯 CTA ─┬──→ 2-1 · 2-2 · 2-3   캘린더
+                                   ├──→ 3-1 · 3-2         메일
+                                   ├──→ 4-1 · 4-2 · 4-3 · 4-4 · 4-5   가계부
+                                   ├──→ 6-1 · 6-2         메모 · 할 일
+                                   └──→ 5-1               설정 › 연동
+
+[메모 6-2] ─ 일정으로 만들기 ──→ 2-3 (본문=제목 프리필) ─ 저장 ─→ 6-2 복귀 · "연결됨" 표시
+           ─ 지출로 만들기 ──→ 4-3 (본문=메모 프리필)  ─ 저장 ─→ 6-2 복귀 · "연결됨" 표시
+           ─ 기존 항목 연결 ─→ 6-2-1 ─ 선택 ─→ 6-2 복귀
+           ←── 역방향: 2-4 일정 상세 · 4-1-1 거래 상세에서 "연결된 메모" 줄 → 6-2
+
+[알림 1-1-3] ─ 일정 알림 ──→ 2-4 일정 상세
+              ─ 결제 알림 ──→ 4-3 거래 입력(Prefill: 거래명·금액·카테고리·결제수단·거래일자 · 메모 제외)
+              ─ 예산 경고 ──→ 4-2 예산 현황
+
+[검색 1-1-4] ─ 일정 ──→ 2-4 │ 메일 ──→ 3-2 │ 거래 ──→ 4-1-1
+
+[빠른 등록 1-1-2] ─→ 2-3 일정 · 4-3 거래 · 6-2 메모   (모든 Page 상단바에서 동일)
+
+[설정 5-1] ──→ Gmail Integration 완료 후 3-1 복귀
+             (연동 후 UX Flow · 실제 Gmail API Integration은 후속 단계)
+             ※ 2-1 Calendar 연동 복귀는 Phase 2 (Google Calendar = Phase 2 · Calendar v2 D16) · v1 확정 Flow에서 제외
+
+※ 캘린더 ↔ 가계부 예정 결제 표시는 v1 제외로 확정되어 확정 Flow에 포함하지 않음 (§14 History-2)</pre>
+</div>
+
+<div class="sec" id="ia-8">
+<div class="shd"><span class="sid">8</span><span class="sname">Global Navigation</span><span class="snote">Desktop Sidebar · Mobile Bottom Nav</span></div>
+<div class="two">
+<div class="box"><h6>Desktop</h6>
+<p style="margin:0 0 6px">사이드바에 <b>6개 모듈만</b> 노출합니다. 하위 화면은 사이드바를 확장하지 않고 <b>모듈 안 탭</b>으로 처리합니다.</p>
+<ul style="margin-bottom:0">
+<li>대시보드 · 캘린더 · 메일 · 가계부 · 메모·할 일 / (구분선) / 설정 · 연동 상태 박스</li>
+<li>가계부 진입 시 상단 탭: 거래 · 예산 현황 · 예정 결제 · 리포트</li>
+<li>설정 진입 시 좌측 탭: 연동 · 일반 · 데이터 관리</li>
+<li>상단바(모든 Page 공통): 통합 검색 · 🔔 알림 · [+ 빠른 등록]</li>
+<li>Reports · 검색 · 알림은 <b>사이드바에 두지 않음</b></li>
+</ul>
+</div>
+<div class="box"><h6>Mobile</h6>
+<p style="margin:0 0 6px">Desktop 메뉴를 그대로 옮기지 않고, 매일 여는 3개 + 등록 행동 + 더보기로 제한합니다.</p>
+<ul style="margin-bottom:0">
+<li>탭 5개: <b>대시보드 · 캘린더 · ＋ · 가계부 · 더보기</b></li>
+<li>중앙 <b>＋</b> = 빠른 등록(1-1-2 시트). 모바일에서 일정·지출 입력이 가장 빈번해 탭 자리를 줌</li>
+<li>더보기: 메모·할 일 / 메일 / 설정 / 연동 상태</li>
+<li>메일이 탭이 아닌 이유: 알림과 대시보드 KPI가 주 진입점이고, 실제 처리는 Gmail에서 일어남</li>
+<li>검색·알림은 각 Page 헤더 아이콘으로, 탭에 넣지 않음</li>
+<li>위젯 크기는 Compact / Standard 2단계(정책 P1-1) — 편집도 같은 화면 안에서</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="sec" id="ia-9">
+<div class="shd"><span class="sid">9</span><span class="sname">Context 유지 원칙</span></div>
+<ul>
+<li><b>필터를 들고 이동한다.</b> Dashboard에서 넘어간 목록은 어떤 필터로 들어왔는지 화면 상단에 칩으로 보이고, 뒤로가기는 <b>대시보드로</b> 돌아온다(필터 초기화 상태로 남지 않음).</li>
+<li><b>Modal / Sheet는 배경 Page를 유지한다.</b> 저장·취소하면 호출한 화면 그 자리로 돌아온다. 입력을 위해 Page를 전환하지 않는다.</li>
+<li><b>모듈 간 생성은 원래 화면으로 복귀한다.</b> 메모 → 일정/지출 생성 후에는 캘린더·가계부로 튕기지 않고 메모로 복귀해 "연결됨"을 보여준다.</li>
+<li><b>목록 위치를 기억한다.</b> 상세에서 돌아올 때 스크롤 위치·필터·선택 월을 유지한다.</li>
+<li><b>편집 상태는 페이지 전환이 아니다.</b> 대시보드 편집 모드는 같은 Page의 State이며 [완료]는 편집 종료(저장은 이미 완료).</li>
+</ul>
+</div>
+
+<div class="sec" id="ia-10">
+<div class="shd"><span class="sid">10</span><span class="sname">Reports 위치 결정</span></div>
+<div class="two" style="margin-bottom:10px">
+<div class="box"><h6>A · Reports 독립 모듈</h6><p style="margin:0">Top-level 7개. 모든 모듈의 리포트를 한곳에 모을 수 있고 확장 시 자리가 준비된다. 다만 v1의 리포트는 전부 가계부 데이터이고, 사이드바 항목이 늘며 "지출 리포트를 가계부에서 못 찾는" 문제가 생긴다.</p></div>
+<div class="box pick"><h6>B · 가계부 하위 Reports <span class="chip">최종</span></h6><p style="margin:0">가계부 = 거래 · 예산 · 예정 결제 · 리포트 4개 탭. Dashboard의 <b>4-4</b> 참조와도 그대로 맞고, 리포트를 볼 때 필요한 기간·카테고리 컨텍스트가 같은 모듈 안에 있다.</p></div>
+</div>
+<p style="margin:0"><b>결정 근거.</b> ① v1 리포트 기능(월별 추이 · 카테고리별)은 100% Finance 데이터다. ② Calendar / Task 리포트는 계획 근거가 없으므로 확장성만을 이유로 독립 모듈을 유지하지 않는다(요청 기준). ③ 사용 빈도가 대시보드 위젯보다 낮은 화면을 Top-level에 두면 사이드바 6→7개로 늘고 모바일 더보기도 무거워진다. ④ 사용자 Mental Model상 "지출 리포트"는 가계부 안에서 찾는다. 향후 다른 모듈 리포트가 실제로 생기면 그때 Top-level로 승격한다(번호는 7 예약).</p>
+</div>
+
+<div class="sec" id="ia-11">
+<div class="shd"><span class="sid">11</span><span class="sname">Memo / Task 구조 결정</span></div>
+<div class="two" style="margin-bottom:10px">
+<div class="box"><h6>A · Memo와 Task를 분리</h6><p style="margin:0">각각 Top-level. 목적이 다른 두 사용을 명확히 나눌 수 있지만, 현재 데이터는 <b>본문 · 설명 · 완료 여부 · 작성일 · 연결 대상</b> 하나뿐이다. 한 줄을 적을 때마다 "메모인가 할 일인가"를 먼저 고르게 되고, 완료 체크만 하면 모듈이 바뀌는 모순이 생긴다.</p></div>
+<div class="box pick"><h6>B · 단일 모듈 + 할 일로 표시 · 기간 / 상태 Filter <span class="chip">최종</span></h6><p style="margin:0">모듈 하나(6), 목록에서 <b>기간 · 상태</b> 두 축 필터. 할 일은 "완료 여부가 있는 메모"로 다루고, 별도 Type 필드를 새로 만들지 않는다.</p></div>
+</div>
+<p style="margin:0"><b>결정 근거.</b> ① 데이터 모델이 하나다. 완료 여부는 속성이지 모듈 경계가 아니다. ② Dashboard가 이미 한 위젯·한 KPI에서 둘을 함께 다루고 있고(메모 카드 ☐ 체크 → "오늘 할 일" 수치 감소), 분리하면 이 확정된 동작이 깨진다. ③ KPI Destination(6-1 · 기간=오늘 · 상태=미완료)이 필터만으로 성립한다. <span style="color:rgba(0,0,0,.45)">(v5에서 "오늘 기한 할 일" Context로 변경 · Change Log #20)</span> ④ 사이드바 항목이 늘지 않는다. 이름은 기능 범위를 그대로 드러내는 <b>"메모 · 할 일"</b>로 표기한다.</p>
+</div>
+
+<div class="sec" id="ia-12">
+<div class="shd"><span class="sid">12</span><span class="sname">Dashboard Wireframe v2 Reference 정합성 검수</span></div>
+<p>Wireframe v2에서 사용 중인 외부 모듈 참조는 <b>2-1 · 2-2 · 2-3 · 3-1 · 4-1 · 4-2 · 4-3 · 4-4 · 5-1</b> 9개입니다. 이 중 <b>8개는 이번 IA와 그대로 일치</b>하고, 4-2 1개는 이번 수정에서 <b>확정 변경</b>했습니다(Open Issue 아님).</p>
+<ul>
+<li>2-1 월 뷰 · 2-2 일 뷰 · 2-3 일정 추가 — 일치. 2-3은 추가/수정 공용 Form으로 확정(Modal/Sheet).</li>
+<li>3-1 받은편지함(필터=안 읽음) — 일치. "연동 필요"는 3-1의 State.</li>
+<li>4-1 거래 목록(기간=이번 달) · 4-3 거래 입력 · 4-4 리포트 — 일치.</li>
+<li>5-1 설정 › 연동 — 일치(설정 하위 첫 화면을 연동으로 고정).</li>
+<li><b>4-2 충돌 — 이번 IA에서 확정 처리.</b> Wireframe의 "카테고리로 필터된 지출 목록" 참조는 <b>4-1 + Category 파라미터</b>로 확정했고, 4-2는 <b>예산 현황</b> Page다. Open Issue에서 제거했습니다(§13).</li>
+<li><b>1-3-3 누락 보완.</b> Wireframe v2가 정의한 위젯 반응형·레이아웃 정책이 IA에 없었으므로 1-3 위젯 시스템 하위에 <b>1-3-3(Type = Policy)</b>으로 추가했습니다.</li>
+<li>번호 없이 문구로만 참조되던 <b>예산 상세(→ 4-2)</b>, <b>다가오는 결제(→ 4-5)</b>에 이번 IA에서 번호를 부여했습니다.</li>
+<li>1-1-5 / 1-1-6 / 1-1-7은 대시보드에서 진입하는 화면이지만 소유 모듈은 각각 Finance · Memo/Task입니다. IA에서는 <b>Canonical ID(4-1-2 · 4-2-1 · 6-1 · 6-2) 하나만</b> 두고 대시보드 번호는 Entry Reference로만 관리하며, Wireframe 파일의 번호는 바꾸지 않았습니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="ia-13">
+<div class="shd"><span class="sid">13</span><span class="sname">최종 Reference Mapping</span><span class="snote">Wireframe v2 번호 → IA Canonical ID · 현재 IA 기준 확정표</span></div>
+<table>
+<tr><th style="width:170px">Wireframe v2 Reference</th><th style="width:170px">IA Canonical</th><th style="width:250px">위치</th><th>처리</th></tr>
+<tr><td>4-2 (카테고리 막대)</td><td class="pick">4-1 + Category 파라미터</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-1 "카테고리별 지출 막대" 설명</td><td><b>확정 변경</b> — 필터는 Page가 아니라 4-1의 파라미터(기간=이번 달 · Category=선택 항목). Wireframe 문구 1곳 수정 필요</td></tr>
+<tr><td>번호 없음 (예산 KPI)</td><td>4-2 예산 현황</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-1 "KPI · 예산"</td><td>번호 부여 · 동작 변경 없음</td></tr>
+<tr><td>번호 없음 (다가오는 결제)</td><td>4-5 예정 · 반복 결제</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-1 "다가오는 결제 위젯"</td><td>번호 부여 · 동작 변경 없음</td></tr>
+<tr><td>1-1-6</td><td>6-1 메모 · 할 일 목록</td><td style="font:400 11.6px 'IBM Plex Sans KR'">KPI 오늘 할 일 · 메모 전체 보기</td><td>Entry Reference로 유지 · Wireframe 번호 변경 없음</td></tr>
+<tr><td>1-1-7</td><td>6-2 메모 상세 / 작성 / 수정</td><td style="font:400 11.6px 'IBM Plex Sans KR'">[+ 길게 쓰기] · 메모 카드 클릭</td><td>Entry Reference로 유지</td></tr>
+<tr><td>1-1-5 (영수증)</td><td>4-1-2 영수증 미리보기</td><td style="font:400 11.6px 'IBM Plex Sans KR'">거래 행 📎</td><td>Entry Reference로 유지</td></tr>
+<tr><td>1-1-5 (예산 설정)</td><td>4-2-1 예산 설정</td><td style="font:400 11.6px 'IBM Plex Sans KR'">대시보드 예산 카드</td><td>Entry Reference로 유지</td></tr>
+<tr><td>1-3-3 (Wireframe v2 정의)</td><td>1-3-3 반응형 · 레이아웃 정책</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-3 위젯 시스템</td><td>IA 누락분 추가 · Type = Policy</td></tr>
+</table>
+<p style="margin:9px 0 0"><b>Wireframe v2에서 실제로 수정할 항목은 첫 줄(4-2 → 4-1) 하나</b>이고, 나머지는 IA 측 매핑 정리입니다. Canonical ID는 IA·이후 Wireframe에서, Reference 번호는 Dashboard 파일 내부 앵커로 각각 유지합니다.</p>
+</div>
+
+<div class="sec" id="ia-14">
+<div class="shd"><span class="sid">14</span><span class="sname">Open Issue</span></div>
+<p style="margin:0 0 9px"><b>현재 Open Issue 없음.</b> 기준 = Personal ERP Calendar v2 (§D Open Issue = 없음). 이 문서는 <b>v1 IA Freeze</b> 상태이며, 추가 기능 아이디어는 IA에 바로 반영하지 않고 Backlog 또는 각 Module Wireframe에서 검토합니다.</p>
+<p style="margin:0 0 6px"><b>History — IA 작성 시점 Open Issue 3건 처리 결과</b> (IA 구조·화면 번호 영향 없음)</p>
+<ul style="margin-bottom:0">
+<li><b>1 · Google Calendar 일정 수정 권한</b> — v1 해당 없음. Google Calendar Integration이 v1 범위에서 제외되어 <b>Phase 2 Backlog로 이관</b>(Calendar v2 D5 · D16). 검토 시 읽기 전용을 출발점으로 둔다.</li>
+<li><b>2 · 가계부 예정 결제일의 캘린더 표시 여부</b> — <b>v1 제외로 확정</b>(Calendar v2 Final Decision). IA Navigation Flow(§7)에 포함하지 않는다.</li>
+<li><b>3 · 캘린더 일정 Category 기능 필요 여부</b> — <b>v1 제외로 확정</b>(Calendar v2 Final Decision). Category System은 v1 범위 아님.</li>
+</ul>
+</div>
+
+<div class="sec" id="ia-15">
+<div class="shd"><span class="sid">15</span><span class="sname">Calendar v2 작성 전 계획 기록 (History) · Calendar Wireframe 우선 설계 화면</span><span class="snote">현재 기준 = Personal ERP Calendar v2 · 아래 표는 작성 전 우선순위 기록</span></div>
+<table>
+<tr><th style="width:60px">순서</th><th style="width:80px">ID</th><th style="width:190px">화면</th><th style="width:100px">Type</th><th>먼저 풀어야 할 것</th></tr>
+<tr><td>1</td><td>2-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">월 뷰</td><td class="ty">Page</td><td>한 칸에 일정 몇 개까지 · 넘칠 때 표기 · 오늘/선택 날짜 구분 · 상단바와 필터 배치</td></tr>
+<tr><td>2</td><td>2-2</td><td style="font:400 11.6px 'IBM Plex Sans KR'">일 뷰</td><td class="ty">Page</td><td>시간축 범위와 빈 시간대 클릭 영역 · 종일 일정 줄 · 대시보드 타임라인 위젯과의 시각 일관성</td></tr>
+<tr><td>3</td><td>2-3</td><td style="font:400 11.6px 'IBM Plex Sans KR'">일정 추가 / 수정</td><td class="ty">Modal · Sheet</td><td>필드 순서와 최소 입력 · 추가/수정 동일 Form 증명 · 날짜·시간 프리필 3경로(＋버튼 · 빈 시간대 · 메모)</td></tr>
+<tr><td>4</td><td>2-4</td><td style="font:400 11.6px 'IBM Plex Sans KR'">일정 상세</td><td class="ty">Modal</td><td>연결된 메모 표시 · Google 일정 읽기 전용 처리 · 수정/삭제 위치</td></tr>
+<tr><td>5</td><td>2-4-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">일정 삭제 확인</td><td class="ty">Modal</td><td>반복 일정의 "이 일정만 / 이후 모두" 선택 UI</td></tr>
+<tr><td>6</td><td>2-1-1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">캘린더 필터</td><td class="ty">Popover</td><td>내 일정 / Google 일정 구분 표시 · 미연동 시 처리</td></tr>
+<tr><td>7</td><td>2-1 / 2-2</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Empty · Loading State</td><td class="ty">State</td><td>일정 없음 문구와 CTA · 동기화 오류 배너 위치(별도 화면 만들지 않음)</td></tr>
+</table>
+<p style="margin:9px 0 0">Calendar Wireframe은 <b>Page 2개 + Modal/Sheet 4개 + State</b> 범위로 고정합니다. 주간 뷰 · 검색 · 일정 공유 · 일정 Category는 v1 범위에 없으므로 만들지 않습니다.</p>
+</div>
+
+<div class="sec" id="ia-16">
+<div class="shd"><span class="sid">16</span><span class="sname">IA Change Log</span><span class="snote">#1–#9 v1 IA Freeze · #10–#14 v3 동기화 · #15–#18 v4 Finance Wireframe 동기화 · #19–#22 v5 Memo Wireframe 동기화 · #23–#26 Mail v1 Wireframe 동기화 · 구조 재설계 없음</span></div>
+<table>
+<tr><th style="width:40px">#</th><th style="width:250px">기존</th><th style="width:290px">수정</th><th>사유</th></tr>
+<tr><td>1</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-3 = 위젯 추가 · 1-3-1 / 1-3-2만 존재</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-3 = 위젯 시스템 · <b>1-3-3 반응형·레이아웃 정책(Type = Policy)</b> 추가</td><td>Wireframe v2에 이미 정의된 정책이 IA에서 누락. 이동 대상 화면이 아니므로 Page가 아닌 Policy로 구분</td></tr>
+<tr><td>2</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Cross-Module Map에 캘린더 2-1 ↔ 가계부 4-5 결제 예정일 표시</td><td style="font:400 11.6px 'IBM Plex Sans KR'">해당 Flow 제거 · Open Issue 2로만 유지</td><td>같은 문서의 Open Issue에서 미확정으로 남아 있어 충돌. 미확정 기능은 확정 Flow에 넣지 않음</td></tr>
+<tr><td>3</td><td style="font:400 11.6px 'IBM Plex Sans KR'">2-1-1 필터 = 내 일정 / Google 일정 / 카테고리 표시</td><td style="font:400 11.6px 'IBM Plex Sans KR'">2-1-1 필터 = MY.ERP 일정 / Google Calendar 일정</td><td>일정 Category 정책이 기준 문서에 없음. Open Issue 3으로 이동</td></tr>
+<tr><td>4</td><td style="font:400 11.6px 'IBM Plex Sans KR'">5-2 일반 = 주 시작일·통화·기본 카테고리·표시·알림</td><td style="font:400 11.6px 'IBM Plex Sans KR'">5-2 일반 = 주 시작일 · 기본 통화 확정, 나머지는 정책 확정 후 추가</td><td>세부 Settings 과설계 제거. Page 자체는 유지</td></tr>
+<tr><td>5</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-1-5a=4-1-2 · 1-1-5b=4-2-1 · 1-1-6=6-1 · 1-1-7=6-2 이중 ID (Inventory 40행)</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Canonical ID 단일화(4-1-2 · 4-2-1 · 6-1 · 6-2) · 대시보드 번호는 Entry Reference · <b>Inventory 37행</b></td><td>동일 화면의 중복 카운트 제거. Wireframe v2 번호는 삭제·변경하지 않음</td></tr>
+<tr><td>6</td><td style="font:400 11.6px 'IBM Plex Sans KR'">카테고리별 지출 막대 Destination = 4-2 (승인 대기)</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-1 + 파라미터(기간=이번 달 · Category=선택 카테고리) <b>확정</b></td><td>필터는 Page가 아니라 4-1의 파라미터. Open Issue에서 제거하고 §13 확정표로 이동</td></tr>
+<tr><td>7</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-2 예산</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-2 <b>예산 현황</b>(View) → 4-2-1 예산 설정(Edit)</td><td>4-2와 4-2-1의 역할 구분. Sitemap·Inventory·Destination Map에 동일 반영</td></tr>
+<tr><td>8</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Reference Change List = 승인 필요 목록</td><td style="font:400 11.6px 'IBM Plex Sans KR'">§13 <b>최종 Reference Mapping</b> 확정표</td><td>승인 사항이 확정 처리되어 목록의 성격이 변경됨</td></tr>
+<tr><td>9</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Open Issue 3건(4-2 충돌 포함)</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Open Issue 3건 = Google 일정 수정 권한 · 예정 결제 캘린더 표시 · 일정 Category</td><td>확정된 항목 제거, Calendar Wireframe 단계 결정 사항만 유지</td></tr>
+<tr><td>10</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-1 = 대시보드 홈 (영역 구분 없음)</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-1 하위에 <b>Summary / Custom Widget Grid</b> 영역 구분 명시</td><td>Prototype 이 두 영역을 다른 규칙으로 다룬다(고정 vs 편집). 새 Screen ID 는 만들지 않고 영역 표기만 추가</td></tr><tr><td>11</td><td style="font:400 11.6px 'IBM Plex Sans KR'">위젯 목록에 확인이 필요한 메일 포함</td><td style="font:400 11.6px 'IBM Plex Sans KR'">제거 · <b>최근 메일</b> 1종으로 통합</td><td>확인 필요 여부를 판단할 객관적 Data / Rule 이 없음</td></tr><tr><td>12</td><td style="font:400 11.6px 'IBM Plex Sans KR'">월간 캘린더 = 통계 요약 · Default 포함</td><td style="font:400 11.6px 'IBM Plex Sans KR'">월 그리드 + Indicator + 선택 날짜 패널 · <b>선택 추가형</b></td><td>캘린더 위젯의 목적과 맞지 않음 · 모든 사용자에게 항상 필요한 정보는 아님</td></tr><tr><td>13</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-3-2 = Size Preview Panel</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-3-2 = <b>Size Preview Panel</b> (Drag Add 출발점)</td><td>Preview 가 단순 미리보기가 아니라 추가 Flow 의 시작점이 됨</td></tr><tr><td>14</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-3-3 = 반응형 · 레이아웃 정책</td><td style="font:400 11.6px 'IBM Plex Sans KR'">1-3-3 = <b>Size · Footprint · Density 정책</b></td><td>Size 와 Grid Footprint 를 분리하고 Content Density 정책이 추가됨</td></tr><tr><td>15</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-1 하위 = 4-1-1 · 4-1-2</td><td style="font:400 11.6px 'IBM Plex Sans KR'"><b>4-1-3 카테고리 관리</b> 추가 (Modal(≥768) · Sheet(≤767) · Parent 4-1) · Inventory 38행</td><td>Finance v2 Wireframe에서 카테고리 관리를 FIN-4-1 Header Action으로 확정. §4 규칙(Modal · Sheet도 고유 번호)에 따라 번호 부여, 별도 Page가 아닌 4-1의 Modal State</td></tr><tr><td>16</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-1-1 거래 상세 Type = Modal</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Type = <b>Drawer(≥768) · Sheet(≤767)</b></td><td>Finance Wireframe 기준 정정 · ≥768 Drawer는 Non-modal</td></tr><tr><td>17</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-3 진입점 [+ 지출 입력] · Type Panel(D)</td><td style="font:400 11.6px 'IBM Plex Sans KR'">진입점 <b>[+ 거래 입력]</b> · Type <b>Drawer(≥768) · Sheet(≤767)</b></td><td>Finance Wireframe FIN-4-1 ① · FIN-4-3 T1 기준 정정 · 수입 · 지출 공용 Form</td></tr><tr><td>18</td><td style="font:400 11.6px 'IBM Plex Sans KR'">4-1-3 진입점 = 4-1 Header [카테고리 관리]</td><td style="font:400 11.6px 'IBM Plex Sans KR'">≥768 Header [카테고리 관리] · <b>≤767 Header ⋯ 더보기 › 카테고리 관리</b></td><td>Finance v3 Wireframe 기준 · 새 Screen ID 없음</td></tr><tr><td>19</td><td style="font:400 11.6px 'IBM Plex Sans KR'">§11 B = 단일 모듈 + Type / Status / Filter</td><td style="font:400 11.6px 'IBM Plex Sans KR'">단일 모듈 + <b>할 일로 표시 · 기간 / 상태 Filter</b></td><td>"Type"이 memo / task 분류 Field처럼 읽히지 않게 표현 정리 · 구조 변경 없음</td></tr><tr><td>20</td><td style="font:400 11.6px 'IBM Plex Sans KR'">KPI 오늘 할 일 → 6-1 기간 = 오늘 · 상태 = 미완료</td><td style="font:400 11.6px 'IBM Plex Sans KR'">6-1 <b>"오늘 기한 할 일" Context</b> (기한 = 오늘 · 미완료 할 일)</td><td>KPI 수치와 목록 건수 일치 (Memo v1 Wireframe · DL v5 M6)</td></tr><tr><td>21</td><td style="font:400 11.6px 'IBM Plex Sans KR'">6-1 · 6-2 · 6-2-1 Inventory 상세 부족 (6-2 기한 누락)</td><td style="font:400 11.6px 'IBM Plex Sans KR'">6-2 기한 · Detail / Edit · 연결 한도 · State 보완 · 6-1 카드 바로가기 · State 보완</td><td>Memo v1 Wireframe 기준 · 새 Screen ID 없음</td></tr><tr><td>22</td><td style="font:400 11.6px 'IBM Plex Sans KR'">6-2-1 Type = Modal</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Type = <b>Modal(≥768) · Sheet(≤767)</b></td><td>Mobile Presentation 명시 · 6-2-1이 열리는 동안 6-2 숨김(Popup 중첩 없음)</td></tr><tr><td>23</td><td style="font:400 11.6px 'IBM Plex Sans KR'">3-1 필터 = 전체 · 안 읽음 · 중요</td><td style="font:400 11.6px 'IBM Plex Sans KR'">3-1 필터 = <b>전체 · 안 읽음 · 읽음</b> (중요 Filter 제거)</td><td>Mail v1 Wireframe 확정. 중요도 / Label은 Gmail Integration 이후 재검토</td></tr><tr><td>24</td><td style="font:400 11.6px 'IBM Plex Sans KR'">3-1 목적 = 확인이 필요한 메일만 빠르게 훑기</td><td style="font:400 11.6px 'IBM Plex Sans KR'">최근 메일과 아직 읽지 않은 메일을 빠르게 확인</td><td>서비스가 중요 · 확인 필요 여부를 임의로 판단하지 않음 (DB21 · DB22)</td></tr><tr><td>25</td><td style="font:400 11.6px 'IBM Plex Sans KR'">3-2 Action = [Gmail에서 열기] · 읽음 처리</td><td style="font:400 11.6px 'IBM Plex Sans KR'">[Gmail에서 열기]만 · 읽음 상태 변경 = Integration 단계 결정</td><td>Wireframe에서는 읽음 / 안 읽음 표시만 확정 · Gmail Write Action 가정 없음</td></tr><tr><td>26</td><td style="font:400 11.6px 'IBM Plex Sans KR'">Dashboard Map = 메일 확인하러 가기 ↗ → Gmail(외부) · 5-1 설정값</td><td style="font:400 11.6px 'IBM Plex Sans KR'">최근 메일 [메일 전체 보기] → 3-1 · 3-1 Header Gmail 상태 Chip → 5-1</td><td>Mail v1 Wireframe 기준 · Dashboard v3 본문은 미수정(불일치 보고)</td></tr></table>
+<p style="margin:9px 0 0"><b>변경하지 않은 것.</b> Top-level Navigation 6모듈 · Desktop/Mobile 메뉴 구성 · Reports = 가계부 하위 · 메모·할 일 단일 모듈 · Dashboard = View/Aggregation Layer · Filter = Parameter · Empty/Loading/Error = State · Add/Edit = 동일 Form · Calendar 화면 범위와 우선순위. 기능 추가도 없습니다.</p>
+</div>
+</section>
+</x-dc>
+</body>
+</html>
