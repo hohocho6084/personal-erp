@@ -3,9 +3,10 @@
      Stage 6~8 동안 dev-lead가 Active Agent / Active Work Unit / Environment / Last Handoff를 갱신한다(Current Stage는 CEO만).
      다른 Agent는 이 파일을 수정하지 않고 결과를 반환한다. -->
 
-- Current Stage: 4 Product Structure (Exit · Source of Truth 확정)
-- Stage Status: DONE · 다음 = Stage 6 Technical Design (dev-lead) · 진입 전 Visual(Stage 5) 처리 사용자 확인 필요
-- Active Agent: -
+- Current Stage: 5 Design
+- Stage Status: IN_PROGRESS · ui-designer 시안 작성 → 사용자 확정 전 Final 아님 · Stage 6 Technical Design 미시작
+- Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = Stage 5 Design을 ui-designer로 진행(A안) · DESIGN.md는 REFERENCE ONLY · Screen ID · Navigation · 기능 · Layout · Responsive 구조 변경 없음
+- Active Agent: ui-designer
 - Active Work Unit: -
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
@@ -56,10 +57,10 @@
 <!-- 덮어쓴다. 누적하지 않는다. -->
 
 - From: CEO
-- To: dev-lead (Stage 6 Technical Design · 아직 실행하지 않음)
-- Stage / Work Unit: Stage 4 Exit · Source of Truth Manifest 확정
+- To: ui-designer (Stage 5 Design)
+- Stage / Work Unit: Stage 5 진입 · Visual System 시안
 - Completed IDs: -
 - Changed Files: docs/project-state.md
-- Validation / Evidence: Manifest 9개 Wireframe 실재 확인 → PASS · Spot Check 21항목(KPI · Search · Receipt · Memo · Calendar · Finance · DL 번호) → PASS · Product docs 기준점 = 5cc7104
-- Open Issues / Blockers: Blocker 없음 · 사용자 확인 2건 — ① Visual(Stage 5 Design) 진행 또는 Skip ② 플랫폼(Wireframe 기준 반응형 웹 Desktop ≥1024 / Mobile ≤767) 확정
-- Next Entry Condition: ①② 사용자 확인 후 dev-lead가 Manifest CURRENT 기준으로 tech-design · development-checklist · Environment 작성
+- Validation / Evidence: Stage 4 Exit = Manifest 확정(47e0401) · Platform / Visual 진행 방식 사용자 확정(2026-10-16)
+- Open Issues / Blockers: none
+- Next Entry Condition: 시안 중 사용자 선택 → design-system · final design 사용자 확정 → Manifest Visual CURRENT → Stage 6 dev-lead
