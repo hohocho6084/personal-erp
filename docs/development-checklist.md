@@ -26,7 +26,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | DEV-G-01 | Yes | Scaffold · Token · App Shell · Overlay/Toast/Undo · DB Schema · Test Hook | DONE | feature/DEV-G-01-scaffold (merged, deleted) | 0/5 | 0/3 | PASS (check · e2e 30/30 · dist grep 0) | PASS 12/12 | bfe5ee4 (impl 3bebc25) | - |
 | DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | DONE | feature/DEV-2-1-calendar (merged, deleted) | 3/5 | 0/3 | PASS (check · e2e @2-1 43 pass/2 skip · @G-01 30/30) | PASS 12/12 | 2c1bef0 (impl 50d8757) | - |
-| DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | QA | feature/DEV-2-3-event-form | 0/5 | 0/3 | PASS (check · vitest 44/44 · e2e 전체 131 pass/5 skip · @2-3 + @2-1 43/2skip) | TESTING | - | ST Retry 초기화(dev-lead, L2): 5회 실패 원인은 개별 수정된 버그 2건+테스트 오류 3건으로 전부 해소, 최종 전체 Self Test PASS. 반복 원인 아님, 설계 문제 없음 |
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -195,6 +195,20 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: Yes — 첫 대표 Vertical Slice(일정 생성 → 월/일 뷰 → 상세 → 수정/삭제 → Undo, Desktop Modal / Mobile Sheet). Preview 보고만 하고 멈추지 않는다.
 - Technical Risk: 중간 — 반복 일정의 삭제 범위(exdates/until)와 Undo Snapshot 일관성, Prefill 규칙 4경로.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → typecheck · lint · vitest 44/44(events-repo 5 신규) · build PASS
+  - `npx playwright test` (전체 3 Viewport) → 131 passed / 5 skipped(Mobile 제외 Case) / 0 failed; `@2-3` = tests/e2e/cal23.spec.ts (Add·검증·저장 실패·닫기·Prefill 4경로·Empty CTA·반복·상세·수정·삭제 범위·Undo·삭제 실패·말일·200자·Scope·axe·Mobile Sheet)
+  - `grep -rl "__myerp\|calendar-basic\|seedFixture" dist` → 0건
+  - Self Test 실패 5회(원인): (1) liveQuery 추적 끊김 — `await applyFault()` 뒤 Dexie 호출(제품 버그, snapshotUntil 순서 수정) · 테스트 locator 중복 (2) 테스트 시나리오 오류(9/5 '+3개 더'로 가려짐·Sidebar '연동 예정' 박스 오검출·반복 end 라디오 수) (3) 반복 Popover 열릴 때 Focus가 트리거에 남아 ESC가 Form까지 닫음(제품 버그, RepeatEditor 열릴 때 Focus 이동 + 닫을 때 복귀) (4) Mobile 월 뷰는 Dot라 제목 텍스트 단언 불가(테스트) (5) Preview가 클릭 가능해져 @2-1 AC10 테스트가 Cell 중앙 클릭으로 상세를 열음(의도된 변경, 테스트에서 Cell 좌상단 클릭으로 수정)
+  - 추가 수정: `endBefore`는 date 이전 회차가 하나도 없으면(시작일이 반복 요일이 아닌 경우 포함) 전체 삭제 (AC22)
+  - Decision(L1): `openEventForm`/`openEventDetail`/`requestAddEvent`는 `forms/`·`detail/`에 두고 `modules/calendar/index.ts`에서 공개 / Reason: Memo·QuickAdd·Dashboard 재사용
+  - Decision(L2): 반복 설정 Popover(Desktop)는 Form 안 인라인 패널(role=dialog "반복 설정"), Mobile은 Sheet Overlay / Decision: 인라인 패널 / Reason: Modal(overflow-auto) 안 absolute Popover는 잘림 + Focus Trap 유지 / Evidence: e2e @2-3 repeat / Affected: forms/EventForm.tsx · forms/RepeatEditor.tsx
+  - Decision(L2): 종료 제안값은 시작+1h를 점선 Chip(클릭 시 적용)으로 표시, 입력값은 비워 둠(자동 확정 없음). 23시 이후 시작은 제안 없음 / Reason: CAL2 D2 / Affected: EventForm.tsx
+  - Decision(L2): 반복 일정 수정 Form의 날짜 필드 = 시리즈 시작일(TD-A07 시리즈 전체 수정) + 안내 문구 / Affected: EventForm.tsx
+  - Decision(L1): Sheet에 `tall`(Mobile Form 전체 높이), ConfirmDialog에 `children`(삭제 범위 라디오) 추가 / Affected: ui/Layers.tsx · platform/overlay/{store,OverlayHost}.tsx
+  - Decision(L1): Month Preview/Day 카드·종일 칩을 `<button>`으로 바꿔 상세 연결(Month Preview는 tabIndex -1, 키보드는 Cell→Day View 카드로) / Affected: MonthView.tsx · DayView.tsx
+  - Changed: modules/calendar/{entry,index}.ts · forms/{EventForm,RepeatEditor,openEventForm,repeat} · detail/{EventDetail,deleteEvent,openEventDetail} · MonthView · DayView · platform/storage/repositories/events.ts · ui/Layers.tsx · platform/overlay/{store,OverlayHost} · tests/{unit/events-repo.test.ts,e2e/cal23.spec.ts,e2e/cal21.spec.ts(1줄)}
+  - API: `openEventForm(req?: { event?: EventRecord; date?: 'YYYY-MM-DD'; time?: 'HH:mm'; focusDate?: boolean; onSaved?: (e: EventRecord) => void }): string`(Overlay id; event 있으면 수정) · `openEventDetail({ eventId: string; date: string }): string` — `import { openEventForm, openEventDetail } from 'src/modules/calendar'`
+  - Seed Fixture(QA용): `await __myerp.seedFixture('calendar-basic' | 'calendar-recurring' | 'calendar-dense')` + `__myerp.setNow('2026-09-16T09:30')`(이후 새로고침 금지, 앱 내 이동). 쓰기 장애: `__myerp.fault.set({target:'events.write', mode:'fail'})`, 데이터 확인: `__myerp.dump('events')`
 
 ### DEV-4-1 — 가계부 거래 목록 · KPI · 요약 · 필터 · 상세 · 영수증 미리보기
 - Scope: `/finance` 거래 목록 Page 전체(Header · KPI 4 · 카테고리 요약 · 기간/유형/카테고리/방식 Filter · 검색 · Date Group List · 상태별 Empty), 4-1-1 상세 Drawer/Sheet(Non-modal Drawer), 삭제(확인 + Undo), 4-1-2 영수증 미리보기, Budget State 계산(읽기), Category Master(기본 13 상수) 읽기. 거래 입력/수정 Form은 DEV-4-3(이 Unit의 QA는 Seed). 가계부 상단 탭 Route는 DEV-G-01.
@@ -266,6 +280,20 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: Yes — 가계부 입력→목록 반영→수정→삭제/Undo의 Module 경계 확인.
 - Technical Risk: 중간 — 영수증 Blob 저장/교체/제거 Dirty 계산, Detail↔Edit Container 교체와 selected 유지, Prefill Dirty 기준.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → typecheck · lint · vitest 44/44(events-repo 5 신규) · build PASS
+  - `npx playwright test` (전체 3 Viewport) → 131 passed / 5 skipped(Mobile 제외 Case) / 0 failed; `@2-3` = tests/e2e/cal23.spec.ts (Add·검증·저장 실패·닫기·Prefill 4경로·Empty CTA·반복·상세·수정·삭제 범위·Undo·삭제 실패·말일·200자·Scope·axe·Mobile Sheet)
+  - `grep -rl "__myerp\|calendar-basic\|seedFixture" dist` → 0건
+  - Self Test 실패 5회(원인): (1) liveQuery 추적 끊김 — `await applyFault()` 뒤 Dexie 호출(제품 버그, snapshotUntil 순서 수정) · 테스트 locator 중복 (2) 테스트 시나리오 오류(9/5 '+3개 더'로 가려짐·Sidebar '연동 예정' 박스 오검출·반복 end 라디오 수) (3) 반복 Popover 열릴 때 Focus가 트리거에 남아 ESC가 Form까지 닫음(제품 버그, RepeatEditor 열릴 때 Focus 이동 + 닫을 때 복귀) (4) Mobile 월 뷰는 Dot라 제목 텍스트 단언 불가(테스트) (5) Preview가 클릭 가능해져 @2-1 AC10 테스트가 Cell 중앙 클릭으로 상세를 열음(의도된 변경, 테스트에서 Cell 좌상단 클릭으로 수정)
+  - 추가 수정: `endBefore`는 date 이전 회차가 하나도 없으면(시작일이 반복 요일이 아닌 경우 포함) 전체 삭제 (AC22)
+  - Decision(L1): `openEventForm`/`openEventDetail`/`requestAddEvent`는 `forms/`·`detail/`에 두고 `modules/calendar/index.ts`에서 공개 / Reason: Memo·QuickAdd·Dashboard 재사용
+  - Decision(L2): 반복 설정 Popover(Desktop)는 Form 안 인라인 패널(role=dialog "반복 설정"), Mobile은 Sheet Overlay / Decision: 인라인 패널 / Reason: Modal(overflow-auto) 안 absolute Popover는 잘림 + Focus Trap 유지 / Evidence: e2e @2-3 repeat / Affected: forms/EventForm.tsx · forms/RepeatEditor.tsx
+  - Decision(L2): 종료 제안값은 시작+1h를 점선 Chip(클릭 시 적용)으로 표시, 입력값은 비워 둠(자동 확정 없음). 23시 이후 시작은 제안 없음 / Reason: CAL2 D2 / Affected: EventForm.tsx
+  - Decision(L2): 반복 일정 수정 Form의 날짜 필드 = 시리즈 시작일(TD-A07 시리즈 전체 수정) + 안내 문구 / Affected: EventForm.tsx
+  - Decision(L1): Sheet에 `tall`(Mobile Form 전체 높이), ConfirmDialog에 `children`(삭제 범위 라디오) 추가 / Affected: ui/Layers.tsx · platform/overlay/{store,OverlayHost}.tsx
+  - Decision(L1): Month Preview/Day 카드·종일 칩을 `<button>`으로 바꿔 상세 연결(Month Preview는 tabIndex -1, 키보드는 Cell→Day View 카드로) / Affected: MonthView.tsx · DayView.tsx
+  - Changed: modules/calendar/{entry,index}.ts · forms/{EventForm,RepeatEditor,openEventForm,repeat} · detail/{EventDetail,deleteEvent,openEventDetail} · MonthView · DayView · platform/storage/repositories/events.ts · ui/Layers.tsx · platform/overlay/{store,OverlayHost} · tests/{unit/events-repo.test.ts,e2e/cal23.spec.ts,e2e/cal21.spec.ts(1줄)}
+  - API: `openEventForm(req?: { event?: EventRecord; date?: 'YYYY-MM-DD'; time?: 'HH:mm'; focusDate?: boolean; onSaved?: (e: EventRecord) => void }): string`(Overlay id; event 있으면 수정) · `openEventDetail({ eventId: string; date: string }): string` — `import { openEventForm, openEventDetail } from 'src/modules/calendar'`
+  - Seed Fixture(QA용): `await __myerp.seedFixture('calendar-basic' | 'calendar-recurring' | 'calendar-dense')` + `__myerp.setNow('2026-09-16T09:30')`(이후 새로고침 금지, 앱 내 이동). 쓰기 장애: `__myerp.fault.set({target:'events.write', mode:'fail'})`, 데이터 확인: `__myerp.dump('events')`
 
 ### DEV-4-1-3 — 카테고리 관리
 - Scope: 4-1-3 Modal(≥768)/Bottom Sheet(≤767) 내 Inline 추가·이름 변경(확인)·삭제(확인/불가)·Unsaved·Empty, 즉시 반영, 진입 정리.

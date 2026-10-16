@@ -1,9 +1,12 @@
-// 일정 추가 진입점. Form(2-3)은 DEV-2-3이 이 함수를 연결한다. 이 Unit에서는 호출 지점만 둔다.
+import { openEventForm } from './forms/openEventForm';
+
+// 일정 추가 진입점(월/일 뷰의 ＋ · [+ 일정] · 빈 시간대 · Empty CTA). Form(2-3)을 연다.
 export interface AddEventRequest {
   date: string;
   time?: string;
+  focusDate?: boolean;
 }
 
-export function requestAddEvent(_req: AddEventRequest): void {
-  void _req;
+export function requestAddEvent(req: AddEventRequest): void {
+  openEventForm(req);
 }

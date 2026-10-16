@@ -7,6 +7,7 @@ import { DatePicker } from '../../ui/DatePicker';
 import { EmptyState, InlineError } from '../../ui/StatePrimitives';
 import { CalendarHeader } from './CalendarHeader';
 import { freeGaps, layoutTimed, type Placed } from './dayLayout';
+import { openEventDetail } from './detail/openEventDetail';
 import { requestAddEvent } from './entry';
 import { dayLabel, timeRange } from './format';
 import { useCalendarData } from './useCalendarData';
@@ -131,9 +132,15 @@ export function DayView() {
               <div data-skeleton aria-hidden="true" className="h-4 w-1/3 animate-pulse rounded bg-surface-2" />
             ) : (
               allDay.map((o) => (
-                <span key={o.eventId} data-preview="allday" className="max-w-full truncate bg-text px-2 text-canvas">
+                <button
+                  key={o.eventId}
+                  type="button"
+                  data-preview="allday"
+                  onClick={() => openEventDetail({ eventId: o.eventId, date })}
+                  className="min-h-6 max-w-full truncate bg-text px-2 text-canvas"
+                >
                   {o.event.title}
-                </span>
+                </button>
               ))
             )}
           </div>
@@ -204,11 +211,13 @@ export function DayView() {
                   const colsShown = Math.min(cluster.cols, 2);
                   const w = mobile ? 100 : 100 / colsShown;
                   return (
-                    <div
+                    <button
                       key={p.occ.eventId}
+                      type="button"
+                      onClick={() => openEventDetail({ eventId: p.occ.eventId, date })}
                       data-event-card
                       data-col={mobile ? 0 : p.col}
-                      className="absolute overflow-hidden rounded border-l-4 border-event bg-surface-1 px-2 py-0.5 text-xs"
+                      className="absolute overflow-hidden rounded border-l-4 border-event bg-surface-1 px-2 py-0.5 text-left text-xs"
                       style={{
                         top: pos.top,
                         height: pos.height - 2,
@@ -218,7 +227,7 @@ export function DayView() {
                     >
                       <div className="truncate font-semibold">{p.occ.event.title}</div>
                       <div className="truncate font-mono text-[11px]">{timeRange(p.occ)}</div>
-                    </div>
+                    </button>
                   );
                 })}
 

@@ -11,6 +11,8 @@ export interface OverlayEntry {
   render: (ctx: { close: () => void }) => ReactNode;
   /** 이 층이 열리면 아래 층을 숨긴다(예: 6-2-1이 6-2를 숨김) */
   hidesBelow?: boolean;
+  /** Mobile에서 Sheet를 전체 높이로 연다 */
+  tall?: boolean;
   /** 닫힐 때 Focus를 돌려줄 요소(기본 = 열 때의 document.activeElement) */
   returnTo?: HTMLElement | null;
   onClose?: () => void;
