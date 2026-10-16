@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY.ERP 시안 · 워밍 그래파이트 (Warm Graphite)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edebe6;--surface:#fbfaf8;--surface2:#f3f1ec;--border:#dbd7cd;--border-strong:#bdb8ab;--ink:#1f1d1a;--ink2:#46423b;--muted:#6a655b;
+--primary:#2a2723;--primary-h:#000;--on-primary:#fbfaf8;--primary-soft:#f6e7c6;--accent:#e0a526;--link:#8a4f00;--focus:#b8730a;
+--warn-bg:#fdecc4;--warn-fg:#6b4200;--warn-bd:#d9a232;--danger-bg:#f9dfd8;--danger-fg:#8f2410;--danger-bd:#e08c78;--destr:#8f2410;
+--info:#3d6f96;--info-bg:#e1ebf3;--info-fg:#2a5272;--info-bd:#b3cadc;--inc:#2a6b32;--exp:#9a2f14;--bar:#a39d8e;--bar-hi:#b8730a;
+--kpi-bg:#fbfaf8;--kpi-bd:#bdb8ab;--side-bg:#e5e2da;--side-ink:#3a3630;--side-on-bg:#2a2723;--side-on-ink:#fbfaf8;--side-line:#bdb8ab;--logo:#2a2723;--scrim:rgba(31,29,26,.42);
+--r-card:4px;--r-ctl:3px;--r-chip:2px;--r-sheet:6px;--r-pill:3px;--shadow:none;--shadow-pop:0 6px 20px rgba(31,29,26,.2);
+--font-ui:"Noto Sans KR","Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;--font-head:"Noto Sans KR",sans-serif;--font-num:"DM Mono",ui-monospace,Menlo,monospace;
+--t-hero:700 28px/38px var(--font-head);--t-title:700 20px/28px var(--font-head);--t-section:700 15px/22px var(--font-ui);--t-widget:700 13px/20px var(--font-ui);--t-body:400 14px/20px var(--font-ui);--t-dense:400 13px/20px var(--font-ui);--t-cap:400 12px/16px var(--font-ui);--t-kpi:500 26px/32px var(--font-num);--t-amt:500 14px/20px var(--font-num);}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.mono,.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.dim{color:var(--muted)} .cap{font:var(--t-cap)} .strong{font-weight:600}
+.sp{flex:1}
+.row{display:flex;align-items:center} .col{display:flex;flex-direction:column}
+.gap4{gap:4px}.gap8{gap:8px}.gap16{gap:16px}.wrap{flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1,h2,h3,p{margin:0}
+/* showcase shell */
+.hero{padding:28px 24px 8px;max-width:1280px;margin:0 auto}
+.hero .tag{display:inline-block;font:600 11px/1 var(--font-num);letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:var(--primary-soft);padding:5px 8px;border-radius:var(--r-pill)}
+.hero h1{font:var(--t-hero);font-family:var(--font-head);margin:12px 0 6px;letter-spacing:-.01em}
+.hero p{max-width:760px;color:var(--ink2)}
+.sec{max-width:1280px;margin:0 auto;padding:20px 24px}
+.sec-h{font:var(--t-section);font-family:var(--font-head);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.eyebrow{font:600 11px/1 var(--font-num);letter-spacing:.08em;color:var(--on-primary);background:var(--primary);padding:4px 6px;border-radius:var(--r-chip)}
+.note{color:var(--ink2);font:var(--t-cap);margin:0 0 10px;max-width:900px}
+.scroller{overflow-x:auto;padding-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.pad{padding:16px}
+.h3{font:var(--t-widget);margin:0 0 10px}
+.h1{font:var(--t-title);font-family:var(--font-head);letter-spacing:-.01em}
+.h2{font:var(--t-section);font-family:var(--font-head)}
+.tok-grid,.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.comp-grid .span2{grid-column:span 2}
+@media(max-width:700px){.comp-grid .span2{grid-column:auto}}
+.fontrow{padding:8px 0;border-bottom:1px dashed var(--border)} .fontrow:last-child{border:0}
+.fontrow b{display:block;font-size:20px;line-height:28px}
+.fontrow small{display:block;color:var(--muted);font:var(--t-cap);margin-top:2px}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sw{display:flex;gap:8px;align-items:center;font:var(--t-cap)}
+.sw i{width:28px;height:28px;border-radius:var(--r-ctl);border:1px solid rgba(0,0,0,.12);flex:none}
+.sw b{display:block;font-weight:600} .sw span{color:var(--muted);font-family:var(--font-num);font-size:11px}
+.scale{width:100%;border-collapse:collapse}
+.scale td{padding:6px 4px;border-bottom:1px dashed var(--border);vertical-align:baseline}
+.scale td:first-child{width:62px;font-size:11px} .scale td:last-child{text-align:right;font-size:11px;white-space:nowrap}
+.rad-row{display:flex;gap:8px;margin-bottom:12px}
+.rad{flex:1;border:1.5px solid var(--primary);padding:12px 8px;text-align:center;font:var(--t-cap);display:flex;flex-direction:column;gap:2px;background:var(--surface2)}
+.sp-row{display:flex;align-items:flex-end;gap:6px;height:34px}.sp-row i{height:100%;background:var(--accent);display:block;border-radius:1px}
+.dens-r{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--border);font:var(--t-dense)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-ctl);border:1px solid transparent;font:600 13px/1 var(--font-ui);cursor:pointer;white-space:nowrap}
+.btn-sm{height:28px;padding:0 10px;font-size:12px}
+.btn-m{height:44px;font-size:14px}
+.btn-p{background:var(--primary);color:var(--on-primary)} .btn-p:hover{background:var(--primary-h)}
+.btn-s{background:var(--surface);color:var(--ink);border-color:var(--border-strong)} .btn-s:hover{background:var(--surface2)}
+.btn-g{background:transparent;color:var(--ink2)} .btn-g:hover{background:var(--surface2)}
+.btn-d{background:var(--destr);color:#fff}
+.btn:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.btn:focus-visible,.inp:focus-visible,.sel:focus-visible,.lnk:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.lnk{background:none;border:0;padding:0;color:var(--link);font:600 12px/1 var(--font-ui);cursor:pointer;white-space:nowrap}
+.lnk:hover{text-decoration:underline}
+/* inputs */
+.inp{height:36px;width:100%;padding:0 12px;border-radius:var(--r-ctl);border:1px solid var(--border-strong);background:var(--surface);font:var(--t-body)}
+.inp::placeholder{color:var(--muted)}
+.inp-sm{height:28px;font-size:12px}
+.inp-err{border-color:var(--danger-bd);background:var(--danger-bg)} .err{display:block;color:var(--danger-fg);font:var(--t-cap);font-style:normal;margin-top:4px}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:10px} .fld>span{font:600 12px/16px var(--font-ui);color:var(--ink2)}
+.sel{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:var(--r-ctl);border:1px solid var(--border-strong);background:var(--surface);font:var(--t-dense);cursor:pointer}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-ctl);padding:2px;gap:2px}
+.seg button{border:0;background:transparent;height:26px;padding:0 10px;border-radius:calc(var(--r-ctl) - 2px);font:600 12px/1 var(--font-ui);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--primary);color:var(--on-primary)}
+.seg-b button.on{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--border-strong) inset;font-weight:700}
+.search{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--r-ctl);font:var(--t-dense);min-width:200px;color:var(--muted)}
+.chk{display:inline-flex;align-items:center;gap:6px;font:var(--t-dense)}
+.box{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid var(--border-strong);border-radius:4px;background:var(--surface);font-size:12px;line-height:1;color:var(--on-primary);flex:none;font-style:normal}
+.box.on{background:var(--primary);border-color:var(--primary)}
+.tgl{display:inline-block;width:36px;height:20px;border-radius:999px;background:var(--border-strong);position:relative;flex:none}
+.tgl i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.tgl.on{background:var(--primary)} .tgl.on i{left:18px}
+.bdg{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:var(--r-pill);font:600 11px/1 var(--font-ui);white-space:nowrap;border:1px solid transparent}
+.bdg-n{background:var(--surface2);color:var(--ink);border-color:var(--border-strong)}
+.bdg-inc{color:var(--inc)}
+.bdg-w{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.bdg-e{background:var(--danger-bg);color:var(--danger-fg);border-color:var(--danger-bd)}
+.bdg-i{background:var(--info-bg);color:var(--info-fg);border-color:var(--info-bd)}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:var(--r-pill);background:var(--primary-soft);color:var(--ink);font:500 12px/1 var(--font-ui);white-space:nowrap}
+.exp{color:var(--exp)} .inc{color:var(--inc)}
+.mrow{display:flex;align-items:center;gap:8px;font:var(--t-dense);min-height:26px;padding:3px 0}
+.mrow .dot{width:14px;text-align:center}.mrow span:nth-child(2),.mrow b{flex:1}
+.mrow.read{color:var(--muted)} .tag{border:1px solid var(--border-strong);border-radius:var(--r-chip);padding:1px 5px}
+/* budget states */
+.bud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.bs{border:1px solid var(--border);border-radius:var(--r-card);padding:12px;background:var(--surface)}
+.bs.w{background:var(--warn-bg);border-color:var(--warn-bd)} .bs.e{background:var(--danger-bg);border-color:var(--danger-bd)}
+.bs .l{font:600 12px/16px var(--font-ui);color:var(--ink2)} .bs .v{display:block;font:var(--t-kpi);margin:2px 0}
+.bs .s{font:var(--t-cap);color:var(--ink2)} .bs.w .l,.bs.w .s,.bs.w .v{color:var(--warn-fg)} .bs.e .l,.bs.e .s,.bs.e .v{color:var(--danger-fg)}
+.bs .ic{font-weight:700}
+.bar{height:6px;border-radius:999px;background:var(--border);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:999px}
+.bs.w .bar{background:rgba(0,0,0,.1)} .bs.w .bar i{background:var(--warn-fg)} .bs.e .bar{background:rgba(0,0,0,.1)} .bs.e .bar i{background:var(--danger-fg)}
+.dlg{border:1px solid var(--border-strong);border-radius:var(--r-sheet);padding:14px;background:var(--surface);box-shadow:var(--shadow-pop)}
+.toast{margin:10px 0 0;background:var(--ink);color:var(--surface);padding:10px 14px;border-radius:var(--r-ctl);font:var(--t-dense);display:flex;justify-content:space-between}
+.toast u{font-weight:700;cursor:pointer}
+/* frames */
+.frame{position:relative;display:flex;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--r-card);overflow:hidden;min-height:480px}
+.side{width:216px;flex:none;background:var(--side-bg);color:var(--side-ink);padding:16px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--border)}
+.logo{font:700 16px/1 var(--font-num);letter-spacing:.02em;display:block;padding:4px 8px 16px;color:var(--logo)}
+.nv{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:var(--r-ctl);font:500 13px/1 var(--font-ui);color:var(--side-ink)}
+.nv svg{flex:none;opacity:.85}
+.nv.on{background:var(--side-on-bg);color:var(--side-on-ink);font-weight:700}
+.nsep{height:1px;background:var(--side-line);margin:8px 6px}
+.integ{margin-top:auto;border:1px dashed var(--side-line);border-radius:var(--r-ctl);padding:10px;font:var(--t-cap);color:var(--side-ink);opacity:.9}
+.integ b{display:block;margin-bottom:4px;font-weight:700}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 24px;border-bottom:1px solid var(--border);background:var(--surface)}
+.top .search{flex:1;max-width:420px}
+.ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--r-ctl);color:var(--ink2)}
+.nb{position:absolute;top:2px;right:0;min-width:16px;height:16px;border-radius:999px;background:var(--primary);color:var(--on-primary);font:700 10px/16px var(--font-num);text-align:center;font-style:normal;padding:0 3px}
+.content{padding:20px 24px 28px;flex:1;min-width:0}
+.ph{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px}
+.ph p{font:var(--t-dense);margin-top:2px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:-4px 0 14px}
+.tabs a{padding:8px 12px;font:600 13px/1 var(--font-ui);color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--primary);border-color:var(--primary)}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{display:flex;flex-direction:column;gap:3px;padding:14px 16px;background:var(--kpi-bg);border:1px solid var(--kpi-bd);border-radius:var(--r-card);box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}
+.kl{font:600 12px/16px var(--font-ui);color:var(--ink2)} .kl .sc{font-style:normal;font-weight:500;color:var(--muted);margin-left:4px}
+.kv{font:var(--t-kpi);letter-spacing:-.01em;white-space:nowrap}
+.ks{font:var(--t-cap);color:var(--ink2)}
+.kpi .bar{margin-top:6px}
+.divline{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding-top:4px}
+.divline .h2{white-space:nowrap}
+/* widgets */
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:116px;gap:12px}
+.w{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:12px 16px 12px;min-width:0;box-shadow:var(--shadow);overflow:hidden}
+.wh{display:flex;align-items:center;gap:8px;min-height:28px;margin-bottom:4px}
+.wh h3{font:var(--t-widget);white-space:nowrap;margin-right:auto}
+.wf{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;min-height:28px}
+.rows{list-style:none;margin:0;padding:0}
+.r{display:flex;align-items:center;gap:8px;min-height:26px;padding:3px 0;border-bottom:1px dotted var(--border-strong);font:var(--t-dense);min-width:0}
+.r:last-child{border-bottom:0}
+.r .x{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .t{width:44px;color:var(--ink2);font-size:12px;flex:none}
+.r .d{color:var(--muted);font-size:12px;flex:none;white-space:nowrap}
+.r .dot{width:14px;text-align:center;flex:none;font-size:11px;color:var(--primary)}
+.r.unread .x{font-weight:700} 
+.bar-i{width:3px;align-self:stretch;margin:3px 0;border-radius:2px;background:var(--info);flex:none}
+.r.empty .x{font-style:normal}
+.r.more{border-bottom:0}
+.r.cat{display:grid;grid-template-columns:84px 1fr 52px 40px;gap:8px}
+.r.cat .bt{height:8px;border-radius:2px;background:var(--border);overflow:hidden}.r.cat .bt i{display:block;height:100%;background:var(--bar);}
+.r.cat.hi .bt i{background:var(--bar-hi)}
+.r.cat .a{text-align:right;font-size:12px}.r.cat .p{text-align:right;font-size:12px;color:var(--muted)}
+.cmt{font:var(--t-cap);color:var(--ink2);padding:6px 8px;background:var(--surface2);border-radius:var(--r-chip);margin-top:6px}
+.small-sum{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.big{font:var(--t-kpi)}
+.soon{display:flex;flex-direction:column;gap:2px;margin-top:10px;padding-top:8px;border-top:1px dotted var(--border-strong);font:var(--t-dense)}
+.r1{font-weight:600}
+.memo-in{display:flex;align-items:center;gap:8px;flex:1;max-width:360px;margin:0 8px}
+.saved{font:600 11px/1 var(--font-ui);color:var(--inc);font-style:normal;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.subh{font:600 11px/16px var(--font-num);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.two-l .x{display:flex;flex-direction:column;gap:0;white-space:normal;line-height:16px} .two-l{min-height:26px;align-items:flex-start;padding:5px 0}
+.two-l small{font-size:11px}
+.r.done .x{color:var(--muted);text-decoration:line-through}
+/* finance */
+.fin-k .kpi{padding:12px 16px}
+.catsum{margin-bottom:18px}
+.catsum .rows .r.cat{grid-template-columns:110px 1fr 100px 44px}
+.sec-hd{display:flex;align-items:baseline;gap:10px;margin:2px 0 10px}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.vsep{width:1px;height:20px;background:var(--border-strong);margin:0 4px}
+.fl{font:600 10px/1 var(--font-num);letter-spacing:.08em;color:var(--muted)}
+.list{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden}
+.gh{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 16px;background:var(--surface2);font:600 12px/1 var(--font-ui);color:var(--ink2);border-bottom:1px solid var(--border)}
+.tr{display:grid;grid-template-columns:1fr 90px 100px 120px;align-items:center;gap:12px;min-height:40px;padding:0 16px;border-bottom:1px solid var(--border);font:var(--t-body);cursor:pointer;position:relative}
+.tr:last-child{border-bottom:0}
+.tr:hover{background:var(--surface2)}
+.tr .num{text-align:right;font:var(--t-amt)}
+.tr .m{font:var(--t-dense)}
+.sel-row{background:var(--primary-soft)!important;box-shadow:inset 3px 0 0 var(--primary)}
+.sel-row .nm{font-weight:700}
+.drawer{width:352px;flex:none;background:var(--surface);border-left:1px solid var(--border-strong);display:flex;flex-direction:column;box-shadow:var(--shadow-pop)}
+.dh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.dh b{font:var(--t-widget)} .sid{font-size:10px;padding:2px 5px;border-radius:var(--r-chip);background:var(--ink);color:var(--surface)}
+.x-btn{border:0;background:transparent;width:32px;height:32px;border-radius:var(--r-ctl);cursor:pointer;color:var(--ink2);font-size:14px}
+.x-btn:hover{background:var(--surface2)}
+.db{padding:16px;flex:1;overflow:hidden}
+.dtitle{font:var(--t-section);font-family:var(--font-head);margin:10px 0 2px}
+.damt{display:block;font:var(--t-kpi);color:var(--exp);margin-bottom:14px}
+.df{margin:0;display:flex;flex-direction:column}
+.df>div{padding:9px 0;border-bottom:1px solid var(--border)} .df>div:last-child{border-bottom:0}
+.df dt{font:600 11px/16px var(--font-ui);color:var(--muted);margin-bottom:2px}
+.df dd{margin:0;font:var(--t-body);display:flex;flex-direction:column;gap:6px} .df dd.between{flex-direction:row}
+.thumb{width:72px;height:48px;border:1px dashed var(--border-strong);border-radius:var(--r-chip);display:flex;align-items:center;justify-content:center;font:600 9px/1 var(--font-num);color:var(--muted);background:var(--surface2)}
+.df-f{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+.backdrop{position:absolute;inset:0;background:var(--scrim);z-index:5}
+.sheet-r{position:absolute;right:0;top:0;bottom:0;width:440px;z-index:6;background:var(--surface);display:flex;flex-direction:column;border-left:1px solid var(--border-strong);box-shadow:var(--shadow-pop);border-radius:var(--r-sheet) 0 0 var(--r-sheet)}
+.links{gap:8px!important}
+.lk{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--r-ctl);font:var(--t-dense);background:var(--surface)} .lk>span:nth-child(2){flex:1;line-height:18px} .lk.off{background:var(--surface2)}
+.mcards{display:flex;flex-direction:column;gap:8px}
+.mc{display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:12px 14px}
+.mc .mb{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0} .mc .mb b{font:var(--t-body);font-weight:600} .mc small{font:var(--t-cap)}
+.mc .ma{display:flex;gap:6px}
+/* phones */
+.phones{display:flex;gap:20px;align-items:flex-start;overflow-x:auto;padding-bottom:12px}
+.phone{position:relative;width:375px;max-width:100%;flex:none;background:var(--bg);border:1px solid var(--border-strong);border-radius:20px;overflow:hidden;height:760px;display:flex;flex-direction:column}
+.m-top{height:52px;flex:none;display:flex;align-items:center;gap:6px;padding:0 12px 0 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.m-top .logo{padding:0;font-size:16px}.h1m{font:var(--t-section);font-family:var(--font-head);font-size:17px}
+.m-body{flex:1;padding:14px 14px 16px;overflow:hidden}
+.m-k{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.m-k .kpi{padding:10px 12px} .m-k .kv{font-size:17px;line-height:24px}
+.m-w{margin-bottom:10px;grid-column:auto}
+.cmp{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.tabbar{flex:none;height:64px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--border);padding-bottom:4px}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 10px/1 var(--font-ui);color:var(--ink2);min-height:44px}
+.tb.on{color:var(--primary)}
+.tb.plus span{width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;margin-top:-14px;box-shadow:var(--shadow-pop)}
+.m-f{gap:6px;margin-bottom:10px}
+.m-tr{grid-template-columns:1fr auto;min-height:52px}
+.m-tr .nm small{display:block;font:var(--t-cap);margin-top:2px}
+.bsheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-radius:var(--r-sheet) var(--r-sheet) 0 0;box-shadow:var(--shadow-pop);display:flex;flex-direction:column;border-top:1px solid var(--border-strong)}
+.bsheet.tall{top:92px}
+.grab{display:block;width:36px;height:4px;border-radius:2px;background:var(--border-strong);margin:8px auto 0}
+.bsheet .db{overflow:hidden}
+.pg-f{max-width:1280px;margin:0 auto;padding:12px 24px 40px}
+@media(max-width:767px){.hero,.sec{padding-left:14px;padding-right:14px}.hero h1{font-size:24px}.search{min-width:0}}
+.df dd .bdg{align-self:flex-start}.scale td:nth-child(2){white-space:nowrap}
+.fin-k .kv{font-size:18px;line-height:26px}
+.tok-grid,.comp-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.tok-grid>*,.comp-grid>*{min-width:0}
+.bud-grid{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.scale{display:block;overflow-x:auto}.sw-grid{grid-template-columns:repeat(auto-fill,minmax(min(130px,100%),1fr))}
+.rad-row{flex-wrap:wrap}.dens-r{gap:8px}
+.comp-grid .card{overflow:hidden}
+@media(max-width:767px){.hero h1{font-size:22px;line-height:30px}.seg{flex-wrap:wrap}}
+
+.card,.w,.kpi,.list,.mc{border-color:var(--border-strong)}
+.wh{border-bottom:1.5px solid var(--ink);padding-bottom:4px;margin-bottom:2px}.wh h3{letter-spacing:.01em}
+.kpi{border-width:1px;border-top:3px solid var(--ink)}.kv{font-weight:500}
+.r{border-bottom-style:dotted}.bdg{text-transform:none}
+.seg button.on{background:var(--ink)}.seg-b button.on{background:var(--surface);color:var(--ink)}
+.sel-row{background:#f7e9c9!important;box-shadow:inset 3px 0 0 var(--accent)}
+.tabs a.on{color:var(--ink);border-color:var(--accent)}
+.bar i{background:var(--ink)}.bs.w .bar i{background:var(--warn-fg)}
+.eyebrow{background:var(--accent);color:var(--ink)}.nb{background:var(--accent);color:var(--ink)}
+.dh{border-bottom:1.5px solid var(--ink)}.gh{background:var(--surface2);border-bottom:1px solid var(--border-strong)}
+.tr{border-bottom-style:dotted;border-bottom-color:var(--border-strong)}
+.hero .tag{background:var(--accent);color:var(--ink)}
+</style></head><body>
+<header class="hero"><span class="tag">DRAFT · 시안 3</span><h1>MY.ERP · 워밍 그래파이트 (Warm Graphite)</h1><p>대비되는 대안 2. 따뜻한 회색 종이 + 그래파이트 Primary + 앰버 포인트. 헤어라인 장부(ledger) 느낌, 가장 촘촘하고 각진 안.</p></header>
+<!-- ===== 1. TOKEN SUMMARY ===== -->
+<section class="sec">
+  <h2 class="sec-h"><span class="eyebrow">01</span>Token 요약</h2>
+  <div class="tok-grid">
+    <div class="card pad">
+      <h3 class="h3">폰트 · 라이선스</h3>
+      <div class="fontrow"><b style="font-family:var(--font-ui)">Noto Sans KR <span style="font-weight:400;font-size:14px;color:var(--muted)">가나다 ABC 1,240,000</span></b><small>UI · 본문 · 제목 (400–700)</small><small>SIL OFL 1.1 · 한글 지원 · Google Fonts 웹폰트 / 자체 호스팅 가능</small></div><div class="fontrow"><b style="font-family:var(--font-num)">DM Mono <span style="font-weight:400;font-size:14px;color:var(--muted)">가나다 ABC 1,240,000</span></b><small>금액 · 숫자 · 날짜 (tabular)</small><small>SIL OFL 1.1 · Google Fonts 웹폰트</small></div><div class="fontrow"><b style="font-family:var(--font-ui)">(제목도 Noto Sans) <span style="font-weight:400;font-size:14px;color:var(--muted)">가나다 ABC 1,240,000</span></b><small>Serif 미사용 · 헤어라인 + 굵기로 위계</small><small>-</small></div>
+    </div>
+    <div class="card pad">
+      <h3 class="h3">색 (라이트)</h3>
+      <div class="sw-grid"><div class="sw"><i style="background:#edebe6"></i><div><b>Warm Paper (bg)</b><span>#edebe6</span></div></div><div class="sw"><i style="background:#fbfaf8"></i><div><b>Surface</b><span>#fbfaf8</span></div></div><div class="sw"><i style="background:#2a2723"></i><div><b>Graphite (Primary)</b><span>#2a2723</span></div></div><div class="sw"><i style="background:#e0a526"></i><div><b>Amber (accent)</b><span>#e0a526</span></div></div><div class="sw"><i style="background:#f6e7c6"></i><div><b>Amber tint (selected)</b><span>#f6e7c6</span></div></div><div class="sw"><i style="background:#dbd7cd"></i><div><b>Border</b><span>#dbd7cd</span></div></div><div class="sw"><i style="background:#1f1d1a"></i><div><b>Ink</b><span>#1f1d1a</span></div></div><div class="sw"><i style="background:#6a655b"></i><div><b>Muted</b><span>#6a655b</span></div></div><div class="sw"><i style="background:#fdecc4 / #6b4200"></i><div><b>Warning bg / fg</b><span>#fdecc4 / #6b4200</span></div></div><div class="sw"><i style="background:#f9dfd8 / #8f2410"></i><div><b>Over Budget bg / fg</b><span>#f9dfd8 / #8f2410</span></div></div><div class="sw"><i style="background:#2a6b32"></i><div><b>Income</b><span>#2a6b32</span></div></div><div class="sw"><i style="background:#9a2f14"></i><div><b>Expense</b><span>#9a2f14</span></div></div><div class="sw"><i style="background:#3d6f96"></i><div><b>Calendar / Info</b><span>#3d6f96</span></div></div></div>
+    </div>
+    <div class="card pad">
+      <h3 class="h3">Typography Scale</h3>
+      <table class="scale">
+        <tr><td class="mono dim">title</td><td style="font:var(--t-title)">가계부 · 페이지 제목</td><td class="dim mono">20/28 · 600</td></tr>
+        <tr><td class="mono dim">section</td><td style="font:var(--t-section)">내 대시보드 · 섹션 제목</td><td class="dim mono">15/22 · 600</td></tr>
+        <tr><td class="mono dim">widget</td><td style="font:var(--t-widget)">오늘 타임라인 · 위젯 제목</td><td class="dim mono">14/20 · 600</td></tr>
+        <tr><td class="mono dim">body</td><td style="font:var(--t-body)">주간 업무 정리 · 본문</td><td class="dim mono">14/20 · 400</td></tr>
+        <tr><td class="mono dim">dense</td><td style="font:var(--t-dense)">카드 명세서 도착 · 목록 Row</td><td class="dim mono">13/20 · 400</td></tr>
+        <tr><td class="mono dim">caption</td><td style="font:var(--t-cap)">09-01 · 메타 정보 nowrap</td><td class="dim mono">12/16 · 400</td></tr>
+        <tr><td class="mono dim">kpi</td><td><span class="num" style="font:var(--t-kpi)">₩1,240,000</span></td><td class="dim mono">26/32 · mono 600</td></tr>
+        <tr><td class="mono dim">amount</td><td><span class="num" style="font:var(--t-amt)">-₩5,500</span></td><td class="dim mono">14/20 · mono 500</td></tr>
+      </table>
+    </div>
+    <div class="card pad">
+      <h3 class="h3">Radius · Spacing · Density</h3>
+      <div class="rad-row">
+        <div class="rad" style="border-radius:var(--r-ctl)"><b>Control</b><span class="mono">3</span></div>
+        <div class="rad" style="border-radius:var(--r-card)"><b>Card</b><span class="mono">4</span></div>
+        <div class="rad" style="border-radius:var(--r-sheet)"><b>Sheet</b><span class="mono">6</span></div>
+        <div class="rad" style="border-radius:999px"><b>Pill</b><span class="mono">999</span></div>
+      </div>
+      <div class="sp-row">
+        <i style="width:4px"></i><i style="width:8px"></i><i style="width:12px"></i><i style="width:16px"></i><i style="width:20px"></i><i style="width:24px"></i><i style="width:32px"></i>
+      </div>
+      <p class="dim cap" style="margin:6px 0 10px">Spacing 4-8-12-16-20-24-32 (4px 기반) · 위젯 padding 14/16 · 위젯 gap 12 · 페이지 gutter 24</p>
+      <div class="dens"><div class="dens-r"><span>Density Token</span><span class="mono">Row ≥ 26px</span></div><div class="dens-r"><span>Row 상하 padding</span><span class="mono">3px</span></div><div class="dens-r"><span>Row 간 추가 여백</span><span class="mono">0 (점선 divider)</span></div><div class="dens-r"><span>List Row (페이지)</span><span class="mono">36px</span></div><div class="dens-r"><span>Touch target (Mobile)</span><span class="mono">≥ 44px</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. COMPONENTS ===== -->
+<section class="sec">
+  <h2 class="sec-h"><span class="eyebrow">02</span>컴포넌트 샘플</h2>
+  <div class="comp-grid">
+    <div class="card pad">
+      <h3 class="h3">Button</h3>
+      <div class="row gap8 wrap">
+        <button class="btn btn-p">+ 거래 입력</button>
+        <button class="btn btn-s">카테고리 관리</button>
+        <button class="btn btn-g">취소</button>
+        <button class="btn btn-d">삭제</button>
+        <button class="btn btn-p" disabled>저장 중...</button>
+        <button class="btn btn-p btn-sm">저장</button>
+        <button class="btn btn-s btn-sm">수정</button>
+      </div>
+      <p class="dim cap" style="margin-top:8px">Primary 1개 / Header · Destructive = 어두운 단색(Wireframe S12) · Desktop 36 · Small 28 · Mobile 44px</p>
+    </div>
+    <div class="card pad">
+      <h3 class="h3">Input · Select · Segmented</h3>
+      <div class="col gap8">
+        <label class="fld"><span>본문 *</span><input class="inp" value="치과 다시 예약하기"></label>
+        <label class="fld"><span>본문 · Error</span><input class="inp inp-err" value=""><em class="err">▲ 내용을 입력해주세요.</em></label>
+        <div class="row gap8 wrap">
+          <div class="seg"><button class="on">이번 달</button><button>최근 30일</button><button>기간 직접 선택</button></div>
+          <div class="seg seg-b"><button class="on">전체</button><button>수입</button><button>지출</button></div>
+          <button class="sel">카테고리 · 전체 ▾</button>
+          <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="dim">거래명 또는 메모 검색</span></div>
+        </div>
+        <div class="row gap16"><label class="chk"><i class="box on">✓</i>체크 완료</label><label class="chk"><i class="box"></i>미완료</label><span class="tgl on"><i></i></span><span class="dim cap">할 일로 표시 ON</span></div>
+      </div>
+    </div>
+    <div class="card pad">
+      <h3 class="h3">Badge · 상태 (색 + 텍스트/기호 병행)</h3>
+      <div class="row gap8 wrap" style="margin-bottom:10px">
+        <span class="bdg bdg-n">지출</span><span class="bdg bdg-n bdg-inc">수입</span>
+        <span class="bdg bdg-w">▲ 경고 · 92% 사용</span><span class="bdg bdg-e">■ 예산 초과</span>
+        <span class="bdg bdg-i">일정 연결</span>
+        <span class="chip">식비</span>
+      </div>
+      <div class="col gap4">
+        <div class="mrow unread"><span class="dot">●</span><b>카드 명세서 도착</b><span class="dim cap">09-01</span><span class="cap tag">안 읽음</span></div>
+        <div class="mrow read"><span class="dot">○</span><span>9월 전기 결제 안내</span><span class="dim cap">08-31</span><span class="cap dim">읽음</span></div>
+        <div class="row gap16 num" style="padding-top:4px"><span class="exp">−₩18,000</span><span class="inc">+₩3,200,000</span><span class="dim cap">부호 + 색 병행</span></div>
+      </div>
+    </div>
+    <div class="card pad span2">
+      <h3 class="h3">Budget State (FIN-4-1 ② 경계값)</h3>
+      <div class="bud-grid">
+        <div class="bs "><span class="l">남은 예산</span><b class="v num">₩760,000</b><span class="s">62% 사용 · Normal</span><div class="bar"><i style="width:62%"></i></div></div><div class="bs w"><span class="l"><span class="ic">▲ </span>남은 예산</span><b class="v num">₩160,000</b><span class="s">92% 사용 · Warning</span><div class="bar"><i style="width:92%"></i></div></div><div class="bs w"><span class="l"><span class="ic">▲ </span>남은 예산</span><b class="v num">₩0</b><span class="s">100% 사용 · Budget Fully Used</span><div class="bar"><i style="width:100%"></i></div></div><div class="bs e"><span class="l"><span class="ic">■ </span>예산 초과</span><b class="v num">₩200,000 초과</b><span class="s">110% 사용 · Over Budget</span><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </div>
+    <div class="card pad">
+      <h3 class="h3">Dialog · Toast · Empty</h3>
+      <div class="dlg"><b>메모를 삭제할까요?</b><p class="dim cap" style="margin:4px 0 12px">연결된 일정 · 거래 원본은 유지됩니다.</p><div class="row gap8" style="justify-content:flex-end"><button class="btn btn-g btn-sm">취소</button><button class="btn btn-d btn-sm">삭제</button></div></div>
+      <div class="toast">메모가 삭제되었습니다. <u>되돌리기</u></div>
+      <p class="dim" style="text-align:center;font:var(--t-dense);margin:12px 0 0">조건에 맞는 메모나 할 일이 없습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. DASHBOARD DESKTOP ===== -->
+<section class="sec">
+  <h2 class="sec-h"><span class="eyebrow">03</span>Dashboard 1-1 · Desktop (≥1024)</h2>
+  <p class="note">Policy v2 C절 Footprint 준수 · 타임라인 Medium 2×2 · 최근 메일 Medium 2×2 · 카테고리 Large 3×2 · 다가오는 결제 Small 1×2 · 메모 Wide 4×2 · Row 26px 고정 · 남는 공간은 Footer 앞 한 곳에만.</p>
+  <div class="scroller"><div class="frame desk" style="width:1240px">
+    <aside class="side"><b class="logo">MY.ERP</b><a class="nv on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>대시보드</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>캘린더</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>메일</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>가계부</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/></svg>메모 · 할 일</a><div class="nsep"></div><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>설정</a><div class="integ"><b>연동 예정</b>· Gmail<br>· Google 캘린더</div></aside>
+    <div class="main">
+      <div class="top"><button class="sel">전체 ▾</button><div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>일정·메일·지출 검색</span></div><span class="sp"></span><button class="btn btn-p btn-sm">＋ 빠른 등록</button><span class="ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i class="nb">3</i></span></div>
+      <div class="content">
+        <div class="kpis">
+          <a class="kpi"><span class="kl">오늘 할 일</span><b class="kv num">3개 남음</b><span class="ks">전체 5 · 완료 2</span></a>
+          <a class="kpi"><span class="kl">안 읽은 메일</span><b class="kv num">3건</b><span class="ks">받은편지함 · 안 읽음 →</span></a>
+          <a class="kpi"><span class="kl">이번 달 지출</span><b class="kv num">₩1,240,000</b><span class="ks">지난달 대비 <b class="num">−8%</b></span></a>
+          <a class="kpi"><span class="kl">예산</span><b class="kv num">62%</b><span class="ks">₩760,000 남음 · 총 ₩2,000,000</span><div class="bar"><i style="width:62%"></i></div></a>
+        </div>
+        <div class="divline"><h2 class="h2">내 대시보드</h2><span class="dim cap">위젯 배치는 내가 정한다</span><span class="sp"></span><button class="btn btn-s btn-sm">+ 위젯 추가</button><button class="btn btn-g btn-sm">대시보드 편집</button></div>
+        <div class="wgrid">
+          <article class="w" style="grid-column:span 2;grid-row:span 2">
+            <header class="wh"><h3>오늘 타임라인 · 9/1 (화)</h3><button class="lnk">+ 일정 추가</button></header>
+            <ul class="rows">
+              <li class="r"><span class="t num">09:00</span><span class="bar-i"></span><span class="x">주간 업무 정리</span></li>
+              <li class="r"><span class="t num">11:00</span><span class="bar-i"></span><span class="x">병원 예약</span></li>
+              <li class="r empty"><span class="t num">14:00</span><span class="x dim">비어 있음 — 클릭해 추가</span></li>
+              <li class="r"><span class="t num">16:30</span><span class="bar-i"></span><span class="x">스터디 모임</span></li>
+              <li class="r more"><span class="x dim">이후 1건 더 · 19:00 운동</span></li>
+            </ul>
+            <footer class="wf"><span class="dim cap">이번 주 <b class="num">12</b>건</span><a class="lnk">캘린더 전체 보기 →</a></footer>
+          </article>
+          <article class="w" style="grid-column:span 2;grid-row:span 2">
+            <header class="wh"><h3>최근 메일</h3></header>
+            <ul class="rows">
+              <li class="r unread"><span class="dot">●</span><b class="x">카드 명세서 도착</b><span class="d num">09-01</span></li>
+              <li class="r unread"><span class="dot">●</span><b class="x">9월 전기 결제 안내</b><span class="d num">08-31</span></li>
+              <li class="r unread"><span class="dot">●</span><b class="x">예약 확인 부탁드립니다</b><span class="d num">08-30</span></li>
+            </ul>
+            <footer class="wf"><span class="dim cap">○ 읽음 · ● 안 읽음</span><a class="lnk">메일 전체 보기 →</a></footer>
+          </article>
+          <article class="w" style="grid-column:span 3;grid-row:span 2">
+            <header class="wh"><h3>카테고리별 지출 · 9월</h3><button class="lnk">+ 지출 입력</button></header>
+            <ul class="rows">
+              <li class="r cat"><span>식비</span><span class="bt"><i style="width:42%"></i></span><span class="a num">520k</span><span class="p num">42%</span></li><li class="r cat hi"><span>구독·고정비</span><span class="bt"><i style="width:34%"></i></span><span class="a num">420k</span><span class="p num">34%</span></li><li class="r cat"><span>교통</span><span class="bt"><i style="width:15%"></i></span><span class="a num">180k</span><span class="p num">15%</span></li><li class="r cat"><span>여가</span><span class="bt"><i style="width:7%"></i></span><span class="a num">90k</span><span class="p num">7%</span></li><li class="r cat"><span>기타</span><span class="bt"><i style="width:2%"></i></span><span class="a num">30k</span><span class="p num">2%</span></li>
+            </ul>
+            <p class="cmt"><span>구독·고정비가 전월보다 <b class="num">+12%</b> 늘었습니다</span></p>
+            <footer class="wf"><span></span><a class="lnk">리포트 보기 →</a></footer>
+          </article>
+          <article class="w" style="grid-column:span 1;grid-row:span 2">
+            <header class="wh"><h3>다가오는 결제</h3><span class="bdg bdg-n">Small</span></header>
+            <div class="small-sum"><b class="num big">3건</b><span class="dim cap">예정 합계 <span class="num">₩1,306,000</span></span></div>
+            <div class="soon"><span class="dim cap">가장 빠른 결제</span><span class="r1">9/4 카드 대금</span><b class="num">₩560,000</b></div>
+            <footer class="wf"><span></span><a class="lnk">전체 보기 →</a></footer>
+          </article>
+          <article class="w" style="grid-column:span 4;grid-row:span 2">
+            <header class="wh"><h3>메모</h3><span class="memo-in"><input class="inp inp-sm" placeholder="여기에 바로 적기… Enter 저장"><em class="saved">저장됨 ✓</em></span><button class="lnk">+ 길게 쓰기</button></header>
+            <div class="two">
+              <div>
+                <p class="subh">미완료</p>
+                <ul class="rows">
+                  <li class="r two-l"><i class="box"></i><span class="x"><span>주차 정산 물어보기</span><small class="dim">관리사무소 · 8월분</small></span><span class="d num">09-01</span></li>
+                  <li class="r two-l"><i class="box"></i><span class="x"><span>영수증 챙기기</span><small class="dim">이마트 · 지출 연결됨 ₩68,400</small></span><span class="d num">08-31</span></li>
+                </ul>
+              </div>
+              <div>
+                <p class="subh">최근 완료</p>
+                <ul class="rows">
+                  <li class="r done"><i class="box on">✓</i><span class="x">보험 서류 스캔</span><span class="d num">08-29</span></li>
+                </ul>
+              </div>
+            </div>
+            <footer class="wf"><span class="dim cap">미완료 <b class="num">5</b> · 이번 주 작성 <b class="num">8</b></span><a class="lnk">메모 전체 보기 →</a></footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 4. FIN-4-1 DESKTOP + DRAWER ===== -->
+<section class="sec">
+  <h2 class="sec-h"><span class="eyebrow">04</span>가계부 FIN-4-1 + 거래 상세 FIN-4-1-1 · Desktop</h2>
+  <p class="note">Right Drawer 352px · Non-modal (Backdrop 없음) · 선택 Row = 배경 + 좌측 Border 강조 · KPI/Category 영역이 거래 목록보다 커 보이지 않도록 낮은 채도·작은 높이.</p>
+  <div class="scroller"><div class="frame desk" style="width:1240px">
+    <aside class="side"><b class="logo">MY.ERP</b><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>대시보드</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>캘린더</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>메일</a><a class="nv on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>가계부</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/></svg>메모 · 할 일</a><div class="nsep"></div><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>설정</a><div class="integ"><b>연동 예정</b>· Gmail<br>· Google 캘린더</div></aside>
+    <div class="main">
+      <div class="top"><button class="sel">전체 ▾</button><div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>일정·메일·지출 검색</span></div><span class="sp"></span><button class="btn btn-p btn-sm">＋ 빠른 등록</button><span class="ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i class="nb">3</i></span></div>
+      <div class="content fin">
+        <div class="tabs"><a class="on">거래</a><a>예산 현황</a><a>예정 결제</a><a>리포트</a></div>
+        <div class="ph"><div><h1 class="h1">가계부</h1><p class="dim">수입과 지출을 한곳에서 관리하세요.</p></div><span class="sp"></span><button class="btn btn-s">카테고리 관리</button><button class="btn btn-p">+ 거래 입력</button></div>
+        <div class="kpis fin-k">
+          <div class="kpi"><span class="kl">이번 달 수입 <i class="sc">9월</i></span><b class="kv num">₩3,500,000</b></div>
+          <div class="kpi"><span class="kl">예산</span><b class="kv num">₩2,000,000</b></div>
+          <div class="kpi"><span class="kl">이번 달 지출</span><b class="kv num">₩1,240,000</b></div>
+          <div class="kpi"><span class="kl">남은 예산</span><b class="kv num">₩760,000</b><span class="ks">62% 사용</span><div class="bar"><i style="width:62%"></i></div></div>
+        </div>
+        <div class="card pad catsum">
+          <div class="row" style="margin-bottom:6px"><h3 class="h3" style="margin:0">카테고리별 지출</h3><span class="dim cap" style="margin-left:8px">9월 (당월 고정) · 상위 4개 · summary only</span><span class="sp"></span><a class="lnk">리포트에서 자세히 보기 →</a></div>
+          <ul class="rows"><li class="r cat"><span>식비</span><span class="bt"><i style="width:42%"></i></span><span class="a num">₩520,000</span><span class="p num">42%</span></li><li class="r cat"><span>구독·고정비</span><span class="bt"><i style="width:18%"></i></span><span class="a num">₩220,000</span><span class="p num">18%</span></li><li class="r cat"><span>교통</span><span class="bt"><i style="width:15%"></i></span><span class="a num">₩180,000</span><span class="p num">15%</span></li><li class="r cat"><span>쇼핑</span><span class="bt"><i style="width:10%"></i></span><span class="a num">₩120,000</span><span class="p num">10%</span></li></ul>
+        </div>
+        <div class="sec-hd"><h2 class="h2">거래내역</h2><span class="dim cap">30건 · 2026.09.01 ~ 2026.09.30</span></div>
+        <div class="filters">
+          <div class="seg"><button class="on">이번 달</button><button>최근 30일</button><button>기간 직접 선택</button></div>
+          <span class="vsep"></span>
+          <div class="seg seg-b"><button class="on">전체</button><button>수입</button><button>지출</button></div>
+          <button class="sel">카테고리 · 전체 ▾</button><button class="sel">결제/입금 방식 · 전체 ▾</button>
+          <span class="sp"></span>
+          <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="dim">거래명 또는 메모 검색</span></div><button class="btn btn-g btn-sm">필터 초기화</button>
+        </div>
+        <div class="list">
+          <div class="gh"><b>9월 16일 · 오늘</b><span class="num exp">−₩34,000</span></div>
+          <div class="tr sel-row"><span class="nm">스타벅스</span><span class="chip">식비</span><span class="dim m">신용카드</span><span class="num exp">-₩5,500</span></div>
+          <div class="tr"><span class="nm">점심 백반</span><span class="chip">식비</span><span class="dim m">현금</span><span class="num exp">-₩9,500</span></div>
+          <div class="tr"><span class="nm">다이소</span><span class="chip">생활</span><span class="dim m">체크카드</span><span class="num exp">-₩19,000</span></div>
+          <div class="gh"><b>9월 15일 · 어제</b><span class="num exp">−₩18,000</span></div>
+          <div class="tr"><span class="nm">9월 월급</span><span class="chip">급여</span><span class="dim m">계좌이체</span><span class="num inc">+₩3,200,000</span></div>
+          <div class="tr"><span class="nm">택시</span><span class="chip">교통</span><span class="dim m">신용카드</span><span class="num exp">-₩18,000</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="drawer">
+      <header class="dh"><span class="sid mono">FIN-4-1-1</span><b>거래 상세</b><span class="sp"></span><button class="x-btn" aria-label="닫기">✕</button></header>
+      <div class="db">
+        <span class="bdg bdg-n">지출</span>
+        <h3 class="dtitle">스타벅스</h3>
+        <b class="num damt">-₩5,500</b>
+        <dl class="df">
+          <div><dt>카테고리</dt><dd>식비</dd></div>
+          <div><dt>날짜</dt><dd class="num">2026.09.16</dd></div>
+          <div><dt>결제수단</dt><dd>신용카드</dd></div>
+          <div><dt>메모</dt><dd>아침 커피</dd></div>
+          <div><dt>영수증</dt><dd><span class="thumb">RECEIPT</span><span class="dim cap">첨부됨 · 탭하여 미리보기</span></dd></div>
+          <div><dt>연결된 메모</dt><dd class="between"><span>“스타벅스 영수증 정리”</span><a class="lnk">열기</a></dd></div>
+        </dl>
+      </div>
+      <footer class="df-f"><button class="btn btn-s" style="flex:1">수정</button><button class="btn btn-d" style="flex:1">삭제</button></footer>
+    </aside>
+  </div></div>
+</section>
+
+<!-- ===== 5. MEMO DESKTOP SHEET ===== -->
+<section class="sec">
+  <h2 class="sec-h"><span class="eyebrow">05</span>메모 6-1 목록 + 6-2 Sheet(Detail) · Desktop</h2>
+  <div class="scroller"><div class="frame desk" style="width:1240px;height:640px;overflow:hidden">
+    <aside class="side"><b class="logo">MY.ERP</b><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>대시보드</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>캘린더</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>메일</a><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>가계부</a><a class="nv on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/></svg>메모 · 할 일</a><div class="nsep"></div><a class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>설정</a><div class="integ"><b>연동 예정</b>· Gmail<br>· Google 캘린더</div></aside>
+    <div class="main">
+      <div class="top"><button class="sel">전체 ▾</button><div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>일정·메일·지출 검색</span></div><span class="sp"></span><button class="btn btn-p btn-sm">＋ 빠른 등록</button><span class="ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i class="nb">3</i></span></div>
+      <div class="content">
+        <div class="ph"><div><h1 class="h1">메모 · 할 일</h1><p class="dim">기록과 할 일을 한 목록에서 관리하세요.</p></div><span class="sp"></span><button class="btn btn-p">+ 길게 쓰기</button></div>
+        <div class="card pad" style="margin-bottom:12px"><div class="row gap8"><input class="inp" style="flex:1" placeholder="메모를 입력하고 Enter"><em class="saved">저장됨 ✓</em></div></div>
+        <div class="filters"><span class="fl">PERIOD</span><div class="seg"><button class="on">전체</button><button>오늘</button><button>이번 주</button></div><span class="vsep"></span><span class="fl">STATUS</span><div class="seg seg-b"><button class="on">전체</button><button>미완료</button><button>완료</button></div><span class="sp"></span><button class="btn btn-g btn-sm">필터 초기화</button></div>
+        <div class="mcards">
+          <div class="mc"><i class="box"></i><div class="mb"><b>치과 다시 예약하기</b><small class="dim">일정 연결 · 9/18 (목) 치과 진료</small><small>기한 오늘</small></div><div class="ma"><button class="btn btn-s btn-sm">일정으로</button><button class="btn btn-s btn-sm">지출로</button></div></div>
+          <div class="mc"><i class="box"></i><div class="mb"><b>관리비 납부</b><small class="dim">이번 달부터 자동이체 아님</small><small>기한 9/30 (화)</small></div><div class="ma"><button class="btn btn-s btn-sm">일정으로</button><button class="btn btn-s btn-sm">지출로</button></div></div>
+          <div class="mc"><i class="box"></i><div class="mb"><b>스타벅스 영수증 정리</b><small class="dim">거래 연결 · 스타벅스 −₩5,500</small></div><div class="ma"><button class="btn btn-s btn-sm">지출 열기</button></div></div>
+          <div class="mc"><div class="mb" style="margin-left:26px"><b>주말 장보기 목록</b><small class="dim">우유, 계란, 두부</small></div></div>
+          <p class="dim cap" style="margin:8px 0 0">▸ 완료 2개 보기</p>
+        </div>
+      </div>
+    </div>
+    <div class="backdrop"></div>
+    <aside class="sheet-r">
+      <header class="dh"><span class="sid mono">6-2</span><b>메모 상세</b><span class="sp"></span><button class="x-btn" aria-label="닫기">✕</button></header>
+      <div class="db">
+        <dl class="df">
+          <div><dt>본문</dt><dd class="strong">치과 다시 예약하기</dd></div>
+          <div><dt>설명</dt><dd class="dim">설명 없음</dd></div>
+          <div><dt>할 일로 표시</dt><dd><span class="bdg bdg-n">ON · 미완료</span></dd></div>
+          <div><dt>기한</dt><dd class="num">2026.09.29</dd></div>
+          <div><dt>연결된 항목</dt><dd class="links">
+            <div class="lk"><span class="bdg bdg-i">일정</span><span>9/18 (목) 치과 진료<br><small class="dim num">2026.09.18</small></span><a class="lnk">열기</a></div>
+            <div class="lk"><span class="bdg bdg-n">거래</span><span>치과 진료비<br><small class="dim num">−₩38,000 · 2026.09.18</small></span><a class="lnk">열기</a></div>
+          </dd></div>
+        </dl>
+      </div>
+      <footer class="df-f"><button class="btn btn-s" style="flex:1">수정</button><button class="btn btn-d" style="flex:1">삭제</button></footer>
+    </aside>
+  </div></div>
+</section>
+
+<!-- ===== 6. MOBILE ===== -->
+<section class="sec">
+  <h2 class="sec-h"><span class="eyebrow">06</span>Mobile (≤767 · 375px) · 하단 탭 5 · Bottom Sheet</h2>
+  <p class="note">좌 → 우: Dashboard 1열 (KPI 2×2 · 위젯 Compact/Standard) · 가계부 + 거래 상세 Bottom Sheet (Backdrop) · 메모 6-2 Edit Bottom Sheet. 하단 탭: 대시보드 · 캘린더 · ＋ · 가계부 · 더보기.</p>
+  <div class="phones">
+    <!-- phone 1 -->
+    <div class="phone">
+      <div class="m-top"><b class="logo">MY.ERP</b><span class="sp"></span><span class="ib"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i class="nb">3</i></span></div>
+      <div class="m-body">
+        <div class="kpis m-k">
+          <a class="kpi"><span class="kl">오늘 할 일</span><b class="kv num">3개 남음</b><span class="ks">전체 5 · 완료 2</span></a>
+          <a class="kpi"><span class="kl">안 읽은 메일</span><b class="kv num">3건</b><span class="ks">안 읽음 →</span></a>
+          <a class="kpi"><span class="kl">이번 달 지출</span><b class="kv num">₩1,240,000</b><span class="ks">지난달 대비 <b class="num">−8%</b></span></a>
+          <a class="kpi"><span class="kl">예산</span><b class="kv num">62%</b><span class="ks">₩760,000 남음</span><div class="bar"><i style="width:62%"></i></div></a>
+        </div>
+        <div class="divline"><h2 class="h2">내 대시보드</h2><span class="sp"></span><button class="btn btn-g btn-sm">편집</button></div>
+        <article class="w m-w">
+          <header class="wh"><h3>오늘 타임라인 · 9/1 (화)</h3><button class="lnk">+ 일정</button></header>
+          <ul class="rows">
+            <li class="r"><span class="t num">09:00</span><span class="bar-i"></span><span class="x">주간 업무 정리</span></li>
+            <li class="r"><span class="t num">11:00</span><span class="bar-i"></span><span class="x">병원 예약</span></li>
+            <li class="r empty"><span class="t num">14:00</span><span class="x dim">비어 있음 — 눌러서 추가</span></li>
+            <li class="r more"><span class="x dim">이후 2건 더</span></li>
+          </ul>
+          <footer class="wf"><span class="dim cap">이번 주 <b class="num">12</b>건</span><a class="lnk">전체 보기 →</a></footer>
+        </article>
+        <article class="w m-w">
+          <header class="wh"><h3>최근 메일</h3></header>
+          <ul class="rows">
+            <li class="r unread"><span class="dot">●</span><b class="x">카드 명세서 도착</b><span class="d num">09-01</span></li>
+            <li class="r unread"><span class="dot">●</span><b class="x">9월 전기 결제 안내</b><span class="d num">08-31</span></li>
+            <li class="r unread"><span class="dot">●</span><b class="x">예약 확인 부탁드립니다</b><span class="d num">08-30</span></li>
+          </ul>
+          <footer class="wf"><span></span><a class="lnk">메일 전체 보기 →</a></footer>
+        </article>
+        <article class="w m-w">
+          <header class="wh"><h3>다가오는 결제</h3><span class="bdg bdg-n">Compact</span></header>
+          <div class="cmp"><b class="num big">3건</b><span class="dim cap">예정 <span class="num">₩1,306,000</span> · 9/4 카드 대금 <span class="num">₩560,000</span></span></div>
+          <footer class="wf"><span></span><a class="lnk">전체 보기 →</a></footer>
+        </article>
+      </div>
+      <nav class="tabbar"><a class="tb on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>대시보드</a><a class="tb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>캘린더</a><a class="tb plus"><span>＋</span></a><a class="tb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>가계부</a><a class="tb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>더보기</a></nav>
+    </div>
+    <!-- phone 2 -->
+    <div class="phone">
+      <div class="m-top"><b class="h1m">가계부</b><span class="sp"></span><span class="ib"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="ib">⋯</span></div>
+      <div class="m-body dimmed-wrap">
+        <div class="kpis m-k">
+          <div class="kpi"><span class="kl">이번 달 수입</span><b class="kv num">₩3,500,000</b></div>
+          <div class="kpi"><span class="kl">예산</span><b class="kv num">₩2,000,000</b></div>
+          <div class="kpi"><span class="kl">이번 달 지출</span><b class="kv num">₩1,240,000</b></div>
+          <div class="kpi"><span class="kl">남은 예산</span><b class="kv num">₩760,000</b><span class="ks">62% 사용</span><div class="bar"><i style="width:62%"></i></div></div>
+        </div>
+        <div class="filters m-f"><div class="seg seg-b" style="width:100%"><button class="on">전체</button><button>수입</button><button>지출</button></div></div>
+        <div class="list">
+          <div class="gh"><b>9월 16일 · 오늘</b><span class="num exp">−₩34,000</span></div>
+          <div class="tr m-tr sel-row"><span class="nm">스타벅스<small class="dim">식비 · 신용카드</small></span><span class="num exp">-₩5,500</span></div>
+          <div class="tr m-tr"><span class="nm">점심 백반<small class="dim">식비 · 현금</small></span><span class="num exp">-₩9,500</span></div>
+          <div class="tr m-tr"><span class="nm">다이소<small class="dim">생활 · 체크카드</small></span><span class="num exp">-₩19,000</span></div>
+        </div>
+      </div>
+      <div class="backdrop"></div>
+      <div class="bsheet">
+        <i class="grab"></i>
+        <header class="dh"><span class="sid mono">FIN-4-1-1</span><b>거래 상세</b><span class="sp"></span><button class="x-btn" aria-label="닫기">✕</button></header>
+        <div class="db">
+          <span class="bdg bdg-n">지출</span>
+          <h3 class="dtitle">스타벅스</h3><b class="num damt">-₩5,500</b>
+          <dl class="df"><div><dt>카테고리</dt><dd>식비</dd></div><div><dt>날짜</dt><dd class="num">2026.09.16</dd></div><div><dt>결제수단</dt><dd>신용카드</dd></div><div><dt>메모</dt><dd>아침 커피</dd></div></dl>
+        </div>
+        <footer class="df-f"><button class="btn btn-s btn-m" style="flex:1">수정</button><button class="btn btn-d btn-m" style="flex:1">삭제</button></footer>
+      </div>
+    </div>
+    <!-- phone 3 -->
+    <div class="phone">
+      <div class="m-top"><b class="h1m">메모 · 할 일</b><span class="sp"></span><button class="btn btn-p btn-sm">+ 길게 쓰기</button></div>
+      <div class="m-body dimmed-wrap">
+        <input class="inp" placeholder="메모를 입력하고 Enter" style="margin-bottom:10px">
+        <div class="filters m-f"><span class="fl">PERIOD</span><div class="seg"><button class="on">전체</button><button>오늘</button><button>이번 주</button></div><span class="fl">STATUS</span><div class="seg seg-b"><button class="on">전체</button><button>미완료</button><button>완료</button></div></div>
+        <div class="mcards">
+          <div class="mc"><i class="box"></i><div class="mb"><b>치과 다시 예약하기</b><small class="dim">일정 연결 · 9/18 치과 진료</small><small>기한 오늘</small></div></div>
+          <div class="mc"><div class="mb" style="margin-left:26px"><b>주말 장보기 목록</b><small class="dim">우유, 계란, 두부</small></div></div>
+          <p class="dim cap">▸ 완료 2개 보기</p>
+        </div>
+      </div>
+      <div class="backdrop"></div>
+      <div class="bsheet tall">
+        <i class="grab"></i>
+        <header class="dh"><span class="sid mono">6-2</span><b>메모 수정</b><span class="sp"></span><button class="x-btn" aria-label="닫기">✕</button></header>
+        <div class="db">
+          <label class="fld"><span>본문 *</span><input class="inp" value="치과 다시 예약하기"></label>
+          <label class="fld"><span>설명</span><input class="inp" placeholder="설명 추가"></label>
+          <div class="between" style="margin:2px 0"><span class="strong">할 일로 표시</span><span class="tgl on"><i></i></span></div>
+          <label class="fld"><span>기한</span><button class="sel" style="width:100%;justify-content:space-between">2026.09.29 <span>▾</span></button></label>
+          <div class="fld"><span>연결된 항목</span>
+            <div class="lk"><span class="bdg bdg-i">일정</span><span>9/18 (목) 치과 진료</span><a class="lnk">연결 해제</a></div>
+            <div class="lk off"><span class="bdg bdg-n">거래</span><span class="dim">삭제된 거래</span><a class="lnk">연결 해제</a></div>
+          </div>
+        </div>
+        <footer class="df-f"><button class="btn btn-g btn-m" style="flex:1">취소</button><button class="btn btn-p btn-m" style="flex:2">저장</button></footer>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="pg-f dim cap">DRAFT · 시안 · 사용자 선택 전 · 구조/Screen ID/문구는 Wireframe CURRENT 기준을 그대로 사용했고 시각 Token만 다릅니다.</footer>
+
+</body></html>
