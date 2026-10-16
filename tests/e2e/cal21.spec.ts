@@ -101,7 +101,8 @@ test.describe('@2-1 month view', () => {
 
   test('selection kept via day view, cleared on month move, adjacent date (AC10, AC23)', async ({ page }) => {
     await open(page, '/calendar?month=2026-09', ['calendar-basic']);
-    await page.getByRole('button', { name: /^9월 5일 토요일, 일정/ }).click();
+    // DEV-2-3: Preview 는 상세로 연결되므로 Cell 빈 영역(좌상단)을 눌러 일 뷰로 간다
+    await page.getByRole('button', { name: /^9월 5일 토요일, 일정/ }).click({ position: { x: 3, y: 3 } });
     await expect(page).toHaveURL(/\/calendar\/day\/2026-09-05$/);
     await page.getByRole('link', { name: '‹ 월간 보기' }).click();
     await expect(page).toHaveURL(/month=2026-09&sel=2026-09-05/);

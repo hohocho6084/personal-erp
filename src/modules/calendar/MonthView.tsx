@@ -17,6 +17,7 @@ import { InlineError, EmptyState } from '../../ui/StatePrimitives';
 import type { Occurrence } from '../../domain/recurrence';
 import { CalendarHeader } from './CalendarHeader';
 import { MonthPicker } from './MonthPicker';
+import { openEventDetail } from './detail/openEventDetail';
 import { requestAddEvent } from './entry';
 import { dayLabel, monthLabel, previewText } from './format';
 import { useCalendarData } from './useCalendarData';
@@ -51,6 +52,7 @@ export function MonthView() {
 
   // D17: 선택 날짜 -> (보는 달이 오늘의 달이면 오늘) -> 보는 달 1일
   const prefill = sel ?? (month === todayMonth ? today : `${month}-01`);
+  const fallbackFirst = !sel && month !== todayMonth;
 
   const onCellKey = (e: KeyboardEvent, date: string) => {
     const delta: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
@@ -94,7 +96,7 @@ export function MonthView() {
         onPrev={() => go(addMonths(month, -1))}
         onNext={() => go(addMonths(month, 1))}
         onToday={() => go(todayMonth)}
-        onAdd={() => requestAddEvent({ date: prefill })}
+        onAdd={() => requestAddEvent({ date: prefill, focusDate: fallbackFirst })}
       />
 
       {data.error && (
@@ -160,7 +162,7 @@ export function MonthView() {
                 cta={
                   <button
                     type="button"
-                    onClick={() => requestAddEvent({ date: prefill })}
+                    onClick={() => requestAddEvent({ date: prefill, focusDate: fallbackFirst })}
                     className="min-h-11 rounded-control bg-ink px-4 text-sm text-canvas md:min-h-9"
                   >
                     + 첫 일정 추가
@@ -250,15 +252,18 @@ function Cell({
         ) : (
           <>
             {items.slice(0, MAX_PREVIEW).map((o) => (
-              <div
+              <button
                 key={`${o.eventId}`}
+                type="button"
+                tabIndex={-1}
                 data-preview={o.event.allDay ? 'allday' : 'timed'}
-                className={`truncate px-1 text-[11px] leading-4 ${
+                onClick={() => openEventDetail({ eventId: o.eventId, date })}
+                className={`pointer-events-auto block w-full truncate px-1 text-left text-[11px] leading-4 ${
                   o.event.allDay ? 'bg-text text-canvas' : 'border-l-4 border-event bg-surface-1/70'
                 } `}
               >
                 {previewText(o)}
-              </div>
+              </button>
             ))}
             {hidden > 0 && (
               <button

@@ -7,6 +7,8 @@ interface LayerProps {
   onClose: () => void;
   /** 이 층이 최상단인가(Focus/Trap 활성) */
   active?: boolean;
+  /** Sheet 전용: 화면 전체 높이(Mobile Form) */
+  tall?: boolean;
   children: ReactNode;
 }
 
@@ -47,7 +49,7 @@ export function Modal({ title, onClose, active = true, children }: LayerProps) {
 }
 
 /** Sheet (<=767): 하단 Sheet + Backdrop + Focus Trap */
-export function Sheet({ title, onClose, active = true, children }: LayerProps) {
+export function Sheet({ title, onClose, active = true, tall, children }: LayerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
   useFocusTrap(ref, active, true);
@@ -60,7 +62,7 @@ export function Sheet({ title, onClose, active = true, children }: LayerProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative max-h-[90vh] w-full overflow-auto rounded-t-card border border-border bg-canvas"
+        className={`relative w-full overflow-auto border border-border bg-canvas ${tall ? 'h-dvh' : 'max-h-[90vh] rounded-t-card'}`}
       >
         <Header title={title} titleId={titleId} onClose={onClose} />
         <div className="p-5">{children}</div>
@@ -100,6 +102,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   active = true,
+  children,
 }: {
   title: string;
   message: string;
@@ -109,6 +112,7 @@ export function ConfirmDialog({
   onConfirm: () => void;
   onCancel: () => void;
   active?: boolean;
+  children?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -127,7 +131,8 @@ export function ConfirmDialog({
         <h2 id={titleId} className="text-base font-semibold text-ink">
           {title}
         </h2>
-        <p className="mt-2 text-sm">{message}</p>
+        <p className="mt-2 whitespace-pre-line break-words text-sm">{message}</p>
+        {children}
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"

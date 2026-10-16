@@ -13,7 +13,7 @@ function Layer({ entry, active, mobile }: { entry: OverlayEntry; active: boolean
   const useSheet = entry.kind === 'sheet' || mobile;
   if (useSheet)
     return (
-      <Sheet title={entry.title} onClose={close} active={active}>
+      <Sheet title={entry.title} onClose={close} active={active} tall={entry.tall}>
         {body}
       </Sheet>
     );
