@@ -10,6 +10,7 @@ import { fault } from './storage/faultInjection';
 import { clearLocalStore, useSettings } from './storage/localStore';
 import { repos } from './storage/repositories';
 import { todayStr } from '../domain/dates';
+import { calendarFixtures, type CalendarFixtureName } from './testFixtures';
 
 type SeedData = Partial<Record<TableName, unknown[]>>;
 
@@ -21,6 +22,11 @@ export const testHooks = {
       if (rows?.length) await db.table(name).bulkPut(rows);
     }
   },
+  /** 이름 있는 Seed Fixture(예: 'calendar-basic'). 기존 데이터에 추가한다. */
+  async seedFixture(name: CalendarFixtureName): Promise<void> {
+    await testHooks.seed(calendarFixtures[name]());
+  },
+  fixtureNames: Object.keys(calendarFixtures),
   async reset(): Promise<void> {
     resetNow();
     fault.clear();
