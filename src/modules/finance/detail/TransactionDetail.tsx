@@ -5,6 +5,7 @@ import { dotted } from '../list/filters';
 import { formatSigned } from '../../../domain/money';
 import { db } from '../../../platform/storage/db';
 import { Button } from '../../../ui/Button';
+import { TransactionFormLoader } from '../forms/TransactionFormLoader';
 import { confirmDeleteTransaction } from './deleteTransaction';
 import { openReceiptPreview, useReceiptUrl } from './ReceiptPreview';
 import { useSelectedTx } from './selection';
@@ -28,6 +29,7 @@ function Receipt({ receiptId }: { receiptId: string | undefined }) {
 /** 4-1-1 상세 내용. 같은 Container 에서 선택된 거래만 바뀐다. */
 export function TransactionDetail({ close }: { close: () => void }) {
   const id = useSelectedTx((s) => s.id);
+  const editing = useSelectedTx((s) => s.editing);
   // undefined = 조회 중, null = 없음(삭제됨)
   const data = useLiveQuery(
     async () => ({ tx: (id ? await db.transactions.get(id) : undefined) ?? null, custom: await db.categories.toArray() }),
@@ -40,6 +42,17 @@ export function TransactionDetail({ close }: { close: () => void }) {
   if (!data || !data.tx) return null;
   const tx = data.tx;
   const income = tx.type === 'income';
+
+  // 수정: 닫았다 열지 않고 같은 Container 의 내용만 Form 으로 바뀐다. 취소/저장 = Detail 복귀.
+  if (editing)
+    return (
+      <TransactionFormLoader
+        key={tx.id}
+        mode="edit"
+        existing={tx}
+        onExit={() => useSelectedTx.setState({ editing: false })}
+      />
+    );
 
   return (
     <div className="flex flex-col gap-4" data-testid="transaction-detail">
@@ -65,8 +78,9 @@ export function TransactionDetail({ close }: { close: () => void }) {
         </dd>
       </dl>
       <div className="sticky bottom-0 flex justify-start gap-2 bg-canvas py-2">
-        {/* 수정 Form 은 DEV-4-3 에서 연결한다 */}
-        <Button className="min-h-11 md:min-h-9">수정</Button>
+        <Button className="min-h-11 md:min-h-9" onClick={() => useSelectedTx.setState({ editing: true })}>
+          수정
+        </Button>
         <Button variant="secondary" className="min-h-11 md:min-h-9" onClick={() => confirmDeleteTransaction({ tx, onDeleted: close })}>
           삭제
         </Button>

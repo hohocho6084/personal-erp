@@ -11,6 +11,8 @@ import { Button } from '../../../ui/Button';
 import { Dropdown } from '../../../ui/Dropdown';
 import { EmptyState, InlineError, Skeleton } from '../../../ui/StatePrimitives';
 import { TransactionDetail } from '../detail/TransactionDetail';
+import { confirmDiscard, formSession, guardLeave } from '../forms/formSession';
+import { openTransactionForm } from '../forms/openTransactionForm';
 import { useSelectedTx } from '../detail/selection';
 import { CategorySummary } from './CategorySummary';
 import { FilterBar } from './FilterBar';
@@ -24,9 +26,8 @@ import { useFinanceData } from './useFinanceData';
 
 const ghost = 'min-h-11 rounded-control border border-ink/30 px-4 text-sm text-ink hover:bg-surface-1 md:min-h-9';
 
-// 거래 입력 Form(4-3) · 카테고리 관리(4-1-3)는 후속 Unit(DEV-4-3 · DEV-4-1-3)에서 연결한다.
-const openTransactionForm = () => {};
-const openCategoryManager = () => {};
+// 카테고리 관리(4-1-3)는 후속 Unit(DEV-4-1-3)에서 연결한다. 진입은 열린 Form 의 Unsaved 관문(T12)을 거친다.
+const openCategoryManager = () => guardLeave(() => {});
 
 const EMPTY_COPY: Record<EmptyKind, { title: string; hint?: (q: string) => string }> = {
   period: { title: '이 기간에 등록된 거래가 없습니다.', hint: () => '기간을 바꾸거나 새 거래를 입력해 보세요.' },
@@ -110,15 +111,22 @@ export function FinancePage() {
   useEffect(() => {
     const isOpen = !!overlayId.current && useOverlays.getState().stack.some((e) => e.id === overlayId.current);
     if (selectedId) {
-      useSelectedTx.setState({ id: selectedId });
+      useSelectedTx.setState((cur) => (cur.id === selectedId ? cur : { id: selectedId, editing: false }));
       if (!isOpen)
         overlayId.current = openOverlay({
           kind: 'drawer',
           title: '거래 상세',
           render: ({ close }) => <TransactionDetail close={close} />,
+          // 수정 중 변경사항이 있으면 닫기(✕/ESC/Backdrop) 전에 T12 확인 → 나가기 = Detail 복귀
+          beforeClose() {
+            const sess = formSession.get();
+            if (!sess || sess.kind !== 'edit' || !sess.dirty) return true;
+            confirmDiscard(() => sess.exit());
+            return false;
+          },
           onClose: () => {
             overlayId.current = null;
-            useSelectedTx.setState({ id: null });
+            useSelectedTx.setState({ id: null, editing: false });
             if (alive.current && latest.current.has('tx')) {
               latest.current = applyQuery(latest.current, { tx: null });
               emitted.current.add(latest.current.toString());
@@ -127,11 +135,18 @@ export function FinancePage() {
           },
         });
     } else if (isOpen && !txParam) {
-      closeOverlay(overlayId.current!);
+      closeOverlay(overlayId.current!, { force: true });
     }
   }, [selectedId, txParam, setSp]);
 
-  const select = (id: string) => update({ tx: id });
+  // 수정 중 Header 타이틀 = "거래 수정"(D12)
+  const editing = useSelectedTx((s) => s.editing);
+  useEffect(() => {
+    if (overlayId.current) useOverlays.getState().setTitle(overlayId.current, editing ? '거래 수정' : '거래 상세');
+  }, [editing]);
+
+  // 다른 거래 선택은 열린 Form 의 Unsaved 관문을 거친다(T12)
+  const select = (id: string) => guardLeave(() => update({ tx: id }));
   const resetFilters = () => update({ type: 'all', category: null, method: null });
   const clearSearch = () => {
     setQInput('');
@@ -139,7 +154,10 @@ export function FinancePage() {
   };
 
   const addButton = (
-    <Button className="min-h-11 md:min-h-9" onClick={openTransactionForm}>
+    <Button
+      className="min-h-11 md:min-h-9"
+      onClick={(e) => openTransactionForm({ mode: 'new', returnContext: { label: 'finance', returnTo: e.currentTarget } })}
+    >
       {mobile ? '+ 입력' : '+ 거래 입력'}
     </Button>
   );

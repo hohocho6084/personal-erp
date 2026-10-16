@@ -28,7 +28,7 @@
 | DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | DONE | feature/DEV-2-1-calendar (merged, deleted) | 3/5 | 0/3 | PASS (check · e2e @2-1 43 pass/2 skip · @G-01 30/30) | PASS 12/12 | 2c1bef0 (impl 50d8757) | - |
 | DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | DONE | feature/DEV-2-3-event-form (merged, deleted) | 0/5 (reset 1회, 이전 5/5) | 0/3 | PASS (check · vitest 44/44 · e2e 전체 131 pass/5 skip · @2-3 + @2-1 43/2skip) | PASS 14/14 | f82bc68 (impl 04614e1) | - |
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | DONE | feature/DEV-4-1-finance-list (merged, deleted) | 1/5 | 1/3 | PASS (check · vitest 70/70 · @4-1 90 pass) | PASS 15/15 (BUG-4-1-01..03 RESOLVED) | 0eecb7e (impl 0583533, fix 8768d1e) | - |
-| DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | QA | feature/DEV-4-3-txn-form | 0/5 | 0/3 | PASS (check · vitest 87/87 · e2e 전체 274 pass/8 skip · @4-3 17×3) | - | impl c7a6312 | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -293,20 +293,22 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: Yes — 가계부 입력→목록 반영→수정→삭제/Undo의 Module 경계 확인.
 - Technical Risk: 중간 — 영수증 Blob 저장/교체/제거 Dirty 계산, Detail↔Edit Container 교체와 selected 유지, Prefill Dirty 기준.
 - Evidence: (Command → Result → Reference)
-  - `npm run check` → typecheck · lint · vitest 44/44(events-repo 5 신규) · build PASS
-  - `npx playwright test` (전체 3 Viewport) → 131 passed / 5 skipped(Mobile 제외 Case) / 0 failed; `@2-3` = tests/e2e/cal23.spec.ts (Add·검증·저장 실패·닫기·Prefill 4경로·Empty CTA·반복·상세·수정·삭제 범위·Undo·삭제 실패·말일·200자·Scope·axe·Mobile Sheet)
-  - `grep -rl "__myerp\|calendar-basic\|seedFixture" dist` → 0건
-  - Self Test 실패 5회(원인): (1) liveQuery 추적 끊김 — `await applyFault()` 뒤 Dexie 호출(제품 버그, snapshotUntil 순서 수정) · 테스트 locator 중복 (2) 테스트 시나리오 오류(9/5 '+3개 더'로 가려짐·Sidebar '연동 예정' 박스 오검출·반복 end 라디오 수) (3) 반복 Popover 열릴 때 Focus가 트리거에 남아 ESC가 Form까지 닫음(제품 버그, RepeatEditor 열릴 때 Focus 이동 + 닫을 때 복귀) (4) Mobile 월 뷰는 Dot라 제목 텍스트 단언 불가(테스트) (5) Preview가 클릭 가능해져 @2-1 AC10 테스트가 Cell 중앙 클릭으로 상세를 열음(의도된 변경, 테스트에서 Cell 좌상단 클릭으로 수정)
-  - 추가 수정: `endBefore`는 date 이전 회차가 하나도 없으면(시작일이 반복 요일이 아닌 경우 포함) 전체 삭제 (AC22)
-  - Decision(L1): `openEventForm`/`openEventDetail`/`requestAddEvent`는 `forms/`·`detail/`에 두고 `modules/calendar/index.ts`에서 공개 / Reason: Memo·QuickAdd·Dashboard 재사용
-  - Decision(L2): 반복 설정 Popover(Desktop)는 Form 안 인라인 패널(role=dialog "반복 설정"), Mobile은 Sheet Overlay / Decision: 인라인 패널 / Reason: Modal(overflow-auto) 안 absolute Popover는 잘림 + Focus Trap 유지 / Evidence: e2e @2-3 repeat / Affected: forms/EventForm.tsx · forms/RepeatEditor.tsx
-  - Decision(L2): 종료 제안값은 시작+1h를 점선 Chip(클릭 시 적용)으로 표시, 입력값은 비워 둠(자동 확정 없음). 23시 이후 시작은 제안 없음 / Reason: CAL2 D2 / Affected: EventForm.tsx
-  - Decision(L2): 반복 일정 수정 Form의 날짜 필드 = 시리즈 시작일(TD-A07 시리즈 전체 수정) + 안내 문구 / Affected: EventForm.tsx
-  - Decision(L1): Sheet에 `tall`(Mobile Form 전체 높이), ConfirmDialog에 `children`(삭제 범위 라디오) 추가 / Affected: ui/Layers.tsx · platform/overlay/{store,OverlayHost}.tsx
-  - Decision(L1): Month Preview/Day 카드·종일 칩을 `<button>`으로 바꿔 상세 연결(Month Preview는 tabIndex -1, 키보드는 Cell→Day View 카드로) / Affected: MonthView.tsx · DayView.tsx
-  - Changed: modules/calendar/{entry,index}.ts · forms/{EventForm,RepeatEditor,openEventForm,repeat} · detail/{EventDetail,deleteEvent,openEventDetail} · MonthView · DayView · platform/storage/repositories/events.ts · ui/Layers.tsx · platform/overlay/{store,OverlayHost} · tests/{unit/events-repo.test.ts,e2e/cal23.spec.ts,e2e/cal21.spec.ts(1줄)}
-  - API: `openEventForm(req?: { event?: EventRecord; date?: 'YYYY-MM-DD'; time?: 'HH:mm'; focusDate?: boolean; onSaved?: (e: EventRecord) => void }): string`(Overlay id; event 있으면 수정) · `openEventDetail({ eventId: string; date: string }): string` — `import { openEventForm, openEventDetail } from 'src/modules/calendar'`
-  - Seed Fixture(QA용): `await __myerp.seedFixture('calendar-basic' | 'calendar-recurring' | 'calendar-dense')` + `__myerp.setNow('2026-09-16T09:30')`(이후 새로고침 금지, 앱 내 이동). 쓰기 장애: `__myerp.fault.set({target:'events.write', mode:'fail'})`, 데이터 확인: `__myerp.dump('events')`
+  - (참고: 이 칸에 DEV-2-3 Evidence 사본이 잘못 들어 있어 DEV-4-3 실제 Evidence로 교체함)
+  - `npm run check` → typecheck · lint · vitest 87/87(신규 transaction-form 12 · finance-prefill 5)/build PASS · `npx playwright test`(전체 3 Viewport) → 274 pass/8 skip/0 fail; `@4-3` = tests/e2e/fin43.spec.ts(17 Case × 3 Viewport) · `grep -rn "__myerp\|finance-basic\|seedFixture" dist` → 0건
+  - Decision(L1): Unsaved 관문 = `forms/formSession.ts`(열린 Form 1개의 dirty/exit 등록 + `guardLeave`/`confirmDiscard`) — Row 선택·카테고리 관리·새 Form·Overlay 닫기·Page 이동(`useBlocker`)이 같은 확인(T12)을 공유 / Affected: forms/formSession.ts · TransactionForm.tsx · FinancePage.tsx
+  - Decision(L1): Overlay Store에 `beforeClose`(false 면 닫지 않음) · `setTitle` · `close(id,{force})` 추가, `closeAll`은 force(Page 이동 확정 후 정리), openConfirm에 `cancelLabel`·`onDismiss` 추가 / Affected: platform/overlay/{store,OverlayHost}
+  - Decision(L1): 파일명 `txFormModel.ts`(값·검증·Dirty 순수 함수) — `TransactionForm.tsx`와 대소문자만 다른 `transactionForm.ts`는 macOS TS에서 충돌 / Affected: forms/
+  - Decision(L1): `transactionsRepo.save({tx,newReceipt,dropReceiptId})` = 거래+영수증 추가/교체/제거를 한 Dexie Transaction(쓰기 장애 `transactions.write` 시 전부 롤백) / Affected: repositories/transactions.ts
+  - Decision(L2): 금액·날짜 입력은 text input + 자동 서식(숫자만 → 5,500 / YYYY.MM.DD), 달력은 Form 내 인라인 Panel(📅, ESC는 달력만 닫음), 카테고리·방식은 native Select(optgroup) / Reason: FIN3 T4·T5·T6, 신규 Library 금지, Modal 안 Popover 잘림 회피(DEV-2-3 동일 패턴) / Affected: TransactionForm.tsx
+  - Decision(L2): New Form은 Drawer(Non-modal ≥768) / Mobile 은 비전체높이 Bottom Sheet(상단 Backdrop 띠를 남겨 "Backdrop Tap = Unsaved 판단"을 성립) / Reason: FIN3 T1 "Bottom/Full-height Sheet" 중 Backdrop Tap 가능한 쪽 / Affected: openTransactionForm.tsx
+  - Decision(L2): Edit에서 ✕/ESC — 변경 없음 = 상세 Drawer 닫힘, 변경 있음 = T12 확인 후 [나가기] = Detail 복귀. [취소] = 항상 Detail 복귀 / Reason: FIN3 T10·T12 / Affected: FinancePage.tsx(beforeClose)
+  - Decision(L2): 첫 Focus = 거래 유형(첫 필드)의 선택된 Radio, Segmented 는 radiogroup(방향키) / Reason: AC18 literal / Affected: TransactionForm.tsx
+  - Decision(L2): 브라우저 뒤로가기로 `?tx=`가 사라지면 수정 중이어도 force 로 닫음(같은 Page 내 History 이동·새로고침 beforeunload 는 T12 트리거 목록에 없어 확인 대상 아님) / Affected: FinancePage.tsx
+  - 범위 밖 연결: [카테고리 관리] Modal 은 DEV-4-1-3(지금은 Unsaved 확인만 연결, 열림 No-op) · 연결 메모/반복 결제 Prefill 호출자는 DEV-6-2/4-5/G-02
+  - Changed: modules/finance/{index.ts,forms/{TransactionForm,TransactionFormLoader,openTransactionForm,formSession,txFormModel},detail/{TransactionDetail,selection},list/FinancePage} · platform/overlay/{store,OverlayHost} · platform/storage/repositories/transactions.ts · tests/{unit/transaction-form.test.ts,component/finance-prefill.test.tsx,e2e/fin43.spec.ts}
+  - API: `openTransactionForm(req: { mode: 'new'; prefill?: TxPrefill; lockType?: 'expense'|'income'; returnContext?: { label?: 'finance'|'dashboard'|'recurring'; returnTo?: HTMLElement | null }; onSaved?: (tx: TransactionRecord) => void }): string`(Overlay id) · `TxPrefill = { type?; title?; amount?: number; categoryId?; date?: 'YYYY-MM-DD'; method?: PayMethod; memo? }` — `import { openTransactionForm } from 'src/modules/finance'`. 수정은 4-1-1 Detail [수정]
+  - Seed Fixture(QA용): `finance-basic`(영수증 포함 스타벅스 등 20건·내 카테고리 데이트/반려동물) · `finance-empty` · `finance-dense`; `__myerp.setNow('2026-09-16T09:30')`. 쓰기 장애: `fault.set({target:'transactions.write', mode:'fail'|'delay', ms})`, 확인: `__myerp.dump('transactions'|'receipts')`
+  - Preview(Human Checkpoint): `npm run dev` → http://localhost:5173/finance. Journey: [+ 거래 입력] → 지출/수입 입력(영수증 첨부) → 저장 → 목록·KPI 갱신 → 행 클릭 → [수정] → 저장 → [삭제] → [되돌리기]
 
 ### DEV-4-1-3 — 카테고리 관리
 - Scope: 4-1-3 Modal(≥768)/Bottom Sheet(≤767) 내 Inline 추가·이름 변경(확인)·삭제(확인/불가)·Unsaved·Empty, 즉시 반영, 진입 정리.

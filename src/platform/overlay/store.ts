@@ -16,6 +16,8 @@ export interface OverlayEntry {
   /** 닫힐 때 Focus를 돌려줄 요소(기본 = 열 때의 document.activeElement) */
   returnTo?: HTMLElement | null;
   onClose?: () => void;
+  /** false 를 돌려주면 닫지 않는다(Unsaved 확인 등). force 로 닫을 때는 호출하지 않는다. */
+  beforeClose?: () => boolean;
 }
 
 export type OpenInput = Omit<OverlayEntry, 'id'>;
@@ -23,7 +25,8 @@ export type OpenInput = Omit<OverlayEntry, 'id'>;
 interface OverlayState {
   stack: OverlayEntry[];
   open(entry: OpenInput): string;
-  close(id: string): void;
+  close(id: string, opts?: { force?: boolean }): void;
+  setTitle(id: string, title: string): void;
   closeTop(): void;
   closeAll(): void;
 }
@@ -42,21 +45,25 @@ export const useOverlays = create<OverlayState>((set, get) => ({
     set((s) => ({ stack: [...s.stack, { ...entry, id, returnTo: opener }] }));
     return id;
   },
-  close(id) {
+  close(id, opts) {
     const entry = get().stack.find((e) => e.id === id);
     if (!entry) return;
+    if (!opts?.force && entry.beforeClose && entry.beforeClose() === false) return;
     set((s) => ({ stack: s.stack.filter((e) => e.id !== id) }));
     entry.onClose?.();
     restoreFocus(entry.returnTo);
+  },
+  setTitle(id, title) {
+    set((s) => ({ stack: s.stack.map((e) => (e.id === id ? { ...e, title } : e)) }));
   },
   closeTop() {
     const top = get().stack.at(-1);
     if (top) get().close(top.id);
   },
   closeAll() {
-    [...get().stack].reverse().forEach((e) => get().close(e.id));
+    [...get().stack].reverse().forEach((e) => get().close(e.id, { force: true }));
   },
 }));
 
 export const openOverlay = (e: OpenInput) => useOverlays.getState().open(e);
-export const closeOverlay = (id: string) => useOverlays.getState().close(id);
+export const closeOverlay = (id: string, opts?: { force?: boolean }) => useOverlays.getState().close(id, opts);
