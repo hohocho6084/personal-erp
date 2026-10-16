@@ -1,4 +1,5 @@
 import { applyFault } from '../faultInjection';
+import { newId } from '../../ids';
 import { db, type BudgetRecord, type CategoryRecord, type TransactionRecord } from '../db';
 
 export interface FinanceSnapshot {
@@ -13,7 +14,31 @@ export interface DeletedTx {
   linkedMemoIds: string[];
 }
 
+export interface SaveTxInput {
+  tx: TransactionRecord;
+  /** 새로 첨부한 영수증(교체 포함). 있으면 tx.receiptId 는 새 id 로 바뀐다. */
+  newReceipt?: File;
+  /** 이번 저장으로 더는 참조하지 않는 이전 영수증(교체·제거) */
+  dropReceiptId?: string;
+}
+
 export const transactionsRepo = {
+  /** 거래 생성/수정 + 영수증 추가·교체·제거를 한 Transaction 으로(TD-D15). */
+  async save(input: SaveTxInput): Promise<TransactionRecord> {
+    await applyFault('transactions.write');
+    return db.transaction('rw', db.transactions, db.receipts, async () => {
+      const tx = { ...input.tx };
+      if (input.newReceipt) {
+        const f = input.newReceipt;
+        const id = newId();
+        await db.receipts.put({ id, blob: f, mime: f.type, name: f.name, size: f.size, createdAt: tx.updatedAt });
+        tx.receiptId = id;
+      }
+      await db.transactions.put(tx);
+      if (input.dropReceiptId && input.dropReceiptId !== tx.receiptId) await db.receipts.delete(input.dropReceiptId);
+      return tx;
+    });
+  },
   /** 목록 화면의 읽기 묶음. Dexie 질의를 먼저 시작해 liveQuery 가 추적하게 한다. */
   async snapshot(): Promise<FinanceSnapshot> {
     const query = Promise.all([db.transactions.toArray(), db.categories.toArray(), db.budgets.toArray()]);

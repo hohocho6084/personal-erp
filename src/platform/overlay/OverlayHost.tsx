@@ -72,20 +72,29 @@ export function openConfirm(opts: {
   title: string;
   message: string;
   confirmLabel?: string;
+  cancelLabel?: string;
   destructive?: boolean;
   onConfirm: () => void;
+  /** 확정 없이 닫힐 때(취소 · Backdrop · ESC) */
+  onDismiss?: () => void;
 }): string {
+  let confirmed = false;
   return useOverlays.getState().open({
     kind: 'confirm',
     title: opts.title,
+    onClose: () => {
+      if (!confirmed) opts.onDismiss?.();
+    },
     render: ({ close }) => (
       <ConfirmDialog
         title={opts.title}
         message={opts.message}
         confirmLabel={opts.confirmLabel}
+        cancelLabel={opts.cancelLabel}
         destructive={opts.destructive}
         onCancel={close}
         onConfirm={() => {
+          confirmed = true;
           close();
           opts.onConfirm();
         }}
