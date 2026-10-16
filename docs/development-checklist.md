@@ -28,7 +28,7 @@
 | DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | DONE | feature/DEV-2-1-calendar (merged, deleted) | 3/5 | 0/3 | PASS (check · e2e @2-1 43 pass/2 skip · @G-01 30/30) | PASS 12/12 | 2c1bef0 (impl 50d8757) | - |
 | DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | DONE | feature/DEV-2-3-event-form (merged, deleted) | 0/5 (reset 1회, 이전 5/5) | 0/3 | PASS (check · vitest 44/44 · e2e 전체 131 pass/5 skip · @2-3 + @2-1 43/2skip) | PASS 14/14 | f82bc68 (impl 04614e1) | - |
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | DONE | feature/DEV-4-1-finance-list (merged, deleted) | 1/5 | 1/3 | PASS (check · vitest 70/70 · @4-1 90 pass) | PASS 15/15 (BUG-4-1-01..03 RESOLVED) | 0eecb7e (impl 0583533, fix 8768d1e) | - |
-| DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | QA | feature/DEV-4-3-txn-form | 0/5 | 0/3 | PASS (check · vitest 87/87 · e2e 전체 274 pass/8 skip · @4-3 17×3) | - | impl c7a6312 | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -195,118 +195,21 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: Yes — 첫 대표 Vertical Slice(일정 생성 → 월/일 뷰 → 상세 → 수정/삭제 → Undo, Desktop Modal / Mobile Sheet). Preview 보고만 하고 멈추지 않는다.
 - Technical Risk: 중간 — 반복 일정의 삭제 범위(exdates/until)와 Undo Snapshot 일관성, Prefill 규칙 4경로.
 - Evidence: (Command → Result → Reference)
-  - `npm run check` → typecheck · lint · vitest 44/44(events-repo 5 신규) · build PASS
-  - `npx playwright test` (전체 3 Viewport) → 131 passed / 5 skipped(Mobile 제외 Case) / 0 failed; `@2-3` = tests/e2e/cal23.spec.ts (Add·검증·저장 실패·닫기·Prefill 4경로·Empty CTA·반복·상세·수정·삭제 범위·Undo·삭제 실패·말일·200자·Scope·axe·Mobile Sheet)
-  - `grep -rl "__myerp\|calendar-basic\|seedFixture" dist` → 0건
-  - Self Test 실패 5회(원인): (1) liveQuery 추적 끊김 — `await applyFault()` 뒤 Dexie 호출(제품 버그, snapshotUntil 순서 수정) · 테스트 locator 중복 (2) 테스트 시나리오 오류(9/5 '+3개 더'로 가려짐·Sidebar '연동 예정' 박스 오검출·반복 end 라디오 수) (3) 반복 Popover 열릴 때 Focus가 트리거에 남아 ESC가 Form까지 닫음(제품 버그, RepeatEditor 열릴 때 Focus 이동 + 닫을 때 복귀) (4) Mobile 월 뷰는 Dot라 제목 텍스트 단언 불가(테스트) (5) Preview가 클릭 가능해져 @2-1 AC10 테스트가 Cell 중앙 클릭으로 상세를 열음(의도된 변경, 테스트에서 Cell 좌상단 클릭으로 수정)
-  - 추가 수정: `endBefore`는 date 이전 회차가 하나도 없으면(시작일이 반복 요일이 아닌 경우 포함) 전체 삭제 (AC22)
-  - Decision(L1): `openEventForm`/`openEventDetail`/`requestAddEvent`는 `forms/`·`detail/`에 두고 `modules/calendar/index.ts`에서 공개 / Reason: Memo·QuickAdd·Dashboard 재사용
-  - Decision(L2): 반복 설정 Popover(Desktop)는 Form 안 인라인 패널(role=dialog "반복 설정"), Mobile은 Sheet Overlay / Decision: 인라인 패널 / Reason: Modal(overflow-auto) 안 absolute Popover는 잘림 + Focus Trap 유지 / Evidence: e2e @2-3 repeat / Affected: forms/EventForm.tsx · forms/RepeatEditor.tsx
-  - Decision(L2): 종료 제안값은 시작+1h를 점선 Chip(클릭 시 적용)으로 표시, 입력값은 비워 둠(자동 확정 없음). 23시 이후 시작은 제안 없음 / Reason: CAL2 D2 / Affected: EventForm.tsx
-  - Decision(L2): 반복 일정 수정 Form의 날짜 필드 = 시리즈 시작일(TD-A07 시리즈 전체 수정) + 안내 문구 / Affected: EventForm.tsx
-  - Decision(L1): Sheet에 `tall`(Mobile Form 전체 높이), ConfirmDialog에 `children`(삭제 범위 라디오) 추가 / Affected: ui/Layers.tsx · platform/overlay/{store,OverlayHost}.tsx
-  - Decision(L1): Month Preview/Day 카드·종일 칩을 `<button>`으로 바꿔 상세 연결(Month Preview는 tabIndex -1, 키보드는 Cell→Day View 카드로) / Affected: MonthView.tsx · DayView.tsx
-  - Changed: modules/calendar/{entry,index}.ts · forms/{EventForm,RepeatEditor,openEventForm,repeat} · detail/{EventDetail,deleteEvent,openEventDetail} · MonthView · DayView · platform/storage/repositories/events.ts · ui/Layers.tsx · platform/overlay/{store,OverlayHost} · tests/{unit/events-repo.test.ts,e2e/cal23.spec.ts,e2e/cal21.spec.ts(1줄)}
-  - API: `openEventForm(req?: { event?: EventRecord; date?: 'YYYY-MM-DD'; time?: 'HH:mm'; focusDate?: boolean; onSaved?: (e: EventRecord) => void }): string`(Overlay id; event 있으면 수정) · `openEventDetail({ eventId: string; date: string }): string` — `import { openEventForm, openEventDetail } from 'src/modules/calendar'`
-  - Seed Fixture(QA용): `await __myerp.seedFixture('calendar-basic' | 'calendar-recurring' | 'calendar-dense')` + `__myerp.setNow('2026-09-16T09:30')`(이후 새로고침 금지, 앱 내 이동). 쓰기 장애: `__myerp.fault.set({target:'events.write', mode:'fail'})`, 데이터 확인: `__myerp.dump('events')`
-
-### DEV-4-1 — 가계부 거래 목록 · KPI · 요약 · 필터 · 상세 · 영수증 미리보기
-- Scope: `/finance` 거래 목록 Page 전체(Header · KPI 4 · 카테고리 요약 · 기간/유형/카테고리/방식 Filter · 검색 · Date Group List · 상태별 Empty), 4-1-1 상세 Drawer/Sheet(Non-modal Drawer), 삭제(확인 + Undo), 4-1-2 영수증 미리보기, Budget State 계산(읽기), Category Master(기본 13 상수) 읽기. 거래 입력/수정 Form은 DEV-4-3(이 Unit의 QA는 Seed). 가계부 상단 탭 Route는 DEV-G-01.
-- Related Screen IDs: 4-1 · 4-1-1 · 4-1-2
-- Source: FIN3 FIN-4-1(①~⑨·State A–D·Combination)·FIN-4-1-1(D1–D13, State A–E)·Responsive Rule·Component TransactionRow; IA5 §5 4-1/4-1-1/4-1-2; TD §7.3 §11.1; TD-A14.
-- Dependencies: DEV-G-01
-- Files/Modules: `src/modules/finance/list/**` · `src/modules/finance/detail/**` · `src/domain/budget.ts` · `src/domain/categories.ts` · `transactions`/`receipts` Repository(read/delete/restore)
-- Acceptance Criteria:
-  - [ ] AC01 [Happy] Given `/finance` When 본다 Then 타이틀 "가계부" · 서브 "수입과 지출을 한곳에서 관리하세요." · Primary [+ 거래 입력]이 보이고, ≥768에서는 Secondary [카테고리 관리]가 같은 Action Group에 있다. ≤767에서는 Header ⋯ 더보기 안에 카테고리 관리가 있고 [+ 입력]은 상단 접근 가능하다. (Form/Manager 열림은 DEV-4-3/4-1-3) (Src: FIN3 ① · 4-1-3 진입)
-  - [ ] AC02 [Happy] Given 거래 데이터 When KPI를 본다 Then 이번 달 수입 · 예산 · 이번 달 지출 · 남은 예산(+사용률 Bar, "62% 사용") 4개가 고정이며 기간 Filter와 무관하게 항상 당월 기준이다. (Src: FIN3 ② · ⑤)
-  - [ ] AC03 [Boundary] Given 예산 2,000,000 When 지출이 각각 1,000,000(50%) / 1,800,000(90%) / 1,840,000(92%) / 2,000,000(100%) / 2,200,000(110%)이다 Then 50% = Normal · 90%·92% = Warning("92% 사용"+⚠ Text) · 100% = 라벨 "남은 예산" 값 ₩0 보조 "100% 사용" · 110% = 라벨 "예산 초과" 값 "₩200,000 초과" 보조 "110% 사용". Bar는 100%에서 멈춘다. (Src: FIN3 ② Budget State 경계값)
-  - [ ] AC04 [Empty] Given 예산 미설정 When KPI를 본다 Then 예산 KPI는 "예산 미설정"(TD-A14)이고 남은 예산은 계산 불가로 "-" 표시이며 NaN/Infinity가 표시되지 않는다. (Src: TD-A14 · FIN3 FIN-4-2 State A)
-  - [ ] AC05 [Happy] Given 이번 달 지출 데이터 When 카테고리 요약을 본다 Then 상위 4개(Desktop)가 카테고리명 · Bar · 금액 · %로 금액 큰 순 표시되고 Bar와 %의 분모는 이번 달 전체 지출(상위 N 합계 아님)이다. 기간 Filter를 바꿔도 변하지 않는다. "리포트에서 자세히 보기 →"는 `/finance/reports`로 이동. 수입은 포함되지 않는다. (Src: FIN3 ③)
-  - [ ] AC06 [Happy] Given 거래내역 Section When 본다 Then 보조 텍스트에 현재 결과 "N건 · YYYY.MM.DD ~ YYYY.MM.DD"가 표시되고, 상단 Summary(당월)와 목록(선택 기간)의 기간 Scope가 각각 텍스트로 노출된다. (Src: FIN3 ④)
-  - [ ] AC07 [Interaction] Given Period Filter When 이번 달(기본) / 최근 30일 / 기간 직접 선택을 고른다 Then 최근 30일 = 오늘 포함 30 Calendar Days(today−29d ~ today). 직접 선택은 Date Range Picker(시작일·종료일·적용)로 적용되고 적용 기간이 Control 옆에 텍스트로 보인다. KPI/요약은 변하지 않는다. (Src: FIN3 ⑤)
-  - [ ] AC08 [Interaction] Given 유형 Filter(전체/수입/지출) · 카테고리 Select(전체 + 기본 13 + 내 카테고리) · 방식 Select When 사용한다 Then 모든 조건은 AND이고, 방식 라벨은 유형에 따라 전체=결제/입금 방식 · 지출=결제수단(신용카드/체크카드/현금/계좌이체/기타) · 수입=입금 방식(계좌이체/현금/기타)으로 바뀌며, 유형 변경 시 카테고리는 유지되고 방식은 전체로 초기화된다. (Src: FIN3 ⑥)
-  - [ ] AC09 [Interaction] Given 검색어 When 입력한다 Then 거래명 또는 메모 부분 일치로 필터된다. [필터 초기화]는 유형·카테고리·방식만 전체로 되돌리고 검색어와 기간은 유지, 검색어 지우기는 검색어만 초기화. (Src: FIN3 ⑦)
-  - [ ] AC10 [Happy] Given 날짜별 거래 When 목록을 본다 Then 최신 날짜부터 Group Header "M월 D일"(오늘/어제 상대 표기)와 그날 지출 합계(수입 제외)가 표시되고, 지출 합계가 0원이면 금액을 숨긴다(₩0/−₩0 없음). Row에는 날짜·시간이 없고 거래명·카테고리·결제수단(수입은 입금 방식)·금액이 있으며 금액은 Mono, 수입 +₩ / 지출 −₩ 기호가 병행된다. (Src: FIN3 ⑧ ⑨)
-  - [ ] AC11 [Interaction] Given 거래 Row When 클릭한다 Then ≥768은 오른쪽 Drawer(352px, Backdrop 없음, 목록 조작 가능)가, ≤767은 Bottom Sheet(Backdrop)가 열리고 Row는 selected(배경+Border 강조)이다. Drawer가 열린 채 다른 Row를 클릭하면 같은 Drawer 내용이 그 거래로 바뀌고 selected가 이동한다. ✕/ESC/(≤767 Backdrop)로 닫으면 selected가 해제되고 기간·Filter·검색 상태는 유지된다. (Src: FIN3 ⑨ · D1 · D9)
-  - [ ] AC12 [Happy] Given 상세 When 본다 Then 순서가 거래 유형 Badge(텍스트) → 거래명+금액 → 카테고리 → 날짜(YYYY.MM.DD) → 결제수단/입금 방식 → 메모("메모 없음") → 영수증(썸네일 또는 "첨부된 영수증 없음") → 연결된 메모(연결된 경우만, DEV-6-2) → [수정] [삭제]이다. Field는 숨기지 않는다. (Src: FIN3 D1–D6 · State C)
-  - [ ] AC13 [Happy] Given 영수증이 있는 거래 When 썸네일을 클릭한다 Then 4-1-2 Modal이 실제 이미지를 확대 표시하고 Close만 제공(원본 열기·Zoom 없음)하며 닫아도 상세 Drawer/Sheet는 열린 채 유지된다. (Src: FIN3 D10 · IA5 4-1-2)
-  - [ ] AC14 [Happy] Given 상세 When [삭제]를 누른다 Then "이 거래를 삭제할까요?" / "삭제한 거래는 거래 목록에서 제거됩니다."가 [취소] [삭제](검정 Destructive)와 표시된다. [취소]는 상세 유지, [삭제] 확정 시 Drawer가 닫히고 Row가 사라지며 selected가 해제되고 기간·Filter·검색은 유지된다. (Src: FIN3 D8 · D11)
-  - [ ] AC15 [Happy] Given 삭제 직후 When 보면 Then Toast "거래가 삭제되었습니다." + [되돌리기]가 5초 표시된다. 되돌리기 → 거래·영수증·연결관계가 원래 날짜 Group 위치로 복원되고 상세는 자동으로 다시 열리지 않는다. 5초 경과/다른 거래 삭제(이전 삭제 확정, Toast는 항상 1개)/다른 Page 이동 시 삭제가 확정된다. (Src: FIN3 D11 Undo·연속 삭제·유지 범위)
-  - [ ] AC16 [Happy] Given 삭제/Undo When 발생한다 Then 해당 날짜 Daily Spending · KPI(당월 거래면) · 카테고리 요약이 즉시 재계산된다. (Src: FIN3 D11 재계산)
-  - [ ] AC17 [Empty] Given 상태별 조건 When 결과가 0건이다 Then 기간 내 0건 → "이 기간에 등록된 거래가 없습니다." + "기간을 바꾸거나 새 거래를 입력해 보세요." + [+ 거래 입력] / Filter만 0건 → "조건에 맞는 거래가 없습니다." + [필터 초기화] / 검색만 0건 → "검색 결과가 없습니다." + 검색어 포함 보조 문구 + [검색어 지우기] / 검색+Filter 동시 0건 → "현재 검색어와 필터 조건에 맞는 거래가 없습니다." + 두 Action. 판단 순서는 기간 → Filter → Search → 동시. 마지막 거래 삭제 후에도 같은 State로 전환. (Src: FIN3 State B C D Combination · D11 Empty)
-  - [ ] AC18 [Loading] Given 조회 지연 When 로드한다 Then Header·Filter는 조작 가능하고 KPI/요약/목록 영역만 Skeleton이다. (Src: IA5 States "로딩" · FIN3 구조 유지 원칙)
-  - [ ] AC19 [Resp] Given Viewport 별 When 본다 Then ≥1024: KPI 4열 · Row 4 Column · Drawer 352px · 요약 전체 항목 / 768–1023: KPI 2×2 · Filter Wrap · Drawer `min(352px,80vw)` Non-modal / 481–767: Detail=Bottom Sheet · 목록 Responsive 축소(날짜 그룹 유지) / ≤480: Row 2줄(거래명+금액 / 카테고리·결제수단), 요약 상위 3·% 숨김(Bar 기준 동일), Period와 유형 Filter 직접 노출(그룹 시각 구분), 카테고리·방식은 Select/Sheet. (Src: FIN3 Responsive Rule · Mobile)
-  - [ ] AC20 [Persist] Given Filter/기간/검색 When 새로고침한다 Then URL Query(`period,from,to,type,category,method,q`)로 복원된다. `?tx=<id>`는 해당 거래 상세를 selected 상태로 열고, 존재하지 않는 id는 무시된다. (Src: IA5 §9 · DASH3 1-1-4 지출 결과→4-1-1)
-  - [ ] AC21 [Boundary] Given 이번 달 지출 0 / 큰 금액(₩999,999,999) / 월말·월초 경계 날짜 거래 When 본다 Then 0% 카테고리·NaN 없이 표시되고 금액 천 단위 구분이 유지되며 `?period=custom&from>to`는 거부(적용 불가)된다. (Src: FIN3 ② ⑤)
-  - [ ] AC22 [Nav] Given Dashboard 진입 Query `?period=month&type=all`, `?period=month&category=<id>` When 연다 Then 해당 Filter가 선택된 Control/칩으로 보이고 브라우저 뒤로가기는 이전 Page로 돌아간다. (Src: IA5 §9 · §6 KPI 이번 달 지출 · 카테고리 막대)
-  - [ ] AC23 [A11y] Given 목록 When 스크린리더/키보드 Then Row는 Button 역할로 Enter/Space 선택, 금액은 "마이너스 5,500원"처럼 읽히고, 수입/지출·예산 경고는 색이 아니라 텍스트/기호로도 구분된다. (Src: FIN3 Color 단독 구분 금지)
-- Self Test: `npm run test -- budget categories finance-list` · `npm run test:e2e -- --grep "@4-1"`(Seed 3종: 기본 · 빈 · 대량, 3 Viewport)
-- Validation Commands: `npm run typecheck` · `npm run lint` · `npm run test` · `npm run build`
-- QA Handoff 조건: AC01–AC23 구현 · Command PASS · Seed Fixture 이름(`finance-basic`, `finance-budget-states`, `finance-empty`, `finance-dense`) 기재.
-- Parallel Safe: No
-- Human Checkpoint: No
-- Technical Risk: 중간 — Non-modal Drawer와 목록 Interaction 공존, Filter×Option Domain 상호작용, 삭제 Undo의 영수증 Snapshot.
-- Evidence:
-  - ST Retry 1: 전체 e2e에서 @G-01 2건 FAIL(원인: /finance 가 더 이상 placeholder 아님 — 구 Test 가정, DEV-2-1 때와 동일 처리) → g01.spec 2곳 수정 → g01 30/30 PASS
-  - `npm run check` → typecheck/lint/vitest 70/70(신규 budget·categories·finance-list·transactions-repo 31)/build PASS · `npx playwright test` → 208 pass/5 skip(Mobile 제외 Case 포함) · `grep finance-basic dist/assets/*.js` → 0(Fixture 운영 빌드 미포함)
-  - Decision(L1): Filter 상태 = URL Query 단일 원천(period=month|30d|custom · from · to · type · category · method · q · tx), `update()`는 최신 Query ref를 직접 들고 연속 조작 시 직전 변경 보존(RR 갱신 지연) / Affected: list/FinancePage.tsx · filters.ts
-  - Decision(L1): 상세 Drawer = Overlay(kind drawer, Non-modal) + `useSelectedTx` store, Row 클릭 시 store id 교체(닫지 않음), ?tx= 로 복원 / Affected: detail/selection.ts · FinancePage.tsx
-  - Decision(L1): 삭제 = 거래 즉시 삭제 + 연결 메모 해제를 한 Dexie Transaction, 영수증 Blob은 확정(5초·다른 삭제·Page 이탈·orphan sweep) 때 삭제 / Affected: repositories/transactions.ts · detail/deleteTransaction.tsx
-  - Decision(L2): 기본 카테고리 13 id = cat_food·cat_transport·cat_shopping·cat_living·cat_housing·cat_subscription·cat_health·cat_leisure·cat_salary·cat_side·cat_allowance·cat_refund·cat_etc / Reason: FIN3 M2 구성, TD §7.1 고정 id / Evidence: FIN3 M2 / Affected: domain/categories.ts
-  - Decision(L2): 예산 = effectiveMonth<=당월 중 최근 레코드(0 이하 = 미설정), 사용률 표시 = 내림(상태 경계는 원 비율 기준) / Reason: 89.9%가 "90%"로 보이며 Normal로 표시되는 불일치 방지 / Affected: domain/budget.ts
-  - Decision(L2): 요약 상위 N = >480 4개, ≤480 3개(% 숨김), 기간 직접 선택 = 시작일·종료일 date input + 적용(from>to 비활성+안내), 카테고리/방식 = native Select / Reason: FIN3 Responsive Rule, 신규 Library 금지 / Affected: CategorySummary.tsx · FilterBar.tsx
-  - Decision(L1): 금액 표기 부호 U+2212(−)/+ (AC10), Row aria-label "마이너스 5,500원"(AC23)
-  - 범위 밖 연결: [+ 거래 입력] · [수정] · [카테고리 관리]는 자리만(No-op) — DEV-4-3 · DEV-4-1-3 에서 연결. 연결된 메모 표시(DEV-6-2) · "반복 결제에서 생성됨"(DEV-4-5) 미구현
-  - Changed: src/modules/finance/{list,detail}/** · domain/{budget,categories,money}.ts · platform/storage/repositories/transactions.ts · platform/{testFinanceFixtures,testHooks,breakpoint}.ts · app/router.tsx · tests/{unit/{budget,categories,finance-list,transactions-repo}.test.ts,e2e/fin41.spec.ts,e2e/g01.spec.ts(2곳)}
-  - API: 내부 `useSelectedTx` 외 공개 API 없음. `transactionsRepo.{snapshot,remove,restore,finalize,sweepOrphanReceipts}`
-  - Seed Fixture(QA용): `await __myerp.seedFixture('finance-basic' | 'finance-budget-states' | 'finance-empty' | 'finance-dense')` + `__myerp.setNow('2026-09-16T09:30')`(이후 새로고침 금지, 앱 내 이동). finance-basic = 9월 수입 3,500,000 · 예산 2,000,000 · 지출 1,240,000(62%) · 16건(9/16 3건, 스타벅스 영수증 SVG) · 내 카테고리 데이트/반려동물. finance-budget-states = 예산 2,000,000(2026-01~): 2025-12 예산 없음 · 2026-01 50% · 02 90% · 03 92% · 04 100% · 05 110% · 06 지출 0 · 07 ₩999,999,999 (setNow 로 월 변경). finance-empty = 거래 0 + 예산. finance-dense = 220건+9/16 13건+긴 제목+₩999,999,999. 장애: `fault.set({target:'transactions.read'|'transactions.write', mode:'fail'|'delay', ms})`, 확인: `__myerp.dump('transactions'|'receipts')`
-
-### DEV-4-3 — 거래 입력/수정 Form
-- Scope: 4-3 공용 Form(Drawer ≥768 / Sheet ≤767), 4-1-1 Container 내 Detail↔Edit 교체, 영수증 첨부/교체/제거, Validation, 저장 중/실패, Unsaved Changes, `openTransactionForm()` Prefill 계약.
-- Related Screen IDs: 4-3
-- Source: FIN3 FIN-4-3(T1–T14, State A–F, 진입·복귀); FIN3 D7 D12; IA5 §5 4-3; TD-A17; TD-D15.
-- Dependencies: DEV-G-01, DEV-4-1
-- Files/Modules: `src/modules/finance/forms/**` · `src/modules/finance/index.ts`(openTransactionForm) · `transactions`/`receipts` Repository(create/update)
-- Acceptance Criteria:
-  - [ ] AC01 [Happy] Given 4-1 [+ 거래 입력] When 연다 Then 타이틀 "거래 입력", 유형 Segmented [지출][수입]은 지출 기본, 필드 순서 거래 유형 → 거래명* → 금액* → 카테고리* → 날짜*(기본 오늘) → 결제수단*/입금 방식* → 메모 → 영수증 → [취소] [저장]이다(Desktop·Mobile 동일). (Src: FIN3 FIN-4-3 T1–T11)
-  - [ ] AC02 [Interaction] Given 지출 입력 중 When 수입으로 전환한다 Then 카테고리는 유지, 결제수단은 입금 방식(계좌이체/현금/기타) 라벨·옵션으로 바뀌며 미선택으로 초기화, 거래명·금액·날짜·메모·영수증은 유지된다. 수입 Form에 "결제수단" 라벨이 나오지 않는다. (Src: FIN3 T2 · T7)
-  - [ ] AC03 [Error] Given 금액 입력 When 숫자 외 문자·±를 입력/붙여넣는다 Then 숫자만 남고 천 단위 구분이 자동 적용(5,500 / 3,200,000)된다. 미입력 저장 → "금액을 입력해주세요.", 0 → "0보다 큰 금액을 입력해주세요."이며 음수·0원 거래는 저장되지 않는다. (Src: FIN3 T4 · T13)
-  - [ ] AC04 [Error] Given 필수값 누락 When [저장]한다 Then 해당 필드 바로 아래에 "거래명을 입력해주세요." / "카테고리를 선택해주세요." / "결제수단을 선택해주세요." / "입금 방식을 선택해주세요."가 표시되고 상단 Error Summary는 없으며 저장되지 않는다. 공백만 입력한 거래명은 누락으로 본다. (Src: FIN3 T3 T5 T7 T13)
-  - [ ] AC05 [Happy] Given 카테고리 Select When 연다 Then [기본 카테고리] 13개(식비 교통 쇼핑 생활 주거 구독·고정비 건강 여가 급여 부수입 용돈 환급 기타)와 [내 카테고리](가나다순) Section이 있고, 내 카테고리 0개면 해당 Section 자체가 숨겨진다. 검색·관리·추가 CTA는 없다. (Src: FIN3 T5)
-  - [ ] AC06 [Happy] Given 날짜 필드 When 본다 Then YYYY.MM.DD 표기 + Date Picker 제공, 시간 입력은 없으며 오늘/과거/미래 날짜 모두 선택 가능하다. 결제수단 옵션은 지출 5종·수입 3종. (Src: FIN3 T6 T7)
-  - [ ] AC07 [Happy] Given 유효한 New 입력 When [저장]한다 Then 저장 중에는 [저장 중...]+버튼 Disabled(중복 방지), 성공 시 거래가 생성되고 호출 Context(4-1 등)로 복귀하며 목록·KPI·요약이 갱신된다. Success Toast는 없다. (Src: FIN3 T11 New 성공)
-  - [ ] AC08 [Error] Given 쓰기 실패 주입 When [저장]한다 Then Form이 닫히지 않고 입력값 유지, 버튼 영역 위에 "거래를 저장하지 못했습니다. 다시 시도해주세요." + [다시 시도]가 표시된다. (Src: FIN3 T14)
-  - [ ] AC09 [Happy] Given 상세 Drawer/Sheet When [수정]을 누른다 Then 닫았다 열지 않고 같은 Container에서 내용만 "거래 수정" Form(기존 값 Prefill)으로 바뀌고 selected Row가 유지된다. [취소]/저장은 Detail로 복귀(저장 시 변경 값 반영, Toast 없음). (Src: FIN3 D7 D12 · State C)
-  - [ ] AC10 [Happy] Given 영수증 영역 When 이미지를 첨부한다 Then 거래당 1개, 썸네일+파일명+[교체][제거]가 보이고 [교체]는 제거 없이 새 이미지로 대체된다. 저장 후 상세 썸네일과 4-1-2 미리보기에 나타난다. 이미지가 아닌 파일은 선택되지 않는다. (Src: FIN3 T9 · State F · TD-A17)
-  - [ ] AC11 [Interaction] Given 영수증 제거/교체 후 저장 전 When [취소]한다 Then 기존 영수증 상태로 복귀하고, 제거·교체는 변경(Dirty)으로 계산된다. [저장]하면 확정된다. (Src: FIN3 T9 제거)
-  - [ ] AC12 [Interaction] Given 값을 변경한 Form When ✕ / ESC / Backdrop(≤767) / [취소] / 다른 거래 선택 / [카테고리 관리] 진입 / 다른 Page 이동을 시도한다 Then "변경사항이 저장되지 않았습니다." / "수정한 내용을 저장하지 않고 나갈까요?" + [계속 수정](Form·입력값 유지) / [저장하지 않고 나가기](폐기 후 New=호출 Context, Edit=Detail 복귀, Page 이동은 원래 목적지)가 표시된다. 변경이 없으면 확인 없이 닫힌다. 저장 성공 후에는 같은 경고가 다시 나오지 않는다. (Src: FIN3 T12)
-  - [ ] AC13 [Interaction] Given Prefill로 연 New Form(예: 월세 ₩700,000·주거·계좌이체·예정일) When 수정 없이 닫는다 Then 경고가 없다(Prefill이 Dirty 기준). 하나라도 수정하면 경고가 나온다. (Src: FIN3 T12 예시)
-  - [ ] AC14 [Happy] Given `openTransactionForm({mode:'new', prefill, lockType, returnContext, onSaved})` 공개 함수 When 호출한다 Then Prefill 값이 채워지고 `lockType:'expense'`면 유형 전환이 고정되며, 저장 성공 시에만 `onSaved(transaction)`이 호출되고 취소 시 호출되지 않는다. Unit Test로 계약이 고정된다. (Src: FIN3 진입·복귀 표 · IA5 §4-3 Prefill)
-  - [ ] AC15 [Resp] Given Mobile(≤767) When 연다 Then Bottom/Full-height Sheet이고 필드 순서 동일, [취소] [저장]은 Sheet 하단 Action 영역이다. 열려 있는 동안 Backdrop 탭은 Unsaved 판단을 따른다. (Src: FIN3 Mobile · T1 Close)
-  - [ ] AC16 [Persist] Given 거래를 저장·수정 When 새로고침한다 Then 금액(정수 원)·카테고리 ID·날짜·방식·메모·영수증이 유지된다. 카테고리 이름이 바뀌면 거래 화면에 새 이름이 보인다(ID 참조). (Src: TD §7.1)
-  - [ ] AC17 [Boundary] Given 금액 1 / 999,999,999 / `1,234원` 붙여넣기 / 거래명 앞뒤 공백 When 저장한다 Then 정상 저장·정수 변환·공백 Trim된다. 금액이 안전 정수 범위를 넘으면 저장되지 않는다. (Src: FIN3 T4)
-  - [ ] AC18 [A11y] Given Drawer/Sheet When 열린다 Then Drawer(Non-modal)는 첫 필드로 Focus 이동·ESC 닫기, Sheet는 Focus Trap. 각 오류 문구는 필드와 연결(`aria-describedby`)된다. (Src: TD §13.2)
-- Self Test: `npm run test -- transaction-form finance-prefill` · `npm run test:e2e -- --grep "@4-3"`
-- Validation Commands: `npm run typecheck` · `npm run lint` · `npm run test` · `npm run build`
-- QA Handoff 조건: AC01–AC18 구현 · Command PASS · `openTransactionForm` 시그니처 기재 · Preview 정보 포함(Human Checkpoint).
-- Parallel Safe: No
-- Human Checkpoint: Yes — 가계부 입력→목록 반영→수정→삭제/Undo의 Module 경계 확인.
-- Technical Risk: 중간 — 영수증 Blob 저장/교체/제거 Dirty 계산, Detail↔Edit Container 교체와 selected 유지, Prefill Dirty 기준.
-- Evidence: (Command → Result → Reference)
-  - `npm run check` → typecheck · lint · vitest 44/44(events-repo 5 신규) · build PASS
-  - `npx playwright test` (전체 3 Viewport) → 131 passed / 5 skipped(Mobile 제외 Case) / 0 failed; `@2-3` = tests/e2e/cal23.spec.ts (Add·검증·저장 실패·닫기·Prefill 4경로·Empty CTA·반복·상세·수정·삭제 범위·Undo·삭제 실패·말일·200자·Scope·axe·Mobile Sheet)
-  - `grep -rl "__myerp\|calendar-basic\|seedFixture" dist` → 0건
-  - Self Test 실패 5회(원인): (1) liveQuery 추적 끊김 — `await applyFault()` 뒤 Dexie 호출(제품 버그, snapshotUntil 순서 수정) · 테스트 locator 중복 (2) 테스트 시나리오 오류(9/5 '+3개 더'로 가려짐·Sidebar '연동 예정' 박스 오검출·반복 end 라디오 수) (3) 반복 Popover 열릴 때 Focus가 트리거에 남아 ESC가 Form까지 닫음(제품 버그, RepeatEditor 열릴 때 Focus 이동 + 닫을 때 복귀) (4) Mobile 월 뷰는 Dot라 제목 텍스트 단언 불가(테스트) (5) Preview가 클릭 가능해져 @2-1 AC10 테스트가 Cell 중앙 클릭으로 상세를 열음(의도된 변경, 테스트에서 Cell 좌상단 클릭으로 수정)
-  - 추가 수정: `endBefore`는 date 이전 회차가 하나도 없으면(시작일이 반복 요일이 아닌 경우 포함) 전체 삭제 (AC22)
-  - Decision(L1): `openEventForm`/`openEventDetail`/`requestAddEvent`는 `forms/`·`detail/`에 두고 `modules/calendar/index.ts`에서 공개 / Reason: Memo·QuickAdd·Dashboard 재사용
-  - Decision(L2): 반복 설정 Popover(Desktop)는 Form 안 인라인 패널(role=dialog "반복 설정"), Mobile은 Sheet Overlay / Decision: 인라인 패널 / Reason: Modal(overflow-auto) 안 absolute Popover는 잘림 + Focus Trap 유지 / Evidence: e2e @2-3 repeat / Affected: forms/EventForm.tsx · forms/RepeatEditor.tsx
-  - Decision(L2): 종료 제안값은 시작+1h를 점선 Chip(클릭 시 적용)으로 표시, 입력값은 비워 둠(자동 확정 없음). 23시 이후 시작은 제안 없음 / Reason: CAL2 D2 / Affected: EventForm.tsx
-  - Decision(L2): 반복 일정 수정 Form의 날짜 필드 = 시리즈 시작일(TD-A07 시리즈 전체 수정) + 안내 문구 / Affected: EventForm.tsx
-  - Decision(L1): Sheet에 `tall`(Mobile Form 전체 높이), ConfirmDialog에 `children`(삭제 범위 라디오) 추가 / Affected: ui/Layers.tsx · platform/overlay/{store,OverlayHost}.tsx
-  - Decision(L1): Month Preview/Day 카드·종일 칩을 `<button>`으로 바꿔 상세 연결(Month Preview는 tabIndex -1, 키보드는 Cell→Day View 카드로) / Affected: MonthView.tsx · DayView.tsx
-  - Changed: modules/calendar/{entry,index}.ts · forms/{EventForm,RepeatEditor,openEventForm,repeat} · detail/{EventDetail,deleteEvent,openEventDetail} · MonthView · DayView · platform/storage/repositories/events.ts · ui/Layers.tsx · platform/overlay/{store,OverlayHost} · tests/{unit/events-repo.test.ts,e2e/cal23.spec.ts,e2e/cal21.spec.ts(1줄)}
-  - API: `openEventForm(req?: { event?: EventRecord; date?: 'YYYY-MM-DD'; time?: 'HH:mm'; focusDate?: boolean; onSaved?: (e: EventRecord) => void }): string`(Overlay id; event 있으면 수정) · `openEventDetail({ eventId: string; date: string }): string` — `import { openEventForm, openEventDetail } from 'src/modules/calendar'`
-  - Seed Fixture(QA용): `await __myerp.seedFixture('calendar-basic' | 'calendar-recurring' | 'calendar-dense')` + `__myerp.setNow('2026-09-16T09:30')`(이후 새로고침 금지, 앱 내 이동). 쓰기 장애: `__myerp.fault.set({target:'events.write', mode:'fail'})`, 데이터 확인: `__myerp.dump('events')`
+  - `npm run check` → typecheck · lint · vitest 87/87(신규 transaction-form 12 · finance-prefill 5)/build PASS · `npx playwright test`(전체 3 Viewport) → 274 pass/8 skip/0 fail; `@4-3` = tests/e2e/fin43.spec.ts(17 Case × 3 Viewport) · `grep -rn "__myerp\|finance-basic\|seedFixture" dist` → 0건
+  - Decision(L1): Unsaved 관문 = `forms/formSession.ts`(열린 Form 1개의 dirty/exit 등록 + `guardLeave`/`confirmDiscard`) — Row 선택·카테고리 관리·새 Form·Overlay 닫기·Page 이동(`useBlocker`)이 같은 확인(T12)을 공유 / Affected: forms/formSession.ts · TransactionForm.tsx · FinancePage.tsx
+  - Decision(L1): Overlay Store에 `beforeClose`(false 면 닫지 않음) · `setTitle` · `close(id,{force})` 추가, `closeAll`은 force(Page 이동 확정 후 정리), openConfirm에 `cancelLabel`·`onDismiss` 추가 / Affected: platform/overlay/{store,OverlayHost}
+  - Decision(L1): 파일명 `txFormModel.ts`(값·검증·Dirty 순수 함수) — `TransactionForm.tsx`와 대소문자만 다른 `transactionForm.ts`는 macOS TS에서 충돌 / Affected: forms/
+  - Decision(L1): `transactionsRepo.save({tx,newReceipt,dropReceiptId})` = 거래+영수증 추가/교체/제거를 한 Dexie Transaction(쓰기 장애 `transactions.write` 시 전부 롤백) / Affected: repositories/transactions.ts
+  - Decision(L2): 금액·날짜 입력은 text input + 자동 서식(숫자만 → 5,500 / YYYY.MM.DD), 달력은 Form 내 인라인 Panel(📅, ESC는 달력만 닫음), 카테고리·방식은 native Select(optgroup) / Reason: FIN3 T4·T5·T6, 신규 Library 금지, Modal 안 Popover 잘림 회피(DEV-2-3 동일 패턴) / Affected: TransactionForm.tsx
+  - Decision(L2): New Form은 Drawer(Non-modal ≥768)/ Mobile 은 비전체높이 Bottom Sheet(상단 Backdrop 띠를 남겨 "Backdrop Tap = Unsaved 판단"을 성립) / Reason: FIN3 T1 "Bottom/Full-height Sheet" 중 Backdrop Tap 가능한 쪽 / Affected: openTransactionForm.tsx
+  - Decision(L2): Edit에서 ✕/ESC — 변경 없음 = 상세 Drawer 닫힘, 변경 있음 = T12 확인 후 [나가기] = Detail 복귀. [취소] = 항상 Detail 복귀 / Reason: FIN3 T10·T12 / Affected: FinancePage.tsx(beforeClose)
+  - Decision(L2): 첫 Focus = 거래 유형(첫 필드)의 선택된 Radio, Segmented 는 radiogroup(방향키) / Reason: AC18 literal / Affected: TransactionForm.tsx
+  - Decision(L2): 브라우저 뒤로가기로 `?tx=`가 사라지면 수정 중이어도 force 로 닫음(같은 Page 내 History 이동은 Unsaved 확인 대상 아님, 새로고침 beforeunload 확인도 없음) / Reason: T12 트리거 목록에 없음 / Affected: FinancePage.tsx
+  - 범위 밖 연결: [카테고리 관리] Modal 은 DEV-4-1-3(지금은 Unsaved 확인만 연결, 열림 No-op) · 연결 메모/반복 결제 Prefill 호출자는 DEV-6-2/4-5/G-02
+  - Changed: modules/finance/{index.ts,forms/{TransactionForm,TransactionFormLoader,openTransactionForm,formSession,txFormModel},detail/{TransactionDetail,selection},list/FinancePage} · platform/overlay/{store,OverlayHost} · platform/storage/repositories/transactions.ts · tests/{unit/transaction-form.test.ts,component/finance-prefill.test.tsx,e2e/fin43.spec.ts}
+  - API: `openTransactionForm(req: { mode: 'new'; prefill?: TxPrefill; lockType?: 'expense'|'income'; returnContext?: { label?: 'finance'|'dashboard'|'recurring'; returnTo?: HTMLElement | null }; onSaved?: (tx: TransactionRecord) => void }): string`(Overlay id) · `TxPrefill = { type?; title?; amount?: number; categoryId?; date?: 'YYYY-MM-DD'; method?: PayMethod; memo? }` — `import { openTransactionForm } from 'src/modules/finance'`. 수정은 4-1-1 Detail [수정]
+  - Seed Fixture(QA용): `finance-basic`(영수증 포함 스타벅스 등 20건·내 카테고리 데이트/반려동물) · `finance-empty` · `finance-dense`; `__myerp.setNow('2026-09-16T09:30')`. 쓰기 장애: `fault.set({target:'transactions.write', mode:'fail'|'delay', ms})`, 확인: `__myerp.dump('transactions'|'receipts')`
+  - Preview(Human Checkpoint): `npm run dev` → http://localhost:5173/finance. Journey: [+ 거래 입력] → 지출/수입 입력(영수증 첨부) → 저장 → 목록·KPI 갱신 → 행 클릭 → [수정] → 저장 → [삭제] → [되돌리기]
 
 ### DEV-4-1-3 — 카테고리 관리
 - Scope: 4-1-3 Modal(≥768)/Bottom Sheet(≤767) 내 Inline 추가·이름 변경(확인)·삭제(확인/불가)·Unsaved·Empty, 즉시 반영, 진입 정리.
