@@ -6,8 +6,8 @@
 - Current Stage: 7 Implementation
 - Stage Status: IN_PROGRESS · dev-lead Stage 7 루프(DEV-G-01부터 Dependency 순서) · 완료 후 Stage 8 Final Regression 자동 진행
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
-- Active Agent: fullstack-dev
-- Active Work Unit: DEV-4-1
+- Active Agent: -
+- Active Work Unit: -
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
@@ -58,10 +58,9 @@
 
 - From: dev-lead
 - To: CEO
-- Stage / Work Unit: Stage 7 Batch 1 · DEV-2-3 DONE (다음 DEV-4-1)
-- Completed IDs: DEV-G-01 · DEV-2-1 · DEV-2-3 (QA 14/14 DONE · ST Retry 5/5 소진 후 dev-lead 초기화(원인 해소 근거 checklist 기록) → 0/5 · QA 0/3)
-- Changed Files: src/modules/calendar/forms|detail/** · events repository · tests/e2e/cal23.spec.ts · tests/unit/events-repo.test.ts · ui Layers(Sheet tall, ConfirmDialog children)
-- Validation / Evidence: check PASS(vitest 44/44) · e2e 전체 131 pass/5 skip(Mobile 제외 Case) · dist grep 0 · commit f82bc68
-- Preview (Human Checkpoint, 첫 Vertical Slice): URL http://localhost:5173/calendar (npm run dev) · Journey: [+ 일정]→Form(Desktop Modal/Mobile Sheet)→저장→월 뷰 즉시 표시→반복(매주 월·목)→Preview/카드 클릭 상세→수정→삭제(반복 범위 선택)→5초 내 되돌리기 · 확인 포인트: Modal/Sheet 전환, 종료시간 제안(점선, 자동확정 아님), Month [+ 일정] 날짜 Prefill, 삭제 Undo · Known Issue: 반복 일정 수정 날짜=시리즈 시작일(안내문구), Mobile 월 뷰는 Dot라 상세는 Day View에서, Drag/Resize 범위 밖, 데이터는 브라우저 IndexedDB(Seed는 dev 전용)
-- Open Issues / Blockers: none
-- Next Entry Condition: DEV-4-1
+- Stage / Work Unit: Stage 7 Batch 1 완료 · DEV-G-01 / 2-1 / 2-3 / 4-1 DONE (다음 DEV-4-3)
+- Completed IDs: DEV-4-1 (QA 15/15 DONE · BUG-4-1-01~03 Minor RESOLVED · ST 1/5 QA 1/3)
+- Changed Files: src/modules/finance/list|detail/** · src/domain/budget|categories|money.ts · transactions repository · testFinanceFixtures · tests
+- Validation / Evidence: npm run check PASS(vitest 70/70) · e2e @4-1 90 pass · 수정 전 전체 e2e 208 pass/5 skip(수정 후 전체 e2e 재실행 안 함: Stage 8 Regression에서 확인) · commit 0eecb7e
+- Open Issues / Blockers: none. [+ 거래 입력]/[수정]/[카테고리 관리] 미연결(DEV-4-3/4-1-3). DEV-2-3 Preview 정보는 CEO 보고용(직전 Handoff 내용: /calendar 일정 CRUD Journey) 유지 필요 시 본 Batch 반환문 참조
+- Next Entry Condition: DEV-4-3 (Human Checkpoint Yes)
