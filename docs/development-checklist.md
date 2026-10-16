@@ -27,7 +27,7 @@
 | DEV-G-01 | Yes | Scaffold · Token · App Shell · Overlay/Toast/Undo · DB Schema · Test Hook | DONE | feature/DEV-G-01-scaffold (merged, deleted) | 0/5 | 0/3 | PASS (check · e2e 30/30 · dist grep 0) | PASS 12/12 | bfe5ee4 (impl 3bebc25) | - |
 | DEV-2-1 | Yes | Calendar 월 뷰 · 일 뷰 · Picker · 반복 전개 | DONE | feature/DEV-2-1-calendar (merged, deleted) | 3/5 | 0/3 | PASS (check · e2e @2-1 43 pass/2 skip · @G-01 30/30) | PASS 12/12 | 2c1bef0 (impl 50d8757) | - |
 | DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | DONE | feature/DEV-2-3-event-form (merged, deleted) | 0/5 (reset 1회, 이전 5/5) | 0/3 | PASS (check · vitest 44/44 · e2e 전체 131 pass/5 skip · @2-3 + @2-1 43/2skip) | PASS 14/14 | f82bc68 (impl 04614e1) | - |
-| DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | RETEST | feature/DEV-4-1-finance-list | 1/5 | 1/3 | PASS (check · vitest 70/70 · @4-1 30x3 90 pass) | RETEST (12/15 DONE, BUG-4-1-01..03 수정) | 8768d1e | - |
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -246,7 +246,20 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Parallel Safe: No
 - Human Checkpoint: No
 - Technical Risk: 중간 — Non-modal Drawer와 목록 Interaction 공존, Filter×Option Domain 상호작용, 삭제 Undo의 영수증 Snapshot.
-- Evidence: (Command → Result → Reference)
+- Evidence:
+  - ST Retry 1: 전체 e2e에서 @G-01 2건 FAIL(원인: /finance 가 더 이상 placeholder 아님 — 구 Test 가정, DEV-2-1 때와 동일 처리) → g01.spec 2곳 수정 → g01 30/30 PASS
+  - `npm run check` → typecheck/lint/vitest 70/70(신규 budget·categories·finance-list·transactions-repo 31)/build PASS · `npx playwright test` → 208 pass/5 skip(Mobile 제외 Case 포함) · `grep finance-basic dist/assets/*.js` → 0(Fixture 운영 빌드 미포함)
+  - Decision(L1): Filter 상태 = URL Query 단일 원천(period=month|30d|custom · from · to · type · category · method · q · tx), `update()`는 최신 Query ref를 직접 들고 연속 조작 시 직전 변경 보존(RR 갱신 지연) / Affected: list/FinancePage.tsx · filters.ts
+  - Decision(L1): 상세 Drawer = Overlay(kind drawer, Non-modal) + `useSelectedTx` store, Row 클릭 시 store id 교체(닫지 않음), ?tx= 로 복원 / Affected: detail/selection.ts · FinancePage.tsx
+  - Decision(L1): 삭제 = 거래 즉시 삭제 + 연결 메모 해제를 한 Dexie Transaction, 영수증 Blob은 확정(5초·다른 삭제·Page 이탈·orphan sweep) 때 삭제 / Affected: repositories/transactions.ts · detail/deleteTransaction.tsx
+  - Decision(L2): 기본 카테고리 13 id = cat_food·cat_transport·cat_shopping·cat_living·cat_housing·cat_subscription·cat_health·cat_leisure·cat_salary·cat_side·cat_allowance·cat_refund·cat_etc / Reason: FIN3 M2 구성, TD §7.1 고정 id / Evidence: FIN3 M2 / Affected: domain/categories.ts
+  - Decision(L2): 예산 = effectiveMonth<=당월 중 최근 레코드(0 이하 = 미설정), 사용률 표시 = 내림(상태 경계는 원 비율 기준) / Reason: 89.9%가 "90%"로 보이며 Normal로 표시되는 불일치 방지 / Affected: domain/budget.ts
+  - Decision(L2): 요약 상위 N = >480 4개, ≤480 3개(% 숨김), 기간 직접 선택 = 시작일·종료일 date input + 적용(from>to 비활성+안내), 카테고리/방식 = native Select / Reason: FIN3 Responsive Rule, 신규 Library 금지 / Affected: CategorySummary.tsx · FilterBar.tsx
+  - Decision(L1): 금액 표기 부호 U+2212(−)/+ (AC10), Row aria-label "마이너스 5,500원"(AC23)
+  - 범위 밖 연결: [+ 거래 입력] · [수정] · [카테고리 관리]는 자리만(No-op) — DEV-4-3 · DEV-4-1-3 에서 연결. 연결된 메모 표시(DEV-6-2) · "반복 결제에서 생성됨"(DEV-4-5) 미구현
+  - Changed: src/modules/finance/{list,detail}/** · domain/{budget,categories,money}.ts · platform/storage/repositories/transactions.ts · platform/{testFinanceFixtures,testHooks,breakpoint}.ts · app/router.tsx · tests/{unit/{budget,categories,finance-list,transactions-repo}.test.ts,e2e/fin41.spec.ts,e2e/g01.spec.ts(2곳)}
+  - API: 내부 `useSelectedTx` 외 공개 API 없음. `transactionsRepo.{snapshot,remove,restore,finalize,sweepOrphanReceipts}`
+  - Seed Fixture(QA용): `await __myerp.seedFixture('finance-basic' | 'finance-budget-states' | 'finance-empty' | 'finance-dense')` + `__myerp.setNow('2026-09-16T09:30')`(이후 새로고침 금지, 앱 내 이동). finance-basic = 9월 수입 3,500,000 · 예산 2,000,000 · 지출 1,240,000(62%) · 16건(9/16 3건, 스타벅스 영수증 SVG) · 내 카테고리 데이트/반려동물. finance-budget-states = 예산 2,000,000(2026-01~): 2025-12 예산 없음 · 2026-01 50% · 02 90% · 03 92% · 04 100% · 05 110% · 06 지출 0 · 07 ₩999,999,999 (setNow 로 월 변경). finance-empty = 거래 0 + 예산. finance-dense = 220건+9/16 13건+긴 제목+₩999,999,999. 장애: `fault.set({target:'transactions.read'|'transactions.write', mode:'fail'|'delay', ms})`, 확인: `__myerp.dump('transactions'|'receipts')`
 
 ### DEV-4-3 — 거래 입력/수정 Form
 - Scope: 4-3 공용 Form(Drawer ≥768 / Sheet ≤767), 4-1-1 Container 내 Detail↔Edit 교체, 영수증 첨부/교체/제거, Validation, 저장 중/실패, Unsaved Changes, `openTransactionForm()` Prefill 계약.

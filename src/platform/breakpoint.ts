@@ -30,3 +30,16 @@ export function useBreakpoint(): { tier: Tier; presentation: Presentation } {
   const tier = useSyncExternalStore(subscribe, snapshot, () => 'desktop' as Tier);
   return { tier, presentation: presentationOf(tier) };
 }
+
+/** <=480 (FIN3 Responsive Rule: 거래 Row 2줄 · 요약 상위 3). Tier 와 별개의 세부 분기. */
+export function useCompact(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia('(max-width: 480px)');
+      m.addEventListener('change', cb);
+      return () => m.removeEventListener('change', cb);
+    },
+    () => window.innerWidth <= 480,
+    () => false,
+  );
+}
