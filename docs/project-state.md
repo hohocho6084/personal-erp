@@ -7,7 +7,7 @@
 - Stage Status: IN_PROGRESS · dev-lead Stage 7 루프(DEV-G-01부터 Dependency 순서) · 완료 후 Stage 8 Final Regression 자동 진행
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
 - Active Agent: fullstack-dev
-- Active Work Unit: DEV-G-01
+- Active Work Unit: DEV-2-1
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
@@ -44,13 +44,13 @@
 
 - Runtime / Version: Node v20.18.1 · npm 10.8.2
 - Package Manager: npm (pnpm 미설치)
-- Install Command: (DEV-G-01 scaffold 후 확정)
-- Dev Command: (DEV-G-01 scaffold 후 확정)
-- Test Command: (DEV-G-01 scaffold 후 확정)
-- Typecheck / Lint Command: (DEV-G-01 scaffold 후 확정)
-- Build Command: (DEV-G-01 scaffold 후 확정)
-- Local URL / Port: (DEV-G-01 scaffold 후 확정)
-- Required Local Service: (DEV-G-01 scaffold 후 확정)
+- Install Command: npm install
+- Dev Command: npm run dev (Vite --strictPort) · Preview: npm run preview (:4173)
+- Test Command: npm run test (Vitest) · E2E: npm run test:e2e (Playwright 3 project: desktop 1280x800 / tablet 900x1000 / mobile 390x844 · chromium 설치됨)
+- Typecheck / Lint Command: npm run typecheck · npm run lint · 통합: npm run check (typecheck→lint→test→build)
+- Build Command: npm run build (dist/)
+- Local URL / Port: http://localhost:5173
+- Required Local Service: none (IndexedDB/Dexie 브라우저 내장)
 - Default Branch: main (원격 없음)
 
 ## Last Handoff
@@ -58,9 +58,9 @@
 
 - From: dev-lead
 - To: CEO
-- Stage / Work Unit: Stage 6 Technical Design 완료
-- Completed IDs: tech-design(TD-D01~22 · TD-A01~25) · development-checklist(DEV 22개 · AC 319) · qa-checklist(Case 237 · QA-REG 17) · qa-issues(빈 표) · Environment
-- Changed Files: docs/tech-design.md · docs/development-checklist.md · docs/qa-checklist.md · docs/qa-issues.md · docs/project-state.md
-- Validation / Evidence: 22개 정의 = 행 표 일치 · AC 319개 전부 Src 포함 · 22개 DEV 모두 QA Case 연결 · AC 319 전부 Case 매핑(Gap 0) · Product docs diff 0
-- Open Issues / Blockers: none (Level 3 Gate 없음)
-- Next Entry Condition: CEO가 Manifest Technical 행 CURRENT(docs/tech-design.md) 처리 후 DEV-G-01(Scaffold) 시작
+- Stage / Work Unit: Stage 7 Batch 1 진행 · DEV-G-01 DONE (다음 DEV-2-1)
+- Completed IDs: DEV-G-01 (AC01-25 · QA-G-01-01~12 DONE 12/12 · Retry ST 0/5 QA 0/3)
+- Changed Files: scaffold 전체(package.json · src/** · tests/** 등) · docs/development-checklist.md · docs/qa-checklist.md
+- Validation / Evidence: check PASS(vitest 19/19) · e2e @G-01 30/30(axe 0) · dist grep __myerp 0 · commit bfe5ee4
+- Open Issues / Blockers: npm audit 3건(vitest 3.x dev-only, 수정은 Node22 필요 · TD-D03로 보류) · Space Mono 미사용
+- Next Entry Condition: DEV-2-1
