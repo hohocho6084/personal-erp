@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { AppShell } from './shell/AppShell';
 import { DayView } from '../modules/calendar/DayView';
+import { FinancePage } from '../modules/finance/list/FinancePage';
 import { MonthView } from '../modules/calendar/MonthView';
 import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
 
@@ -23,7 +24,7 @@ export const routes: RouteObject[] = [
         path: 'finance',
         element: <FinanceLayout />,
         children: [
-          { index: true, ...page('가계부', '4-1') },
+          { index: true, element: <FinancePage />, handle: { title: '가계부' } },
           { path: 'budget', ...page('예산 현황', '4-2') },
           { path: 'recurring', ...page('예정 결제', '4-5') },
           { path: 'reports', ...page('리포트', '4-4') },
