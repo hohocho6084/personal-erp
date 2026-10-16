@@ -1,0 +1,46 @@
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { AppShell } from './shell/AppShell';
+import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
+
+// Screen ID ↔ Route (TD §4). 구현 전 Unit은 RoutePlaceholder.
+const page = (title: string, screenId: string) => ({
+  element: <RoutePlaceholder title={title} screenId={screenId} />,
+  handle: { title },
+});
+
+export const routes: RouteObject[] = [
+  {
+    element: <AppShell />,
+    children: [
+      { index: true, ...page('대시보드', '1-1') },
+      { path: 'search', ...page('통합 검색', '1-1-4') },
+      { path: 'calendar', ...page('캘린더', '2-1') },
+      { path: 'calendar/day/:date', ...page('캘린더 일 뷰', '2-2') },
+      { path: 'mail', ...page('메일', '3-1') },
+      {
+        path: 'finance',
+        element: <FinanceLayout />,
+        children: [
+          { index: true, ...page('가계부', '4-1') },
+          { path: 'budget', ...page('예산 현황', '4-2') },
+          { path: 'recurring', ...page('예정 결제', '4-5') },
+          { path: 'reports', ...page('리포트', '4-4') },
+        ],
+      },
+      {
+        path: 'settings',
+        element: <SettingsLayout />,
+        children: [
+          { index: true, element: <Navigate to="/settings/integrations" replace /> },
+          { path: 'integrations', ...page('설정 · 연동', '5-1') },
+          { path: 'general', ...page('설정 · 일반', '5-2') },
+          { path: 'data', ...page('설정 · 데이터 관리', '5-3') },
+        ],
+      },
+      { path: 'memo', ...page('메모·할 일', '6-1') },
+      { path: '*', element: <NotFound />, handle: { title: '페이지를 찾을 수 없습니다' } },
+    ],
+  },
+];
+
+export const router = createBrowserRouter(routes);

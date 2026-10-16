@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import './typography.css';
+
+/* Visual Token (TD §14). 출발점 = DESIGN.md(REFERENCE ONLY), 밀도는 Product Policy 우선. */
+@theme {
+  --color-canvas: #fffefc;
+  --color-ink: #0f3e17;
+  --color-ink-hover: #0c2f10;
+  --color-surface-1: #e1f4df;
+  --color-surface-2: #cfe7d3;
+  --color-surface-3: #b1dbb8;
+  --color-surface-cool: #b6ced5;
+  --color-text: #222222;
+  --color-border: #efeeeb;
+  --color-event: #3d6573;
+  --color-warning-ink: #7a4b00;
+  --color-warning-wash: #fff1d6;
+  --color-destructive: #222222;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-nav: 7px;
+
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --font-serif: 'Noto Serif KR Variable', 'Noto Serif KR', serif;
+  --font-mono: 'Space Mono', 'Pretendard Variable', monospace;
+}
+
+:root {
+  /* Density Token (POL2 C §4 · Product 우선) */
+  --row-min-h: 26px;
+  --row-pad-y: 3px;
+  /* Dashboard Grid (TD §14.4) */
+  --grid-cols: 4;
+  --grid-gap: 16px;
+  --grid-row: 112px;
+  --drawer-w: 352px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
