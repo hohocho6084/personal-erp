@@ -89,6 +89,7 @@ test.describe('@G-01 navigation', () => {
       else if (r === '/finance/recurring') await expect(page.getByTestId('recurring-page')).toBeVisible(); // 4-5 는 DEV-4-5 에서 구현
       else if (r === '/finance/reports') await expect(page.getByRole('heading', { level: 1, name: '리포트' })).toBeVisible(); // 4-4 는 DEV-4-4 에서 구현 (기존 g01 미갱신 보정)
       else if (r === '/mail') await expect(page.getByTestId('mail-page')).toBeVisible(); // 3-1 은 DEV-3-1 에서 구현
+      else if (r === '/settings/integrations') await expect(page.getByTestId('integrations-page')).toBeVisible(); // 5-1 은 DEV-5-1 에서 구현
       else if (r === '/memo') await expect(page.getByTestId('memo-page')).toBeVisible(); // 6-1 은 DEV-6-1 에서 구현
       else await expect(page.getByTestId('route-placeholder')).toBeVisible();
     }

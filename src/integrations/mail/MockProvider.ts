@@ -45,6 +45,9 @@ export class MockProvider implements MailProvider {
   getConnection(): MailConnection {
     return this.state.connection;
   }
+  getAccountLabel(): string {
+    return 'sample@gmail.com';
+  }
   subscribe(fn: (c: MailConnection) => void): () => void {
     this.listeners.add(fn);
     return () => void this.listeners.delete(fn);

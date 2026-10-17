@@ -18,6 +18,8 @@ export interface MailDetail extends MailSummary {
 export interface MailProvider {
   readonly id: 'null' | 'mock' | 'gmail';
   getConnection(): MailConnection;
+  /** 연결됨 표시용 계정(없으면 생략). 실제 Gmail Provider 에서 채운다 */
+  getAccountLabel?(): string | undefined;
   subscribe(fn: (c: MailConnection) => void): () => void;
   connect(): Promise<void>;
   reauthenticate(): Promise<void>;

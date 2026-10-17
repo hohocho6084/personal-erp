@@ -6,6 +6,7 @@ import { BudgetPage } from '../modules/finance/budget/BudgetPage';
 import { ReportsPage } from '../modules/finance/reports/ReportsPage';
 import { RecurringPage } from '../modules/finance/recurring/RecurringPage';
 import { MailPage } from '../modules/mail/MailPage';
+import { IntegrationsPage } from '../modules/settings/integrations/IntegrationsPage';
 import { MemoPage } from '../modules/memo/MemoPage';
 import { MonthView } from '../modules/calendar/MonthView';
 import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
@@ -40,7 +41,7 @@ export const routes: RouteObject[] = [
         element: <SettingsLayout />,
         children: [
           { index: true, element: <Navigate to="/settings/integrations" replace /> },
-          { path: 'integrations', ...page('설정 · 연동', '5-1') },
+          { path: 'integrations', element: <IntegrationsPage />, handle: { title: '설정 · 연동' } },
           { path: 'general', ...page('설정 · 일반', '5-2') },
           { path: 'data', ...page('설정 · 데이터 관리', '5-3') },
         ],

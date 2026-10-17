@@ -1,18 +1,6 @@
-import { Link, NavLink } from 'react-router';
+import { NavLink } from 'react-router';
+import { IntegrationBox } from './IntegrationBox';
 import { MODULES, SETTINGS, type NavItem } from '../routes';
-
-export function IntegrationBox() {
-  return (
-    <Link
-      to="/settings/integrations"
-      data-testid="integration-box"
-      className="mt-auto block rounded-card bg-surface-1 p-3 text-xs text-ink"
-    >
-      <div className="font-semibold">연동 예정</div>
-      <div>Gmail · Google 캘린더</div>
-    </Link>
-  );
-}
 
 function Item({ item, rail }: { item: NavItem; rail: boolean }) {
   return (
