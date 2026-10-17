@@ -22,6 +22,8 @@ export interface TransactionFormProps {
   existing?: TransactionRecord;
   prefill?: TxPrefill;
   lockType?: TxType;
+  /** 반복 결제 [지출로 기록]: 저장되는 거래에 규칙·회차를 남긴다(New 전용) */
+  recurring?: { ruleId: string; occurrence: string };
   /** 저장 성공 · 확인 없이 나가기에서 Form 을 벗어난다(New = Overlay 닫기, Edit = Detail 복귀) */
   onExit: () => void;
   /** 저장 성공 후에만 호출 */
@@ -74,7 +76,7 @@ function ReceiptThumb({ receipt }: { receipt: ReceiptDraft }) {
 }
 
 /** 4-3 거래 입력/수정 공통 Form. 값·검증·Dirty 는 transactionForm.ts, Unsaved 관문은 formSession.ts. */
-export function TransactionForm({ mode, options, existing, prefill, lockType, onExit, onSaved }: TransactionFormProps) {
+export function TransactionForm({ mode, options, existing, prefill, lockType, recurring, onExit, onSaved }: TransactionFormProps) {
   const uid = useId();
   const [initial] = useState(() => initialValues({ today: todayStr(), prefill, lockType, existing, options }));
   const [v, setV] = useState<TxFormValues>(initial);
@@ -153,6 +155,10 @@ export function TransactionForm({ mode, options, existing, prefill, lockType, on
     if (Object.keys(next).length) return;
     const stamp = now().toISOString();
     const row = toRecord(v, { id: existing?.id ?? newId(), stamp, base: existing });
+    if (!existing && recurring) {
+      row.recurringRuleId = recurring.ruleId;
+      row.recurringOccurrence = recurring.occurrence;
+    }
     setSaving(true);
     setSaveError(false);
     let saved: TransactionRecord;

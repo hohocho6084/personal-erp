@@ -11,6 +11,8 @@ export interface TransactionFormRequest {
   prefill?: TxPrefill;
   /** 지정하면 거래 유형 전환을 고정한다(예: 지출로 기록 = 'expense') */
   lockType?: TxType;
+  /** 반복 결제 회차에서 만든 거래임을 남긴다(저장되는 거래의 recurringRuleId · recurringOccurrence) */
+  recurring?: { ruleId: string; occurrence: string };
   /** 호출 Context. 닫힐 때 returnTo 로 Focus 를 돌려준다. */
   returnContext?: { label?: 'finance' | 'dashboard' | 'recurring'; returnTo?: HTMLElement | null };
   /** 저장 성공 시에만 호출된다(취소·폐기 시 호출되지 않음) */
@@ -36,6 +38,7 @@ export function openTransactionForm(req: TransactionFormRequest = { mode: 'new' 
           mode="new"
           prefill={req.prefill}
           lockType={req.lockType}
+          recurring={req.recurring}
           onExit={() => closeOverlay(id, { force: true })}
           onSaved={req.onSaved}
         />

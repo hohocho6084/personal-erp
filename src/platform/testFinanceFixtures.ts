@@ -1,4 +1,4 @@
-import type { BudgetRecord, CategoryRecord, PayMethod, ReceiptRecord, TransactionRecord } from './storage/db';
+import type { BudgetRecord, CategoryRecord, PayMethod, ReceiptRecord, RecurringRuleRecord, TransactionRecord } from './storage/db';
 
 // QA/E2E 전용 가계부 Seed Fixture(개발/테스트 빌드에만 포함). 기준 시각 = 2026-09-16.
 type Seed = {
@@ -6,6 +6,7 @@ type Seed = {
   categories?: CategoryRecord[];
   budgets?: BudgetRecord[];
   receipts?: ReceiptRecord[];
+  recurringRules?: RecurringRuleRecord[];
 };
 
 let seq = 0;
@@ -78,6 +79,24 @@ export const financeFixtures = {
       exp('큰 금액 지출', 999999999, 'cat_shopping', '2026-07-31', 'credit'),
     ],
     budgets: [{ effectiveMonth: '2026-01', amount: 2000000 }],
+  }),
+  /** 예정·반복 결제. 기준 시각 = 2026-09-29. 도시락(매주 월, 9/28 지난 미기록) · 월세(10/01) · 넷플릭스(10/05) · 자동차 보험(2027.03.14).
+   *  앞선 회차는 거래로 기록되어 있다(recurringRuleId · recurringOccurrence). */
+  'finance-recurring': (): Seed => ({
+    transactions: [
+      exp('도시락 정기 배송', 45000, 'cat_food', '2026-09-07', 'debit', { recurringRuleId: 'rr-lunch', recurringOccurrence: '2026-09-07' }),
+      exp('도시락 정기 배송', 45000, 'cat_food', '2026-09-14', 'debit', { recurringRuleId: 'rr-lunch', recurringOccurrence: '2026-09-14' }),
+      exp('도시락 정기 배송', 45000, 'cat_food', '2026-09-21', 'debit', { recurringRuleId: 'rr-lunch', recurringOccurrence: '2026-09-21' }),
+      exp('월세', 700000, 'cat_housing', '2026-09-01', 'transfer', { recurringRuleId: 'rr-rent', recurringOccurrence: '2026-09-01' }),
+      exp('넷플릭스', 17000, 'cat_subscription', '2026-09-05', 'credit', { recurringRuleId: 'rr-netflix', recurringOccurrence: '2026-09-05' }),
+    ],
+    categories: myCategories(),
+    recurringRules: [
+      { id: 'rr-lunch', title: '도시락 정기 배송', amount: 45000, categoryId: 'cat_food', method: 'debit', freq: 'weekly', startDate: '2026-09-07', createdAt: '2026-09-01T09:00:00' },
+      { id: 'rr-rent', title: '월세', amount: 700000, categoryId: 'cat_housing', method: 'transfer', freq: 'monthly', startDate: '2026-01-01', createdAt: '2026-09-01T09:00:00' },
+      { id: 'rr-netflix', title: '넷플릭스', amount: 17000, categoryId: 'cat_subscription', method: 'credit', freq: 'monthly', startDate: '2026-08-05', createdAt: '2026-09-01T09:00:00' },
+      { id: 'rr-car', title: '자동차 보험', amount: 820000, categoryId: 'cat_etc', method: 'credit', freq: 'yearly', startDate: '2025-03-14', createdAt: '2026-09-01T09:00:00' },
+    ],
   }),
   /** 거래 없음 + 예산만 있음(KPI 0 · 모든 Empty) */
   'finance-empty': (): Seed => ({
