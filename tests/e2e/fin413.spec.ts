@@ -105,6 +105,7 @@ test.describe('@4-1-3 category manager', () => {
     expect(await cats(page)).toHaveLength(1);
     await m.getByRole('button', { name: '닫기' }).click();
     await expect(page.getByTestId('finance-list').locator('select[aria-label="카테고리"]')).toHaveValue('');
+    expect(page.url()).not.toContain('category=');
   });
 
   test('empty state (AC10)', async ({ page }, i) => {

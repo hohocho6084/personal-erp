@@ -90,6 +90,12 @@ export function FinancePage() {
   const budget = budgetForMonth(data?.budgets ?? [], month);
   const empty = emptyKind(result, query);
 
+  // 삭제된 카테고리가 URL 에 남아 있으면 Filter 와 함께 URL 도 전체로 정리한다(BUG-4-1-3-01)
+  const staleCategory = !!data && !!sp.get('category') && !options.some((c) => c.id === sp.get('category'));
+  useEffect(() => {
+    if (staleCategory) update({ category: null });
+  }, [staleCategory, update]);
+
   // ---- 상세 Drawer/Sheet ↔ ?tx= ----
   const txParam = query.tx;
   const exists = !!txParam && !!data?.transactions.some((t) => t.id === txParam);
