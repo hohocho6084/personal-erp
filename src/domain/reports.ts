@@ -79,7 +79,7 @@ export function buildReport(all: TransactionRecord[], today: string, range: Repo
 export function compactAmount(n: number): string {
   const a = Math.abs(Math.trunc(n));
   const trim = (v: number, d: number) => String(Number(v.toFixed(d)));
-  if (a >= 1_000_000) return `${trim(a / 1_000_000, 2)}M`;
+  if (a >= 999_500) return `${trim(a / 1_000_000, 2)}M`;
   if (a >= 1_000) return `${trim(a / 1_000, 0)}k`;
   return String(a);
 }

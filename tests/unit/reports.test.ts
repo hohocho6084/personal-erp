@@ -41,6 +41,9 @@ describe('format', () => {
     expect(compactAmount(520000)).toBe('520k');
     expect(compactAmount(1240000)).toBe('1.24M');
     expect(compactAmount(3500000)).toBe('3.5M');
+    expect(compactAmount(999500)).toBe('1M');
+    expect(compactAmount(999999)).toBe('1M');
+    expect(compactAmount(999499)).toBe('999k');
     expect(compactAmount(52000000)).toBe('52M');
   });
   it('monthLabel 연도 경계', () => {

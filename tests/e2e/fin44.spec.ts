@@ -148,9 +148,11 @@ test.describe('@4-4 reports', () => {
     await expect(page.locator('[data-bar="income"]')).toHaveCount(12);
     await expect(page.locator('[data-bar="expense"]')).toHaveCount(11); // 2025-07 지출 0 = 막대 없음
     const mobile = page.viewportSize()!.width < 768;
+    await expect(page.locator('svg[data-testid="trend-chart"] text').nth(10)).toHaveText('2026.01월');
     if (mobile) {
       const list = page.getByTestId('trend-list');
-      await expect(list.locator('[data-month="2025-07"]')).toContainText('-0');
+      await expect(list.locator('[data-month="2025-07"]')).not.toContainText('-');
+      await expect(list.locator('[data-month="2025-07"]')).toContainText(/0\s*$/);
       await expect(list.locator('[data-month="2026-01"]')).toContainText('2026.01월');
       await expect(list.locator('[data-month="2026-01"]')).toContainText('-52M');
       await expect(list.locator('[data-month="2025-12"]')).toContainText('-520k');

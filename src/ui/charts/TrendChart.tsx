@@ -48,7 +48,7 @@ export function TrendChart({ data }: { data: TrendDatum[] }) {
                 <rect data-bar="expense" x={x + 30} y={PAD_T + plot - he} width={16} height={he} fill="url(#hatch)" stroke="currentColor" strokeWidth="1" />
               )}
               <text x={x + W_PER / 2} y={H - 8} textAnchor="middle" fontSize="10" stroke="none">
-                {d.label.slice(-3)}{d.current ? '*' : ''}
+                {d.label}{d.current ? '*' : ''}
               </text>
             </g>
           );

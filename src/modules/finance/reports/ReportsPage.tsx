@@ -102,8 +102,8 @@ export function ReportsPage() {
               {[...rows].reverse().map((r) => (
                 <li key={r.month} data-month={r.month} className="flex justify-between border-b border-dotted border-border py-1">
                   <span>{r.label}{r.current ? '*' : ''}</span>
-                  <span>+{compactAmount(r.income)}</span>
-                  <span>-{compactAmount(r.expense)}</span>
+                  <span>{r.income > 0 ? '+' : ''}{compactAmount(r.income)}</span>
+                  <span>{r.expense > 0 ? '-' : ''}{compactAmount(r.expense)}</span>
                 </li>
               ))}
             </ul>
