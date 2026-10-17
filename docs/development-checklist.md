@@ -29,7 +29,7 @@
 | DEV-2-3 | Yes | 일정 추가/수정 · 반복 설정 · 상세 · 삭제(범위·Undo) | DONE | feature/DEV-2-3-event-form (merged, deleted) | 0/5 (reset 1회, 이전 5/5) | 0/3 | PASS (check · vitest 44/44 · e2e 전체 131 pass/5 skip · @2-3 + @2-1 43/2skip) | PASS 14/14 | f82bc68 (impl 04614e1) | - |
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | DONE | feature/DEV-4-1-finance-list (merged, deleted) | 1/5 | 1/3 | PASS (check · vitest 70/70 · @4-1 90 pass) | PASS 15/15 (BUG-4-1-01..03 RESOLVED) | 0eecb7e (impl 0583533, fix 8768d1e) | - |
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | DONE | feature/DEV-4-3-txn-form (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 87/87 · e2e 전체 274 pass/8 skip · @4-3 17×3) | PASS 11/11 | a9b1e83 (impl c7a6312) | - |
-| DEV-4-1-3 | Yes | 카테고리 관리 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-4-1-3 | Yes | 카테고리 관리 | RETEST | feature/DEV-4-1-3-category-manager | 0/5 | 1/3 | PASS (check · vitest 91/91 · e2e @4-1-3 17 pass/1 skip · @4-1+@4-3 회귀 158 pass/4 skip) | - | - | - |
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -337,6 +337,11 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 낮음~중간 — 단일 작업 상태 머신(Inline 5단계)과 Filter 연동.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → PASS (typecheck · lint · vitest 91/91 · build) · `npx playwright test --grep "@4-1-3|@4-1 |@4-3"` → 158 pass/4 skip (신규 @4-1-3 17 pass/1 skip: Mobile 은 AC12 Drawer 정리 해당 없음) → tests/e2e/fin413.spec.ts · tests/unit/categories-repo.test.ts
+  - L2 Decision: 4-1 [카테고리 관리] 진입 = guardLeave(Form Unsaved 관문) → ?tx= 제거로 Detail 닫기 → Manager 열기. Reason: AC12 중첩 금지. Evidence: fin413 AC12. Affected: list/FinancePage.tsx
+  - L2 Decision: Detail Drawer 가 [카테고리 관리] 버튼을 가리는 폭(Desktop/Tablet)에서는 Keyboard 활성화로 AC12 를 검증(Pointer 불가, 기존 4-1 레이아웃). Affected: tests/e2e/fin413.spec.ts
+  - L1: 사용 수 = 거래 + 반복 결제(recurringRules) 합산. 테스트 보조 `__myerp.clearCategories()` 추가(Empty 재현). 쓰기 Fault target `categories.write`.
+  - Changed: category-manager/{CategoryManager,managerSession,openCategoryManager} · repositories/categories.ts · list/FinancePage.tsx · testHooks.ts · tests
 
 ### DEV-4-2 — 예산 현황 · 예산 설정
 - Scope: `/finance/budget` View, State A–E, 4-2-1 Sheet(Edit/New), Budget 월 적용 모델(`effectiveMonth`), 연동(4-1 KPI).
