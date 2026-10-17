@@ -7,7 +7,7 @@
 - Stage Status: IN_PROGRESS · dev-lead Stage 7 루프(DEV-G-01부터 Dependency 순서) · 완료 후 Stage 8 Final Regression 자동 진행
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
 - Active Agent: fullstack-dev
-- Active Work Unit: DEV-4-2
+- Active Work Unit: DEV-4-5
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
@@ -58,10 +58,11 @@
 
 - From: dev-lead
 - To: dev-lead (Batch 2 진행 중)
-- Stage / Work Unit: Stage 7 · DEV-4-3 / DEV-4-1-3 DONE (다음 DEV-4-2 → DEV-4-5)
+- Stage / Work Unit: Stage 7 · DEV-4-1-3 / DEV-4-2 DONE (다음 DEV-4-5)
 - Completed IDs: DEV-4-3 (QA 11/11 · a9b1e83) · DEV-4-1-3 (QA 9/9 · BUG-4-1-3-01 Minor RESOLVED · ST 0/5 QA 1/3 · merge 00e1264)
 - Changed Files: src/modules/finance/category-manager/** · repositories/categories.ts · list/FinancePage.tsx · testHooks.ts · tests
 - Validation / Evidence: npm run check PASS(vitest 91/91) · e2e @4-1-3 17 pass/1 skip · 회귀 @4-1 90 pass
 - Open Issues / Blockers: none
 - Preview (DEV-4-3, Human Checkpoint): `npm run dev` -> http://localhost:5173/finance · Journey: [+ 거래 입력] -> 지출/수입 입력(영수증 첨부) -> 저장 -> 목록/KPI 갱신 -> 행 클릭 -> [수정] -> 저장 -> [삭제] -> [되돌리기] · 확인 포인트: 입력/오류 문구, Unsaved 확인, 모바일 Sheet · Known Issue: 없음
-- Next Entry Condition: DEV-4-2
+- Next Entry Condition: DEV-4-5
+- DEV-4-2 DONE: QA 7/7 · BUG-REG-01 Minor RESOLVED · merge 23de861 · vitest 96/96 · Dashboard 예산 KPI 갱신(AC06)은 DEV-1-1 QA에서 재확인
