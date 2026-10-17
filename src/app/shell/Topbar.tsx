@@ -1,6 +1,7 @@
+import { QuickAddButton } from '../../modules/quickadd';
 import { IconButton } from '../../ui/Button';
 
-/** 통합 검색 · 알림 · 빠른 등록 자리. 동작 연결은 DEV-G-02~04. */
+/** 통합 검색 · 알림 자리(동작 연결은 DEV-G-03~04) · 빠른 등록. */
 export function Topbar({ mobile, title }: { mobile: boolean; title: string }) {
   if (mobile) {
     return (
@@ -22,9 +23,7 @@ export function Topbar({ mobile, title }: { mobile: boolean; title: string }) {
         className="min-h-9 flex-1 rounded-control border border-border bg-canvas px-3 text-sm"
       />
       <IconButton label="알림">🔔</IconButton>
-      <button type="button" className="min-h-9 rounded-control bg-ink px-4 text-sm text-canvas hover:bg-ink-hover">
-        + 빠른 등록
-      </button>
+      <QuickAddButton />
     </header>
   );
 }
