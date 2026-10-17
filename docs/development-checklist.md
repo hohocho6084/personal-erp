@@ -32,7 +32,7 @@
 | DEV-4-1-3 | Yes | 카테고리 관리 | DONE | feature/DEV-4-1-3-category-manager (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 91/91 · e2e @4-1-3 17 pass/1 skip · @4-1+@4-3 회귀 pass) | PASS 9/9 (BUG-4-1-3-01 RESOLVED) | 00e1264 (impl 1b9ed90, fix 1910fff) | - |
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | DONE | feature/DEV-4-2-budget (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 96/96 · e2e @4-2 · @G-01 · @4-1+@4-3 회귀 pass) | PASS 7/7 (BUG-REG-01 RESOLVED) | 23de861 (impl c08bb4c, fix 02d9eea) | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | DONE | feature/DEV-4-5-recurring (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | PASS 9/9 | d6496b9 (impl 99a8a8f) | - |
-| DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | QA | feature/DEV-4-4-reports | 0/5 | 0/3 | PASS (check · vitest 116/116 · e2e @4-4 24 pass) | - | - | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -432,6 +432,10 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 낮음 — 월 경계, 빗금 패턴 접근성.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → PASS (typecheck·lint·vitest 116/116·build) · `npx playwright test --grep "@4-4"` → 24 pass (3 Viewport) · Ref: tests/e2e/fin44.spec.ts · tests/unit/reports.test.ts
+  - L2 Decision: "월별 데이터 2개월 이상" = 거래가 있는 달 2개 이상(1개월 → State A, 0건 → State B). 기간 끝 = 이번 달 말일(4-1 Range to). 월 라벨 = "MM월", 기간 첫 달/1월만 "YYYY.MM월"로 연도 경계 표시. Reason: FIN3 R4 State A/B, R5 연도 걸침. Affected: domain/reports.ts · reports/ReportsPage.tsx
+  - L1: 차트 = 자체 SVG(ui/charts/TrendChart, TD-D13) · View/기간 = URL query(view=category, range=12) · Fixture 추가 `finance-reports`(기준 2026-09-16) · `finance-reports-12`(기준 2026-02-10) · `finance-reports-income-only`
+  - Changed: domain/reports · ui/charts/TrendChart · modules/finance/reports/ReportsPage · router · testFinanceFixtures · tests
 
 ### DEV-6-1 — 메모 · 할 일 목록 · 시트
 - Scope: `/memo` Page(한 줄 입력 · 기간/상태 Filter · 정렬 · 카드 · 완료 영역 · State A–H), 6-2 Sheet(New/Detail/Edit/삭제/Dirty/저장 상태, 연결 Action 제외), Return Context, 오늘 할 일 선택자. 연결(일정/지출) 기능은 DEV-6-2.

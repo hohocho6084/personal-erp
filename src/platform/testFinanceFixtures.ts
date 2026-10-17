@@ -103,6 +103,36 @@ export const financeFixtures = {
     transactions: [],
     budgets: [{ effectiveMonth: '2026-09', amount: 2000000 }],
   }),
+  /** 리포트(기준 2026-09-16): 2026-04~09 월별 수입/지출 = FIN3 R5 예시. 지출은 식비 60% · 주거 40% 로 나눈다. 9월 지출 1,240,000 */
+  'finance-reports': (): Seed => {
+    const income = [3200000, 3200000, 3500000, 3200000, 3400000, 3500000];
+    const expense = [1900000, 2100000, 1700000, 2300000, 2000000, 1240000];
+    const rows: TransactionRecord[] = [];
+    income.forEach((v, i) => {
+      const m = pad(4 + i);
+      rows.push(inc(`${m}월 월급`, v, 'cat_salary', `2026-${m}-05`, 'transfer'));
+      rows.push(exp(`${m}월 식비`, Math.round(expense[i] * 0.6), 'cat_food', `2026-${m}-10`, 'credit'));
+      rows.push(exp(`${m}월 주거`, expense[i] - Math.round(expense[i] * 0.6), 'cat_housing', `2026-${m}-12`, 'transfer'));
+    });
+    return { transactions: rows, categories: myCategories(), budgets: [] };
+  },
+  /** 리포트 12개월 · 연도 걸침(기준 2026-02-10): 2025-03~2026-02. 2025-07 = 수입만(지출 0) · 2026-01 큰 값 */
+  'finance-reports-12': (): Seed => {
+    const rows: TransactionRecord[] = [];
+    for (let i = 0; i < 12; i++) {
+      const y = i < 10 ? 2025 : 2026;
+      const mo = i < 10 ? i + 3 : i - 9;
+      const m = `${y}-${pad(mo)}`;
+      rows.push(inc('월급', 3000000, 'cat_salary', `${m}-05`, 'transfer'));
+      if (m !== '2025-07') rows.push(exp('지출', m === '2026-01' ? 52000000 : 520000, 'cat_food', `${m}-10`, 'credit'));
+    }
+    return { transactions: rows, categories: myCategories(), budgets: [] };
+  },
+  /** 리포트 State D(기준 2026-09-16): 수입만 2건(2개월) · 지출 0 */
+  'finance-reports-income-only': (): Seed => ({
+    transactions: [inc('8월 부수입', 100000, 'cat_side', '2026-08-31', 'transfer'), inc('9월 월급', 3200000, 'cat_salary', '2026-09-15', 'transfer')],
+    budgets: [],
+  }),
   /** 대량: 2026-08-01~09-30 에 220건(수입 약 1/9) + 9/16 에 12건 + 긴 제목 + 내 카테고리 사용 */
   'finance-dense': (): Seed => {
     const cats = ['cat_food', 'cat_transport', 'cat_shopping', 'cat_living', 'cat_housing', 'cat_subscription', 'cat_health', 'cat_leisure', 'cat_my_date', 'cat_my_pet'];
