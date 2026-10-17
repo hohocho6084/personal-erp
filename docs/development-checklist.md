@@ -30,7 +30,7 @@
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | DONE | feature/DEV-4-1-finance-list (merged, deleted) | 1/5 | 1/3 | PASS (check · vitest 70/70 · @4-1 90 pass) | PASS 15/15 (BUG-4-1-01..03 RESOLVED) | 0eecb7e (impl 0583533, fix 8768d1e) | - |
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | DONE | feature/DEV-4-3-txn-form (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 87/87 · e2e 전체 274 pass/8 skip · @4-3 17×3) | PASS 11/11 | a9b1e83 (impl c7a6312) | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | DONE | feature/DEV-4-1-3-category-manager (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 91/91 · e2e @4-1-3 17 pass/1 skip · @4-1+@4-3 회귀 pass) | PASS 9/9 (BUG-4-1-3-01 RESOLVED) | 00e1264 (impl 1b9ed90, fix 1910fff) | - |
-| DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | QA | feature/DEV-4-2-budget | 0/5 | 0/3 | PASS (check · vitest 95/95 · @4-2 22 pass/2 skip · @G-01 회귀 pass) | - | - | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -350,16 +350,16 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Dependencies: DEV-4-1
 - Files/Modules: `src/modules/finance/budget/**` · `budgets` Repository · `src/domain/budget.ts`
 - Acceptance Criteria:
-  - [ ] AC01 [Happy] Given `/finance/budget` When 본다 Then "‹ 가계부", 타이틀 "예산", 서브 "이번 달 전체 예산 사용 현황", [예산 수정], 기준 월 "YYYY년 M월 · 월 전체 예산 1개 · 당월 기준", 이번 달 예산 · 이번 달 지출 · 남은 예산 · 사용률 Bar("n% 사용"), 안내 "설정한 예산은 다음 달에도 그대로 적용됩니다. 카테고리별 예산은 없습니다."가 있다. (Src: FIN3 B1–B5)
-  - [ ] AC02 [Boundary] Given 예산 2,000,000 When 지출 62% / 92% / 100% / 110% Then 4-1 KPI와 같은 값·State: Warning은 "92% 사용"+"⚠ 예산 경고", 100%는 남은 예산 ₩0 + "100% 사용"+"⚠ 예산 모두 사용"("예산 초과 ₩0" 아님), 110%는 라벨 "예산 초과" 값 "₩200,000 초과" + "110% 사용"+"⚠ 예산 초과", Bar는 100%에서 멈춘다. (Src: FIN3 State B C D · F2)
-  - [ ] AC03 [Empty] Given 예산 미설정 When 본다 Then "예산이 설정되지 않았습니다." / "월 예산을 설정하면 이번 달 지출과 남은 예산을 확인할 수 있습니다." + [예산 설정]이 보이고 Page 구조는 유지된다. (Src: FIN3 State A)
-  - [ ] AC04 [Happy] Given [예산 수정]/[예산 설정] When 누른다 Then 4-2-1이 ≥768 오른쪽 Sheet / ≤767 하단 Sheet로 열리고 타이틀 "예산 수정"(현재 금액 Prefill) / "예산 설정"(빈 값), 입력 ₩ 숫자·천 단위 자동, 안내 "설정한 예산은 다음 달에도 그대로 적용됩니다."가 있다. (Src: FIN3 BS1–BS3)
-  - [ ] AC05 [Error] Given 금액이 비었거나 0 When 본다 Then "⚠ 0보다 큰 금액을 입력하세요."가 Field 아래 표시되고 [저장]은 비활성이다. (Src: FIN3 State B)
-  - [ ] AC06 [Happy] Given 유효 금액 When [저장]한다 Then 4-2로 복귀하고 Summary, 4-1 예산 KPI(그리고 대시보드 KPI)가 갱신된다. ✕/ESC/[취소]는 저장 없이 호출 Context로 복귀한다. 삭제 Action은 없다. (Src: FIN3 BS4)
-  - [ ] AC07 [Boundary] Given 9월에 예산을 수정 When 지난달(8월) 값과 다음 달(10월) 값을 계산한다 Then 수정은 현재 월부터 적용되어 8월 값은 이전 값이 유지(소급 없음)되고 10월은 수정된 값을 이어받는다(`effectiveMonth` 모델 Unit Test, Clock 이동 Test). (Src: FIN3 B5 · BS3 수정 시)
-  - [ ] AC08 [Loading] Given 조회 지연 When 본다 Then Header·기준 월은 유지되고 Summary 영역만 Skeleton이다. (Src: FIN3 State E)
-  - [ ] AC09 [Resp] Given Mobile When 본다 Then 남은 예산이 가장 크게, 예산/지출 2칸으로 세로 재구성되고 [예산 수정]은 Header 우측, Sheet는 Bottom이다. (Src: FIN3 Mobile M1)
-  - [ ] AC10 [Persist] Given 예산 설정 When 새로고침/월 변경(Clock) Then 값이 유지되고 카테고리별 예산·주간/연간·이월 UI는 존재하지 않는다. (Src: FIN3 B5 없음)
+  - [x] AC01 [Happy] Given `/finance/budget` When 본다 Then "‹ 가계부", 타이틀 "예산", 서브 "이번 달 전체 예산 사용 현황", [예산 수정], 기준 월 "YYYY년 M월 · 월 전체 예산 1개 · 당월 기준", 이번 달 예산 · 이번 달 지출 · 남은 예산 · 사용률 Bar("n% 사용"), 안내 "설정한 예산은 다음 달에도 그대로 적용됩니다. 카테고리별 예산은 없습니다."가 있다. (Src: FIN3 B1–B5)
+  - [x] AC02 [Boundary] Given 예산 2,000,000 When 지출 62% / 92% / 100% / 110% Then 4-1 KPI와 같은 값·State: Warning은 "92% 사용"+"⚠ 예산 경고", 100%는 남은 예산 ₩0 + "100% 사용"+"⚠ 예산 모두 사용"("예산 초과 ₩0" 아님), 110%는 라벨 "예산 초과" 값 "₩200,000 초과" + "110% 사용"+"⚠ 예산 초과", Bar는 100%에서 멈춘다. (Src: FIN3 State B C D · F2)
+  - [x] AC03 [Empty] Given 예산 미설정 When 본다 Then "예산이 설정되지 않았습니다." / "월 예산을 설정하면 이번 달 지출과 남은 예산을 확인할 수 있습니다." + [예산 설정]이 보이고 Page 구조는 유지된다. (Src: FIN3 State A)
+  - [x] AC04 [Happy] Given [예산 수정]/[예산 설정] When 누른다 Then 4-2-1이 ≥768 오른쪽 Sheet / ≤767 하단 Sheet로 열리고 타이틀 "예산 수정"(현재 금액 Prefill) / "예산 설정"(빈 값), 입력 ₩ 숫자·천 단위 자동, 안내 "설정한 예산은 다음 달에도 그대로 적용됩니다."가 있다. (Src: FIN3 BS1–BS3)
+  - [x] AC05 [Error] Given 금액이 비었거나 0 When 본다 Then "⚠ 0보다 큰 금액을 입력하세요."가 Field 아래 표시되고 [저장]은 비활성이다. (Src: FIN3 State B)
+  - [x] AC06 [Happy] Given 유효 금액 When [저장]한다 Then 4-2로 복귀하고 Summary, 4-1 예산 KPI(그리고 대시보드 KPI)가 갱신된다. ✕/ESC/[취소]는 저장 없이 호출 Context로 복귀한다. 삭제 Action은 없다. (Src: FIN3 BS4)
+  - [x] AC07 [Boundary] Given 9월에 예산을 수정 When 지난달(8월) 값과 다음 달(10월) 값을 계산한다 Then 수정은 현재 월부터 적용되어 8월 값은 이전 값이 유지(소급 없음)되고 10월은 수정된 값을 이어받는다(`effectiveMonth` 모델 Unit Test, Clock 이동 Test). (Src: FIN3 B5 · BS3 수정 시)
+  - [x] AC08 [Loading] Given 조회 지연 When 본다 Then Header·기준 월은 유지되고 Summary 영역만 Skeleton이다. (Src: FIN3 State E)
+  - [x] AC09 [Resp] Given Mobile When 본다 Then 남은 예산이 가장 크게, 예산/지출 2칸으로 세로 재구성되고 [예산 수정]은 Header 우측, Sheet는 Bottom이다. (Src: FIN3 Mobile M1)
+  - [x] AC10 [Persist] Given 예산 설정 When 새로고침/월 변경(Clock) Then 값이 유지되고 카테고리별 예산·주간/연간·이월 UI는 존재하지 않는다. (Src: FIN3 B5 없음)
 - Self Test: `npm run test -- budget` · `npm run test:e2e -- --grep "@4-2"`
 - Validation Commands: `npm run typecheck` · `npm run lint` · `npm run test` · `npm run build`
 - QA Handoff 조건: AC01–AC10 구현 · Command PASS.
@@ -367,6 +367,11 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 낮음 — 월 경계 적용 규칙.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → PASS (typecheck · lint · vitest 95/95 · build) · `npx playwright test --grep "@4-2|@G-01"` → 55 pass/2 skip (신규 @4-2 22 pass/2 skip: Mobile 전용 AC09 는 Desktop/Tablet skip) · `--grep "@4-1 |@4-3|@G-01"` 165 pass/3 skip → tests/e2e/fin42.spec.ts · tests/unit/budgets-repo.test.ts · impl c08bb4c
+  - L2 Decision: Sheet = Overlay kind 'drawer'(≥768 오른쪽 / ≤767 하단). Reason: 4-3 과 동일한 Presentation. Affected: budget/openBudgetSheet.tsx
+  - L2 Decision: 0 · 빈 값 오류는 입력을 건드린 뒤에만 표시(State A 신규 빈 값은 오류 없이 [저장] 비활성). Reason: FIN3 BS State A/B 구분. Affected: budget/BudgetSheet.tsx
+  - L1: `budgetsRepo.setFrom(month, amount)` = `effectiveMonth` put(소급 없음). 쓰기 Fault target `budgets.write`. g01.spec 의 /finance/budget Placeholder 기대를 BudgetPage 로 갱신. 4-2 데이터는 useFinanceData(4-1 과 동일 Snapshot) 재사용.
+  - Changed: modules/finance/budget/{BudgetPage,BudgetSheet,openBudgetSheet} · repositories/budgets.ts · app/router.tsx · tests
 
 ### DEV-4-5 — 예정 · 반복 결제
 - Scope: `/finance/recurring` Page, 4-5-1 Sheet(신규/수정/삭제 확인 Modal 중첩), 다음 예정일 계산(말일 처리), 지난 결제 미기록, `[지출로 기록]` → 4-3 Prefill, 거래 상세 "반복 결제에서 생성됨", `getUpcomingPayments()` 선택자(알림/Dashboard 소비).
