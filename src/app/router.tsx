@@ -3,6 +3,7 @@ import { AppShell } from './shell/AppShell';
 import { DayView } from '../modules/calendar/DayView';
 import { FinancePage } from '../modules/finance/list/FinancePage';
 import { BudgetPage } from '../modules/finance/budget/BudgetPage';
+import { ReportsPage } from '../modules/finance/reports/ReportsPage';
 import { RecurringPage } from '../modules/finance/recurring/RecurringPage';
 import { MonthView } from '../modules/calendar/MonthView';
 import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
@@ -29,7 +30,7 @@ export const routes: RouteObject[] = [
           { index: true, element: <FinancePage />, handle: { title: '가계부' } },
           { path: 'budget', element: <BudgetPage />, handle: { title: '예산 현황' } },
           { path: 'recurring', element: <RecurringPage />, handle: { title: '예정 결제' } },
-          { path: 'reports', ...page('리포트', '4-4') },
+          { path: 'reports', element: <ReportsPage />, handle: { title: '리포트' } },
         ],
       },
       {
