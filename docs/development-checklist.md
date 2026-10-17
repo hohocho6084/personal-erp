@@ -35,7 +35,7 @@
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | DONE | feature/DEV-4-4-reports (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 116/116 · e2e @4-4 24 pass) | PASS 9/9 (BUG-4-4-01..03 RESOLVED) | 8de511f (impl b9623ff, fix 0aac9d4) | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | DONE | feature/DEV-6-1-memo (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 127/127 · e2e @6-1 65 pass/1 skip · @G-01 nav pass) | PASS 14/14 (BUG-6-1-01..03 RESOLVED) | f509dff (impl 6ddd2d4, fix 311e26e) | - |
 | DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | DONE | feature/DEV-6-2-memo-links (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 133/133 · e2e @6-2 42 pass · 회귀 240 pass) | PASS 9/9 (BUG-6-2-01 RESOLVED) | dfc530b (impl 3377ead, fix a1ca1b7) | - |
-| DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | QA | feature/DEV-3-1-mail | 0/5 | 0/3 | PASS (check · vitest 146/146 · e2e @3-1 28 pass/2 skip · @G-01 30 pass · dist grep 0) | - | impl c1b5cf9 | - |
 | DEV-5-1 | Yes | 설정 › 연동 · 해제 확인 · Sidebar 연동 박스 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-2 | Yes | 설정 › 일반(주 시작일) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-G-02 | Yes | 빠른 등록(Dropdown/Sheet · 단축키 · 최근 입력) | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -544,6 +544,12 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 중간 — "연동 없는 연동 UI" 경계 유지(Mock이 운영에 새지 않게). 7일 경계/시간 표기.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → PASS (typecheck·lint·vitest 146/146·build) · `npx playwright test --grep "@3-1"` → 28 pass/2 skip(Mobile 전용 1 × Desktop/Tablet) · `@G-01` 30 pass · `grep -rE "googleapis|oauth2|historyId" dist` → 0건, dist에 Mock/Test Hook chunk 없음 · Ref: tests/e2e/mail31.spec.ts · tests/unit/mailVisibility.test.ts · tests/unit/mail-provider.test.ts
+  - QA Handoff: Mock 제어 = `__myerp.mail.setState({connection:'disconnected'|'connected'|'syncing'|'error', fixture:'mail-basic'|'mail-empty'|'mail-unread-only'|'mail-read-only', listError, bodyError, delayMs})` · `__myerp.mail.reset()`(NullProvider 복귀) · 기준 시각 `setNow('2026-09-30T12:00')` · 기본(Hook 없음) = NullProvider(AC06) · Mock 상태는 localStorage `myerp.dev.mailMock.v1`로 새로고침 유지
+  - 공개 API: `getMailProvider()/setMailProvider()/subscribeMailChanges()/initMailProvider()`(integrations/mail) · `visibleMails/formatListTime/formatDetailTime/parseMailFilter`(domain/mailVisibility) · `openMailDetail(mail, returnTo)`(modules/mail) · `useMailState()/useMailList()`
+  - L2 Decision: 읽음 7일 경계 = 수신 날짜(로컬) >= 오늘-7일 → 정확히 7일 전 표시, 8일 전 제외. Reason: Wireframe에 경계 포함 여부 명시 없음, AC02/AC15가 경계 일치만 요구 · 사용자 데이터를 덜 숨기는 쪽. Affected: domain/mailVisibility
+  - L1: 3-2 Overlay는 `tall`(Mobile Full-height Sheet) · 상세 진입 시 목록 요약으로 Header/메타를 즉시 표시하고 본문·발신자 주소만 Skeleton · 전체 Filter에서만 "N건 · 안 읽음 n", 그 외 "N건" · 동기화 중(connection=syncing)은 목록 Loading, 연동 오류는 목록 Error
+  - 기존 e2e 보정: tests/e2e/g01.spec.ts `/mail`은 더 이상 Placeholder가 아님
 
 ### DEV-5-1 — 설정 › 연동 · 해제 확인 · Sidebar 연동 박스
 - Scope: `/settings/integrations` Page(Gmail Card 4 State, Google Calendar Phase 2 Card), 5-1-1 해제 확인 Modal/Sheet, Sidebar 연동 박스 State 반영, Provider 구독 연동.
