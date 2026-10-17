@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import './ui/tokens.css';
 import { router } from './app/router';
+import { initMailProvider } from './integrations/mail';
 import { installStorageSync } from './platform/storage/localStore';
 
 async function start() {
@@ -11,6 +12,7 @@ async function start() {
     const { installTestHooks } = await import('./platform/testHooks');
     installTestHooks();
   }
+  await initMailProvider();
   installStorageSync();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

@@ -5,6 +5,7 @@ import { FinancePage } from '../modules/finance/list/FinancePage';
 import { BudgetPage } from '../modules/finance/budget/BudgetPage';
 import { ReportsPage } from '../modules/finance/reports/ReportsPage';
 import { RecurringPage } from '../modules/finance/recurring/RecurringPage';
+import { MailPage } from '../modules/mail/MailPage';
 import { MemoPage } from '../modules/memo/MemoPage';
 import { MonthView } from '../modules/calendar/MonthView';
 import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
@@ -23,7 +24,7 @@ export const routes: RouteObject[] = [
       { path: 'search', ...page('통합 검색', '1-1-4') },
       { path: 'calendar', element: <MonthView />, handle: { title: '캘린더' } },
       { path: 'calendar/day/:date', element: <DayView />, handle: { title: '캘린더 일 뷰' } },
-      { path: 'mail', ...page('메일', '3-1') },
+      { path: 'mail', element: <MailPage />, handle: { title: '메일' } },
       {
         path: 'finance',
         element: <FinanceLayout />,
