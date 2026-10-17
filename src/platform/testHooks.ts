@@ -9,6 +9,10 @@ import { db, TABLE_NAMES, type TableName } from './storage/db';
 import { fault } from './storage/faultInjection';
 import { clearLocalStore, useSettings } from './storage/localStore';
 import { repos } from './storage/repositories';
+import { getMailProvider, setMailProvider } from '../integrations/mail';
+import { NullProvider } from '../integrations/mail/NullProvider';
+import { MockProvider, MOCK_STORAGE_KEY, type MockState } from '../integrations/mail/MockProvider';
+import { mailFixtures } from '../integrations/mail/mailFixtures';
 import { todayStr } from '../domain/dates';
 import { calendarFixtures, type CalendarFixtureName } from './testFixtures';
 import { financeFixtures, type FinanceFixtureName } from './testFinanceFixtures';
@@ -40,6 +44,7 @@ export const testHooks = {
     fault.clear();
     await Promise.all(TABLE_NAMES.map((n) => db.table(n).clear()));
     clearLocalStore();
+    setMailProvider(new NullProvider());
   },
   fault,
   // QA 보조: 기능 화면이 없는 Unit에서 Overlay/Toast Primitive를 재현한다.
@@ -69,6 +74,23 @@ export const testHooks = {
   settings: {
     get: () => useSettings.getState().weekStart,
     setWeekStart: (v: 'mon' | 'sun') => useSettings.getState().setWeekStart(v),
+  },
+  /** Mail Mock 제어(TD-D10). 처음 호출하면 MockProvider 가 활성화된다. 상태는 새로고침 후에도 유지(localStorage dev key). */
+  mail: {
+    fixtureNames: Object.keys(mailFixtures),
+    setState(patch: Partial<MockState>): void {
+      let p = getMailProvider();
+      if (!(p instanceof MockProvider)) {
+        p = new MockProvider();
+        setMailProvider(p);
+      }
+      (p as MockProvider).setState(patch);
+    },
+    /** Null Provider(운영 기본)로 되돌린다 */
+    reset(): void {
+      localStorage.removeItem(MOCK_STORAGE_KEY);
+      setMailProvider(new NullProvider());
+    },
   },
   tables: [...TABLE_NAMES] as string[],
   async dump(table: TableName): Promise<unknown[]> {
