@@ -4,6 +4,15 @@ import { formatSigned, formatWon } from '../../src/domain/money';
 
 const B = 2_000_000;
 
+describe('budgetView 부동소수점 (BUG-REG-01)', () => {
+  it('1,000원 단위 전 구간에서 사용률 = 정수 내림', () => {
+    for (let spent = 0; spent <= 2_400_000; spent += 1000) {
+      const v = budgetView(spent, B);
+      if (v.kind === 'set') expect(v.pct).toBe(Math.floor(spent / 20000));
+    }
+  });
+});
+
 describe('budgetView 경계값 (AC03)', () => {
   const cases: [number, string, number][] = [
     [1_000_000, 'normal', 50],

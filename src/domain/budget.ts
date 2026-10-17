@@ -35,7 +35,7 @@ export function budgetView(spent: number, budget: number | null): BudgetView {
     kind: 'set',
     budget,
     state,
-    pct: Math.floor(ratio * 100),
+    pct: Math.floor((spent * 100) / budget),
     remaining: Math.max(0, budget - spent),
     over: Math.max(0, spent - budget),
     barPct: Math.min(100, ratio * 100),
