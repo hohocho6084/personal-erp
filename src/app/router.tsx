@@ -9,6 +9,7 @@ import { MailPage } from '../modules/mail/MailPage';
 import { IntegrationsPage } from '../modules/settings/integrations/IntegrationsPage';
 import { MemoPage } from '../modules/memo/MemoPage';
 import { MonthView } from '../modules/calendar/MonthView';
+import { GeneralPage } from '../modules/settings/general/GeneralPage';
 import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
 
 // Screen ID ↔ Route (TD §4). 구현 전 Unit은 RoutePlaceholder.
@@ -42,7 +43,7 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <Navigate to="/settings/integrations" replace /> },
           { path: 'integrations', element: <IntegrationsPage />, handle: { title: '설정 · 연동' } },
-          { path: 'general', ...page('설정 · 일반', '5-2') },
+          { path: 'general', element: <GeneralPage />, handle: { title: '설정 · 일반' } },
           { path: 'data', ...page('설정 · 데이터 관리', '5-3') },
         ],
       },
