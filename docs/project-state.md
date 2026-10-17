@@ -6,8 +6,8 @@
 - Current Stage: 7 Implementation
 - Stage Status: IN_PROGRESS · dev-lead Stage 7 루프(DEV-G-01부터 Dependency 순서) · 완료 후 Stage 8 Final Regression 자동 진행
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
-- Active Agent: fullstack-dev
-- Active Work Unit: DEV-3-1
+- Active Agent: -
+- Active Work Unit: -
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
@@ -58,10 +58,10 @@
 
 - From: dev-lead
 - To: CEO
-- Stage / Work Unit: Stage 7 Batch 2 완료 · DEV-4-3 / 4-1-3 / 4-2 / 4-5 DONE (다음 DEV-4-4)
-- Completed IDs: DEV-4-1-3 (QA 9/9 · BUG-4-1-3-01 RESOLVED · merge 00e1264) · DEV-4-2 (QA 7/7 · BUG-REG-01 RESOLVED · merge 23de861) · DEV-4-5 (QA 9/9 · 0 issue · merge d6496b9)
-- Changed Files: finance/{category-manager,budget,recurring}/** · domain/{budget,recurringPayments}.ts · repositories/{categories,budgets,recurringRules}.ts · forms/openTransactionForm(recurring 옵션) · detail/TransactionDetail · tests
-- Validation / Evidence: npm run check PASS(vitest 111/111) · e2e @4-5 34 pass/2 skip · 회귀 @4-1/@4-3/@4-2/@4-1-3/@G-01 pass
-- Open Issues / Blockers: none. DEV-1-1 QA에서 Dashboard 예산 KPI 갱신(DEV-4-2 AC06) 재확인 · 알림/Dashboard는 getUpcomingPayments(today?) + openTransactionForm({recurring:{ruleId,occurrence}}) 사용
-- Preview (DEV-4-3, Human Checkpoint): `npm run dev` -> http://localhost:5173/finance · Journey: [+ 거래 입력] -> 지출/수입 입력(영수증 첨부) -> 저장 -> 목록/KPI 갱신 -> 행 클릭 -> [수정] -> 저장 -> [삭제] -> [되돌리기] · Known Issue: 없음
-- Next Entry Condition: DEV-4-4
+- Stage / Work Unit: Stage 7 Batch 3 완료 · DEV-4-4 / 6-1 / 6-2 / 3-1 DONE (12/22) · 다음 DEV-5-1
+- Completed IDs: DEV-4-4 (QA 9/9 · BUG-4-4-01~03 RESOLVED · merge 8de511f) · DEV-6-1 (QA 14/14 · BUG-6-1-01~03 RESOLVED · merge f509dff) · DEV-6-2 (QA 9/9 · BUG-6-2-01 RESOLVED · merge dfc530b) · DEV-3-1 (QA 12/12 · 0 issue · merge 70d2e52)
+- Changed Files: finance/reports · ui/charts/TrendChart · domain/{reports,memoRules,memoLinks,mailVisibility} · modules/{memo,mail}/** · integrations/mail/{Null,Mock}Provider · memo 연결(Calendar EventDetail/Form, Finance TransactionDetail, transactionsRepo.remove) · tests
+- Validation / Evidence: npm run check PASS(vitest 146/146) · e2e @4-4 24 / @6-1 65 / @6-2 42 / @3-1 28 pass · 회귀 240 pass(6-2 시점) · 미해결 Issue 0
+- Open Issues / Blockers: none. 공유 API: openMemoSheet · countDueTodayOpenTasks · getMailProvider/useMailState/__myerp.mail.setState · TrendChart. Product 문서 오타(Memo/Calendar 샘플 "9/18 (목)" 실제 금요일) = CEO 판단 필요(구현은 날짜로 요일 계산)
+- Preview: 이번 Batch 없음 (Human Checkpoint Unit 없음 · 직전 Preview = DEV-4-3 /finance)
+- Next Entry Condition: DEV-5-1
