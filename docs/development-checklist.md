@@ -30,7 +30,7 @@
 | DEV-4-1 | Yes | 거래 목록 · KPI · 카테고리 요약 · 필터 · 상세 Drawer/Sheet · 영수증 미리보기 · 삭제/Undo | DONE | feature/DEV-4-1-finance-list (merged, deleted) | 1/5 | 1/3 | PASS (check · vitest 70/70 · @4-1 90 pass) | PASS 15/15 (BUG-4-1-01..03 RESOLVED) | 0eecb7e (impl 0583533, fix 8768d1e) | - |
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | DONE | feature/DEV-4-3-txn-form (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 87/87 · e2e 전체 274 pass/8 skip · @4-3 17×3) | PASS 11/11 | a9b1e83 (impl c7a6312) | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | DONE | feature/DEV-4-1-3-category-manager (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 91/91 · e2e @4-1-3 17 pass/1 skip · @4-1+@4-3 회귀 pass) | PASS 9/9 (BUG-4-1-3-01 RESOLVED) | 00e1264 (impl 1b9ed90, fix 1910fff) | - |
-| DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | QA | feature/DEV-4-2-budget | 0/5 | 0/3 | PASS (check · vitest 95/95 · @4-2 22 pass/2 skip · @G-01 회귀 pass) | - | - | - |
+| DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | RETEST | feature/DEV-4-2-budget | 0/5 | 1/3 | PASS (check · vitest 96/96 · @4-2 22 pass/2 skip · @G-01 회귀 pass) | - | - | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -371,6 +371,7 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
   - L2 Decision: Sheet = Overlay kind 'drawer'(≥768 오른쪽 / ≤767 하단). Reason: 4-3 과 동일한 Presentation. Affected: budget/openBudgetSheet.tsx
   - L2 Decision: 0 · 빈 값 오류는 입력을 건드린 뒤에만 표시(State A 신규 빈 값은 오류 없이 [저장] 비활성). Reason: FIN3 BS State A/B 구분. Affected: budget/BudgetSheet.tsx
   - L1: `budgetsRepo.setFrom(month, amount)` = `effectiveMonth` put(소급 없음). 쓰기 Fault target `budgets.write`. g01.spec 의 /finance/budget Placeholder 기대를 BudgetPage 로 갱신. 4-2 데이터는 useFinanceData(4-1 과 동일 Snapshot) 재사용.
+  - QA FAIL BUG-REG-01 (Minor, 사용률 28% vs 29%) → fix 02d9eea: domain/budget.ts 정수 연산 `floor(spent*100/budget)` + vitest 1,000원 단위 전수. check PASS vitest 96/96.
   - Changed: modules/finance/budget/{BudgetPage,BudgetSheet,openBudgetSheet} · repositories/budgets.ts · app/router.tsx · tests
 
 ### DEV-4-5 — 예정 · 반복 결제
