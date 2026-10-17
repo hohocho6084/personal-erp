@@ -85,6 +85,7 @@ test.describe('@G-01 navigation', () => {
       // 캘린더(2-1 / 2-2)는 DEV-2-1에서 구현되어 placeholder 가 아니다.
       if (r.startsWith('/calendar')) await expect(page.getByRole('region', { name: /월 뷰|일 뷰/ })).toBeVisible();
       else if (r === '/finance') await expect(page.getByTestId('finance-list')).toBeVisible(); // 4-1 은 DEV-4-1 에서 구현
+      else if (r === '/finance/budget') await expect(page.getByTestId('budget-page')).toBeVisible(); // 4-2 는 DEV-4-2 에서 구현
       else await expect(page.getByTestId('route-placeholder')).toBeVisible();
     }
     await page.goto('/calendar/day/2026-09-01');
@@ -244,7 +245,7 @@ test.describe('@G-01 a11y', () => {
     await expect(page.locator('header')).toHaveCount(1);
     await expect(page.locator('nav').first()).toBeVisible();
     await expect(page.locator('main')).toHaveCount(1);
-    for (const r of ['/', '/finance/budget', '/settings/general']) {
+    for (const r of ['/', '/finance/recurring', '/settings/general']) {
       await page.goto(r);
       await expect(page.getByTestId('route-placeholder')).toBeVisible();
       const res = await new AxeBuilder({ page }).analyze();
