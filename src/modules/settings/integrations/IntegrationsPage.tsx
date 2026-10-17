@@ -35,6 +35,9 @@ function GmailCard({ mobile }: { mobile: boolean }) {
           <span aria-hidden="true">{chip.icon}</span> {chip.text}
         </span>
       </div>
+      {connection === 'connected' && provider.getAccountLabel?.() && (
+        <p data-testid="gmail-account" className="mt-3 text-sm">{provider.getAccountLabel()}</p>
+      )}
       <p data-testid="gmail-desc" className="mt-3 text-sm">{DESC[connection]}</p>
       <div className={`mt-4 flex gap-2 ${mobile ? 'flex-col' : ''}`}>
         {connection === 'disconnected' && (

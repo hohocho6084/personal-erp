@@ -48,6 +48,7 @@ test.describe('@5-1 integrations', () => {
     await expect(card(page).getByRole('button')).toHaveText(['연결']);
     await setMail(page, { connection: 'connected' });
     await expect(page.getByTestId('gmail-status')).toHaveText('● Gmail · 연결됨');
+    await expect(page.getByTestId('gmail-account')).toHaveText('sample@gmail.com');
     await expect(card(page).getByRole('link', { name: '메일 보기 →' })).toHaveAttribute('href', '/mail');
     await expect(card(page).getByRole('button', { name: '연결 해제' })).toBeEnabled();
     await expect(card(page).getByRole('button', { name: '연결' , exact: true })).toHaveCount(0);
