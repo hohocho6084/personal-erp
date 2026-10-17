@@ -123,6 +123,9 @@ export interface MemoFormValues {
   isTask: boolean;
   /** 'YYYY.MM.DD' 또는 '' */
   dueDate: string;
+  /** 종류당 최대 1. 6-2 Edit 에서 바꾸고 [저장] 시 확정된다 */
+  linkedEventId?: string;
+  linkedTransactionId?: string;
 }
 
 export function initialMemoValues(existing?: MemoRecord, body = ''): MemoFormValues {
@@ -132,6 +135,8 @@ export function initialMemoValues(existing?: MemoRecord, body = ''): MemoFormVal
     description: existing.description ?? '',
     isTask: existing.isTask,
     dueDate: existing.isTask && existing.dueDate ? dotted(existing.dueDate) : '',
+    linkedEventId: existing.linkedEventId,
+    linkedTransactionId: existing.linkedTransactionId,
   };
 }
 
@@ -161,7 +166,10 @@ export function validateMemo(v: MemoFormValues): MemoFormErrors {
 
 /** Initial 과 현재 값 비교(S11). 공백만 다른 변경도 변경이다. */
 export function isMemoDirty(a: MemoFormValues, b: MemoFormValues): boolean {
-  return a.body !== b.body || a.description !== b.description || a.isTask !== b.isTask || (a.isTask && a.dueDate !== b.dueDate);
+  return (
+    a.body !== b.body || a.description !== b.description || a.isTask !== b.isTask || (a.isTask && a.dueDate !== b.dueDate) ||
+    a.linkedEventId !== b.linkedEventId || a.linkedTransactionId !== b.linkedTransactionId
+  );
 }
 
 /** 저장할 레코드. ON→OFF 는 완료·완료일·기한을 해제하고, OFF→ON 은 미완료·기한 없음으로 시작한다. */
@@ -178,6 +186,8 @@ export function toMemoRecord(v: MemoFormValues, ctx: { id: string; stamp: string
     done: keepTask ? base!.done : false,
     doneAt: keepTask ? base!.doneAt : undefined,
     dueDate: due,
+    linkedEventId: v.linkedEventId,
+    linkedTransactionId: v.linkedTransactionId,
     createdAt: base?.createdAt ?? ctx.stamp,
     updatedAt: ctx.stamp,
   };

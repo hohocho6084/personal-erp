@@ -12,9 +12,9 @@ import { repos } from './storage/repositories';
 import { todayStr } from '../domain/dates';
 import { calendarFixtures, type CalendarFixtureName } from './testFixtures';
 import { financeFixtures, type FinanceFixtureName } from './testFinanceFixtures';
-import { memoFixtures, type MemoFixtureName } from './testMemoFixtures';
+import { memoFixtures, memoLinkFixtures, type MemoFixtureName } from './testMemoFixtures';
 
-const allFixtures: Record<string, () => SeedData> = { ...calendarFixtures, ...financeFixtures, ...memoFixtures };
+const allFixtures: Record<string, () => SeedData> = { ...calendarFixtures, ...financeFixtures, ...memoFixtures, ...memoLinkFixtures };
 
 type SeedData = Partial<Record<TableName, unknown[]>>;
 

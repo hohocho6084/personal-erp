@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../../platform/storage/db';
+import { LinkedMemoLines } from '../../memo/links/LinkedMemoLines';
 import { Button } from '../../../ui/Button';
 import { openEventForm } from '../forms/openEventForm';
 import { repeatSummary } from '../forms/repeat';
@@ -35,6 +36,7 @@ export function EventDetail({ eventId, date, close }: { eventId: string; date: s
           </>
         )}
       </dl>
+      <LinkedMemoLines kind="event" id={event.id} />
       <div className="sticky bottom-0 flex justify-end gap-2 bg-canvas py-2">
         <Button variant="secondary" className="min-h-11 md:min-h-9" onClick={() => confirmDeleteEvent({ event, date, onDeleted: close })}>
           삭제

@@ -34,7 +34,7 @@
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | DONE | feature/DEV-4-5-recurring (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | PASS 9/9 | d6496b9 (impl 99a8a8f) | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | DONE | feature/DEV-4-4-reports (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 116/116 · e2e @4-4 24 pass) | PASS 9/9 (BUG-4-4-01..03 RESOLVED) | 8de511f (impl b9623ff, fix 0aac9d4) | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | DONE | feature/DEV-6-1-memo (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 127/127 · e2e @6-1 65 pass/1 skip · @G-01 nav pass) | PASS 14/14 (BUG-6-1-01..03 RESOLVED) | f509dff (impl 6ddd2d4, fix 311e26e) | - |
-| DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | QA | feature/DEV-6-2-memo-links | 0/5 | 0/3 | PASS (check · vitest 133/133 · e2e @6-2 39 pass · 회귀 240 pass) | - | - | - |
 | DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-1 | Yes | 설정 › 연동 · 해제 확인 · Sidebar 연동 박스 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-2 | Yes | 설정 › 일반(주 시작일) | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -486,20 +486,20 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Dependencies: DEV-6-1, DEV-2-3, DEV-4-3, DEV-4-1
 - Files/Modules: `src/modules/memo/links/**` · `memos` Repository(link 필드) · `calendar/detail` `finance/detail`의 연결 줄 컴포넌트
 - Acceptance Criteria:
-  - [ ] AC01 [Happy] Given 6-1 카드 [일정으로] When 누른다 Then 2-3 Add가 제목=메모 본문 Prefill, 날짜는 비어 있음(사용자 선택), "메모에서 만든 일정입니다 — 저장 후 메모(6-2)로 돌아갑니다" 안내와 함께 열린다. 저장 성공 시에만 메모↔일정 Link가 생기고 6-1(또는 호출한 6-2)로 복귀해 "연결됨"이 보인다. 취소하면 일정도 Link도 생기지 않는다. (Src: MEMO1 ⑥ S8 · CAL2 2-3 ⑨)
-  - [ ] AC02 [Happy] Given 카드/Edit [지출로] When 누른다 Then 4-3 New가 유형=지출, 메모 필드=본문 Prefill로 열린다. 저장 성공 시에만 거래↔메모 Link가 확정되어 호출 메모 Context로 복귀하고 "거래 연결 · 이름 −₩금액"이 보인다. 취소 시 생성·연결 없음. (Src: MEMO1 ⑥ S8 · FIN3 진입·복귀)
-  - [ ] AC03 [Boundary] Given 이미 일정 1 / 거래 1 연결 When 본다 Then 해당 종류의 [일정으로]/[지출로]·만들기 버튼은 비활성이다(연결 한도 1). 저장된 적 없는 New 메모에서는 [일정으로 만들기]·[지출로 만들기]가 비활성(먼저 저장). (Src: MEMO1 ⑥ S8 비활성)
-  - [ ] AC04 [Interaction] Given Edit에 Dirty 변경이 있음 When 만들기 Action을 누른다 Then Unsaved 확인(S11)이 먼저 나온다. [저장하지 않고 나가기] → 변경 폐기 후 만들기 Flow, 이때 Prefill은 마지막 저장값이다. (Src: MEMO1 S8 Dirty · S11)
-  - [ ] AC05 [Happy] Given Edit [기존 항목 연결] When 누른다 Then 6-2-1이 ≥768 중앙 Modal / ≤767 Bottom Sheet로 열리고 6-2는 숨겨진다(입력값 유지, Popup 중첩 없음). 탭 [일정][거래], 검색(일정 제목 / 거래명 부분 일치), 일정 Row=제목+날짜·시간, 거래 Row=거래명+금액+날짜, "현재 연결: …" 안내가 있다. (Src: MEMO1 6-2-1 C1–C5)
-  - [ ] AC06 [Interaction] Given 6-2-1 Row When 선택한다 Then 6-2로 복귀하며 연결 항목이 즉시 표시되고(Dirty) [저장] 시 확정된다. ✕/ESC/Backdrop은 선택 없이 6-2로 복귀. (Src: MEMO1 C4 · 진입·복귀)
-  - [ ] AC07 [Boundary] Given 이미 연결된 항목 / 종류 한도 도달 / 검색 결과 없음 When 6-2-1을 본다 Then 이미 이 메모에 연결된 Row는 "연결됨" 비활성, 한도 도달 시 "현재 연결: 9/18 치과 진료" + "일정은 1개만 연결할 수 있습니다. 기존 연결을 해제한 후 선택해주세요." + 다른 Row 선택 제한(다른 종류 탭은 계속 선택 가능), 결과 없음 → "검색 결과가 없습니다."(검색어 유지, 다른 Tab 영향 없음). (Src: MEMO1 State B C D)
-  - [ ] AC08 [Happy] Given Detail 연결된 항목 When 본다 Then 일정 Row(제목 · 날짜 · [열기]→2-4)와 거래 Row(거래명 · −₩금액 · 날짜 · [열기]→4-1-1)가 구분되어 있고 연결 Action은 Edit에서만 가능하다. [열기]로 간 뒤 닫으면 6-2 Detail로 복귀한다. (Src: MEMO1 S6 · 진입·복귀)
-  - [ ] AC09 [Interaction] Given Edit [연결 해제] When 누른다 Then 화면에서 즉시 해제되고(Dirty) [저장] 시 Link만 제거되며 일정·거래·메모 원본은 유지된다(별도 확인·Undo 없음). (Src: MEMO1 S9)
-  - [ ] AC10 [Boundary] Given 연결 원본이 삭제됨 When 메모를 본다 Then Row는 Disabled "삭제된 일정"/"삭제된 거래"로 유지되고 [열기]가 없으며 Edit에서 [연결 해제]만 가능하다(조용히 숨기지 않음). 원본 삭제를 Undo하면 정상 Row로 돌아온다. (Src: MEMO1 S6 S9 State D)
-  - [ ] AC11 [Happy] Given 일정 상세(2-4) / 거래 상세(4-1-1)에 연결된 메모가 있음 When 본다 Then "연결된 메모 · “제목” 열기 →" 줄이 있고 [열기]는 6-2 Detail을 연다(닫으면 2-4/4-1-1 복귀). 메모가 삭제되었으면 "삭제된 메모"로 비활성이며 연결 메모가 없으면 줄 자체가 없다. (Src: CAL2 2-4 ⑥ · FIN3 D13 · MEMO1 진입·복귀)
-  - [ ] AC12 [Happy] Given 연결 있는 카드 When 6-1을 본다 Then 둘째 줄은 설명이 있으면 설명, 없으면 "일정 연결 · 9/18 (목) 치과 진료" / "거래 연결 · 스타벅스 −₩5,500"이고, 거래 연결이 있으면 [지출 열기](→ `/finance?tx=<id>` 4-1-1 selected)가 표시된다. (Src: MEMO1 ⑥ ⑧ · TD-A15)
-  - [ ] AC13 [Interaction] Given 메모 삭제 When 확정/Undo한다 Then Link가 함께 삭제 상태가 되고 일정·거래 원본은 유지되며, 5초 Undo 시 메모와 연결관계가 함께 복원된다. (Src: MEMO1 State H S12)
-  - [ ] AC14 [Resp] Given Mobile When 사용한다 Then 6-2-1은 Bottom Sheet이고 만들기 흐름은 Sheet 간 복귀 규칙(6-2 숨김→복귀)을 따른다. (Src: MEMO1 ≤767)
+  - [x] AC01 [Happy] Given 6-1 카드 [일정으로] When 누른다 Then 2-3 Add가 제목=메모 본문 Prefill, 날짜는 비어 있음(사용자 선택), "메모에서 만든 일정입니다 — 저장 후 메모(6-2)로 돌아갑니다" 안내와 함께 열린다. 저장 성공 시에만 메모↔일정 Link가 생기고 6-1(또는 호출한 6-2)로 복귀해 "연결됨"이 보인다. 취소하면 일정도 Link도 생기지 않는다. (Src: MEMO1 ⑥ S8 · CAL2 2-3 ⑨)
+  - [x] AC02 [Happy] Given 카드/Edit [지출로] When 누른다 Then 4-3 New가 유형=지출, 메모 필드=본문 Prefill로 열린다. 저장 성공 시에만 거래↔메모 Link가 확정되어 호출 메모 Context로 복귀하고 "거래 연결 · 이름 −₩금액"이 보인다. 취소 시 생성·연결 없음. (Src: MEMO1 ⑥ S8 · FIN3 진입·복귀)
+  - [x] AC03 [Boundary] Given 이미 일정 1 / 거래 1 연결 When 본다 Then 해당 종류의 [일정으로]/[지출로]·만들기 버튼은 비활성이다(연결 한도 1). 저장된 적 없는 New 메모에서는 [일정으로 만들기]·[지출로 만들기]가 비활성(먼저 저장). (Src: MEMO1 ⑥ S8 비활성)
+  - [x] AC04 [Interaction] Given Edit에 Dirty 변경이 있음 When 만들기 Action을 누른다 Then Unsaved 확인(S11)이 먼저 나온다. [저장하지 않고 나가기] → 변경 폐기 후 만들기 Flow, 이때 Prefill은 마지막 저장값이다. (Src: MEMO1 S8 Dirty · S11)
+  - [x] AC05 [Happy] Given Edit [기존 항목 연결] When 누른다 Then 6-2-1이 ≥768 중앙 Modal / ≤767 Bottom Sheet로 열리고 6-2는 숨겨진다(입력값 유지, Popup 중첩 없음). 탭 [일정][거래], 검색(일정 제목 / 거래명 부분 일치), 일정 Row=제목+날짜·시간, 거래 Row=거래명+금액+날짜, "현재 연결: …" 안내가 있다. (Src: MEMO1 6-2-1 C1–C5)
+  - [x] AC06 [Interaction] Given 6-2-1 Row When 선택한다 Then 6-2로 복귀하며 연결 항목이 즉시 표시되고(Dirty) [저장] 시 확정된다. ✕/ESC/Backdrop은 선택 없이 6-2로 복귀. (Src: MEMO1 C4 · 진입·복귀)
+  - [x] AC07 [Boundary] Given 이미 연결된 항목 / 종류 한도 도달 / 검색 결과 없음 When 6-2-1을 본다 Then 이미 이 메모에 연결된 Row는 "연결됨" 비활성, 한도 도달 시 "현재 연결: 9/18 치과 진료" + "일정은 1개만 연결할 수 있습니다. 기존 연결을 해제한 후 선택해주세요." + 다른 Row 선택 제한(다른 종류 탭은 계속 선택 가능), 결과 없음 → "검색 결과가 없습니다."(검색어 유지, 다른 Tab 영향 없음). (Src: MEMO1 State B C D)
+  - [x] AC08 [Happy] Given Detail 연결된 항목 When 본다 Then 일정 Row(제목 · 날짜 · [열기]→2-4)와 거래 Row(거래명 · −₩금액 · 날짜 · [열기]→4-1-1)가 구분되어 있고 연결 Action은 Edit에서만 가능하다. [열기]로 간 뒤 닫으면 6-2 Detail로 복귀한다. (Src: MEMO1 S6 · 진입·복귀)
+  - [x] AC09 [Interaction] Given Edit [연결 해제] When 누른다 Then 화면에서 즉시 해제되고(Dirty) [저장] 시 Link만 제거되며 일정·거래·메모 원본은 유지된다(별도 확인·Undo 없음). (Src: MEMO1 S9)
+  - [x] AC10 [Boundary] Given 연결 원본이 삭제됨 When 메모를 본다 Then Row는 Disabled "삭제된 일정"/"삭제된 거래"로 유지되고 [열기]가 없으며 Edit에서 [연결 해제]만 가능하다(조용히 숨기지 않음). 원본 삭제를 Undo하면 정상 Row로 돌아온다. (Src: MEMO1 S6 S9 State D)
+  - [x] AC11 [Happy] Given 일정 상세(2-4) / 거래 상세(4-1-1)에 연결된 메모가 있음 When 본다 Then "연결된 메모 · “제목” 열기 →" 줄이 있고 [열기]는 6-2 Detail을 연다(닫으면 2-4/4-1-1 복귀). 메모가 삭제되었으면 "삭제된 메모"로 비활성이며 연결 메모가 없으면 줄 자체가 없다. (Src: CAL2 2-4 ⑥ · FIN3 D13 · MEMO1 진입·복귀)
+  - [x] AC12 [Happy] Given 연결 있는 카드 When 6-1을 본다 Then 둘째 줄은 설명이 있으면 설명, 없으면 "일정 연결 · 9/18 (목) 치과 진료" / "거래 연결 · 스타벅스 −₩5,500"이고, 거래 연결이 있으면 [지출 열기](→ `/finance?tx=<id>` 4-1-1 selected)가 표시된다. (Src: MEMO1 ⑥ ⑧ · TD-A15)
+  - [x] AC13 [Interaction] Given 메모 삭제 When 확정/Undo한다 Then Link가 함께 삭제 상태가 되고 일정·거래 원본은 유지되며, 5초 Undo 시 메모와 연결관계가 함께 복원된다. (Src: MEMO1 State H S12)
+  - [x] AC14 [Resp] Given Mobile When 사용한다 Then 6-2-1은 Bottom Sheet이고 만들기 흐름은 Sheet 간 복귀 규칙(6-2 숨김→복귀)을 따른다. (Src: MEMO1 ≤767)
 - Self Test: `npm run test -- memo-links` · `npm run test:e2e -- --grep "@6-2"`
 - Validation Commands: `npm run typecheck` · `npm run lint` · `npm run test` · `npm run build`
 - QA Handoff 조건: AC01–AC14 구현 · Command PASS.
@@ -507,6 +507,12 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 높음 — Unit 간 Return Context(6-2 ↔ 2-3/4-3/2-4/4-1-1)와 Dirty/Prefill, 원본 삭제 후 참조.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → PASS (typecheck·lint·vitest 133/133·build) · `npx playwright test --grep "@6-2"` → 39 pass (3 Viewport × 13) · 회귀 `@6-1|@G-01|@4-1|@2-3|@4-3|@4-2|@4-5|@2-1` → 240 pass/14 skip(기존) · Ref: tests/e2e/memo62.spec.ts · tests/unit/memo-links.test.ts
+  - 공개 API(추가): `LinkedMemoLines({kind,id})`(modules/memo/links, 2-4/4-1-1 연결 줄) · `createLinked(kind,memo,onDone)` · `openEventForm/openTransactionForm`의 `onClosed` · `openEventForm`의 `title/emptyDate/notice` · `openEventDetail`의 `onClosed` · `platform/returnContext`(6-2 [열기]→4-1-1 복귀)
+  - L2 Decision: 거래 삭제 시 메모 Link 유지 (DEV-4-1 `transactionsRepo.remove`의 Link 해제 제거). Reason: MEMO1 State D / AC10 "삭제된 거래 Row 유지·Undo 시 정상 복귀"와 TD §11.2 "원본 삭제 시 Link는 남긴다"가 TD-D16 구 문구(Undo Snapshot에 연결 포함)보다 우선. Affected: platform/storage/repositories/transactions · tests/unit/transactions-repo.test.ts
+  - L2 Decision: AC11 "삭제된 메모" 비활성 줄은 도달 불가(메모 삭제 = 레코드 삭제 = Link 소멸, 역방향 조회 결과 없음 → 줄 없음). Undo 시 줄이 복원된다. Reason: TD §11.2 "Memo 삭제 = Link 제거". Affected: modules/memo/links/LinkedMemoLines
+  - L2 Decision: 카드 둘째 줄은 설명 우선, 설명이 없고 일정+거래 모두 연결이면 두 줄로 모두 표시(정보 숨김 방지). 완료 영역 행에는 바로가기 버튼 없음(Wireframe ⑨). Affected: MemoCard
+  - L1: 6-2 ↔ 2-4/4-1-1는 `hidesBelow`로 아래 상세를 숨기고 닫으면 그대로 복귀 · 6-2 Detail [열기]→2-4는 닫으면 6-2 복귀(`onClosed`), →4-1-1은 `/finance?tx=` 이동 + returnContext · 만들기 후 복귀는 6-2 Detail(연결됨 확인) · 6-2-1 정렬 = 날짜 최신순 · Fixture `memo-links`
 
 ### DEV-3-1 — 메일 받은편지함 · 상세 · Provider 경계
 - Scope: `/mail` + 3-2 Modal/Sheet, `MailProvider` 인터페이스/NullProvider/MockProvider, 표시 범위 규칙(`mailVisibility`), Gmail 상태 Chip, 모든 State(A–I), Mobile, `VITE_MAIL_PROVIDER`/Test Hook. Gmail API/OAuth/Sync 구현 금지.

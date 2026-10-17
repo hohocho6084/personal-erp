@@ -14,6 +14,7 @@ import { EmptyState, InlineError, Skeleton } from '../../../ui/StatePrimitives';
 import { TransactionDetail } from '../detail/TransactionDetail';
 import { confirmDiscard, formSession, guardLeave } from '../forms/formSession';
 import { openTransactionForm } from '../forms/openTransactionForm';
+import { runReturnContext } from '../../../platform/returnContext';
 import { useSelectedTx } from '../detail/selection';
 import { CategorySummary } from './CategorySummary';
 import { FilterBar } from './FilterBar';
@@ -129,6 +130,7 @@ export function FinancePage() {
             return false;
           },
           onClose: () => {
+            const closedId = useSelectedTx.getState().id;
             overlayId.current = null;
             useSelectedTx.setState({ id: null, editing: false });
             if (alive.current && latest.current.has('tx')) {
@@ -136,6 +138,7 @@ export function FinancePage() {
               emitted.current.add(latest.current.toString());
               setSp(latest.current, { replace: true });
             }
+            if (closedId) runReturnContext(`tx:${closedId}`); // 6-2 [열기]로 왔다면 6-2 Detail 로 복귀
           },
         });
     } else if (isOpen && !txParam) {

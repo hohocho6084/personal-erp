@@ -17,6 +17,12 @@ export interface EventFormProps {
   date?: string;
   time?: string;
   focusDate?: boolean;
+  /** Add Prefill 제목(메모에서 만들기) */
+  title?: string;
+  /** true 면 날짜를 비워서 연다(사용자가 선택) */
+  emptyDate?: boolean;
+  /** Form 상단 안내 문구 */
+  notice?: string;
   onSaved?: (event: EventRecord) => void;
   close: () => void;
 }
@@ -30,14 +36,14 @@ function suggestEnd(start: string): string {
   return h + 1 > 23 ? '' : `${String(h + 1).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 
-export function EventForm({ event, date, time, focusDate, onSaved, close }: EventFormProps) {
+export function EventForm({ event, date, time, focusDate, title: prefillTitle, emptyDate, notice, onSaved, close }: EventFormProps) {
   const uid = useId();
   const { presentation } = useBreakpoint();
   const mobile = presentation === 'mobile';
   const edit = !!event;
 
-  const [title, setTitle] = useState(event?.title ?? '');
-  const [day, setDay] = useState(event?.date ?? date ?? todayStr());
+  const [title, setTitle] = useState(event?.title ?? prefillTitle ?? '');
+  const [day, setDay] = useState(event?.date ?? (emptyDate ? '' : (date ?? todayStr())));
   const [allDay, setAllDay] = useState(event ? event.allDay : false);
   const [start, setStart] = useState(event?.startTime ?? time ?? '');
   const [end, setEnd] = useState(event?.endTime ?? '');
@@ -128,6 +134,11 @@ export function EventForm({ event, date, time, focusDate, onSaved, close }: Even
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-4" data-testid="event-form">
+      {notice && (
+        <p className="rounded-control bg-surface-1 p-3 text-sm" data-testid="event-form-notice">
+          {notice}
+        </p>
+      )}
       {saveError && (
         <div role="alert" className="flex flex-wrap items-center gap-3 rounded-control bg-warning-wash p-3 text-sm text-warning-ink">
           <span>일정을 저장하지 못했습니다 · 입력한 내용은 그대로 있습니다</span>

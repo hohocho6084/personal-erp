@@ -39,6 +39,8 @@ export function openMemoSheet(req: MemoSheetRequest): string {
   id = openOverlay({
     kind: 'modal',
     tall: true,
+    // 2-4 / 4-1-1 에서 열면 아래 상세를 숨긴다(Popup 위 Popup 금지). 닫으면 그 상세가 그대로 보인다.
+    hidesBelow: true,
     title: req.mode === 'new' ? '메모 작성' : '메모 상세',
     returnTo: req.returnTo,
     // ✕ / ESC / Backdrop: 변경이 있으면 S11 확인(나가기 = New 는 닫기, Edit 는 Detail 복귀)
