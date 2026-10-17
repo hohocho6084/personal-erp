@@ -72,6 +72,12 @@ export function TransactionDetail({ close }: { close: () => void }) {
         <dd>{METHOD_LABEL[tx.method]}</dd>
         <dt className="text-text/70">메모</dt>
         <dd className="whitespace-pre-wrap break-words">{tx.memo || '메모 없음'}</dd>
+        {tx.recurringRuleId && (
+          <>
+            <dt className="text-text/70">출처</dt>
+            <dd data-testid="recurring-origin">반복 결제에서 생성됨</dd>
+          </>
+        )}
         <dt className="text-text/70">영수증</dt>
         <dd>
           <Receipt receiptId={tx.receiptId} />
