@@ -5,6 +5,7 @@ import { dotted } from '../list/filters';
 import { formatSigned } from '../../../domain/money';
 import { db } from '../../../platform/storage/db';
 import { Button } from '../../../ui/Button';
+import { LinkedMemoLines } from '../../memo/links/LinkedMemoLines';
 import { TransactionFormLoader } from '../forms/TransactionFormLoader';
 import { confirmDeleteTransaction } from './deleteTransaction';
 import { openReceiptPreview, useReceiptUrl } from './ReceiptPreview';
@@ -83,6 +84,7 @@ export function TransactionDetail({ close }: { close: () => void }) {
           <Receipt receiptId={tx.receiptId} />
         </dd>
       </dl>
+      <LinkedMemoLines kind="transaction" id={tx.id} />
       <div className="sticky bottom-0 flex justify-start gap-2 bg-canvas py-2">
         <Button className="min-h-11 md:min-h-9" onClick={() => useSelectedTx.setState({ editing: true })}>
           수정

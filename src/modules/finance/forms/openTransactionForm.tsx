@@ -17,6 +17,8 @@ export interface TransactionFormRequest {
   returnContext?: { label?: 'finance' | 'dashboard' | 'recurring'; returnTo?: HTMLElement | null };
   /** 저장 성공 시에만 호출된다(취소·폐기 시 호출되지 않음) */
   onSaved?: (transaction: TransactionRecord) => void;
+  /** 저장이든 취소든 Form 이 닫히면 호출된다(호출 Context 복귀용) */
+  onClosed?: () => void;
 }
 
 /** 거래 입력 Form(4-3 New)을 연다. Desktop Drawer(Non-modal) / Mobile Bottom Sheet(Backdrop 포함). 반환 = Overlay id. */
@@ -27,6 +29,7 @@ export function openTransactionForm(req: TransactionFormRequest = { mode: 'new' 
       kind: 'drawer',
       title: '거래 입력',
       returnTo: req.returnContext?.returnTo,
+      onClose: req.onClosed,
       beforeClose() {
         const s = formSession.get();
         if (!s || !s.dirty) return true;

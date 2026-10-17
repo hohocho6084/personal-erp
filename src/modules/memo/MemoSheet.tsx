@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useBlocker } from 'react-router';
+import { useBlocker, useNavigate } from 'react-router';
 import { todayStr } from '../../domain/dates';
 import {
   dotted, formatDateInput, initialMemoValues, isMemoDirty, parseDotted, toMemoRecord, validateMemo, localIso,
@@ -15,6 +15,12 @@ import { showToast } from '../../platform/toast';
 import { pushUndo } from '../../platform/undo';
 import { Button } from '../../ui/Button';
 import { DatePicker } from '../../ui/DatePicker';
+import { clearMemoDeleted, markMemoDeleted } from './links/deletedMemos';
+import { createLinked } from './links/createLinked';
+import { LinkRows } from './links/LinkRows';
+import { openLinkPicker } from './links/LinkPicker';
+import { openLinkedEvent, openLinkedTransaction } from './links/openLinked';
+import { openMemoSheet } from './openMemoSheet';
 
 /** S11 Unsaved Changes 확인 */
 export function confirmDiscardMemo(onLeave: () => void, onDismiss?: () => void): string {
@@ -44,6 +50,7 @@ export interface SheetControl {
 type Initial = { mode: 'new'; body?: string; onSaved?: (m: MemoRecord) => void } | { mode: 'detail'; memoId: string };
 
 const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9 disabled:opacity-50';
+const linkBtn = 'min-h-11 rounded-control border border-ink/30 px-3 text-sm text-ink hover:bg-surface-1 disabled:opacity-50 md:min-h-9';
 const area = 'w-full rounded-control border border-ink/30 bg-canvas px-3 py-2 text-sm';
 const TITLE: Record<Mode, string> = { new: '메모 작성', detail: '메모 상세', edit: '메모 수정' };
 
@@ -65,6 +72,13 @@ export function MemoSheet({ ctl, initial, close }: { ctl: SheetControl; initial:
 
   if (memoId && !memo) return null;
 
+  // [일정으로 만들기] / [지출로 만들기]: 6-2 를 닫고 2-3 / 4-3 을 연다. 저장·취소 어느 쪽이든 6-2 Detail(연결됨 / 변경 없음)로 복귀한다.
+  const onCreate = (kind: 'event' | 'expense') => {
+    if (!memo) return;
+    close();
+    createLinked(kind, memo, () => openMemoSheet({ mode: 'detail', memoId: memo.id }));
+  };
+
   if (mode === 'detail' && memo) return <Detail memo={memo} onEdit={() => setMode('edit')} close={close} />;
   return (
     <MemoForm
@@ -72,6 +86,7 @@ export function MemoSheet({ ctl, initial, close }: { ctl: SheetControl; initial:
       ctl={ctl}
       base={mode === 'edit' ? memo ?? undefined : undefined}
       prefillBody={initial.mode === 'new' ? initial.body : undefined}
+      onCreate={onCreate}
       onSaved={(saved) => {
         if (mode === 'new') {
           (initial as Extract<Initial, { mode: 'new' }>).onSaved?.(saved);
@@ -84,7 +99,7 @@ export function MemoSheet({ ctl, initial, close }: { ctl: SheetControl; initial:
 }
 
 function Detail({ memo, onEdit, close }: { memo: MemoRecord; onEdit: () => void; close: () => void }) {
-  const linked = [memo.linkedEventId && '일정', memo.linkedTransactionId && '거래'].filter(Boolean) as string[];
+  const navigate = useNavigate();
   const label = 'text-text/70';
 
   const remove = async (): Promise<void> => {
@@ -94,12 +109,15 @@ function Detail({ memo, onEdit, close }: { memo: MemoRecord; onEdit: () => void;
       showToast({ message: '메모를 삭제하지 못했습니다.', durationMs: 5000, action: { label: '재시도', onClick: () => remove() } });
       return;
     }
+    markMemoDeleted(memo);
     close();
     pushUndo({
       message: '메모가 삭제되었습니다.',
+      finalize: () => clearMemoDeleted(memo.id),
       restore: async () => {
         try {
           await memosRepo.save(memo);
+          clearMemoDeleted(memo.id);
         } catch {
           showToast({ message: '메모를 되돌리지 못했습니다.' });
         }
@@ -132,7 +150,15 @@ function Detail({ memo, onEdit, close }: { memo: MemoRecord; onEdit: () => void;
           </>
         )}
         <dt className={label}>연결된 항목</dt>
-        <dd>{linked.length ? linked.map((k) => `${k} 연결됨`).join(' · ') : '연결된 항목 없음'}</dd>
+        <dd>
+          <LinkRows
+            eventId={memo.linkedEventId}
+            txId={memo.linkedTransactionId}
+            mode="detail"
+            onOpenEvent={(ev) => openLinkedEvent(memo.id, ev, close)}
+            onOpenTx={(tx) => openLinkedTransaction(memo.id, tx, close, navigate)}
+          />
+        </dd>
       </dl>
       {memo.isTask && memo.done && memo.doneAt && <p className="text-xs text-text/70">완료 {dotted(memo.doneAt.slice(0, 10))}</p>}
       <div className="sticky bottom-0 flex justify-end gap-2 bg-canvas py-2">
@@ -149,11 +175,12 @@ function Detail({ memo, onEdit, close }: { memo: MemoRecord; onEdit: () => void;
 
 /** New / Edit 공용 Form. Dirty = Initial 과 비교(S11). */
 function MemoForm({
-  ctl, base, prefillBody, onSaved, exit,
+  ctl, base, prefillBody, onCreate, onSaved, exit,
 }: {
   ctl: SheetControl;
   base?: MemoRecord;
   prefillBody?: string;
+  onCreate: (kind: 'event' | 'expense') => void;
   onSaved: (m: MemoRecord) => void;
   exit: () => void;
 }) {
@@ -211,6 +238,16 @@ function MemoForm({
       setBusy(false);
     }
   };
+  // 만들기 Action: 변경이 있으면 S11 먼저(폐기 후 진행 · Prefill 은 마지막 저장값)
+  const startCreate = (kind: 'event' | 'expense') => {
+    if (dirty) confirmDiscardMemo(() => onCreate(kind));
+    else onCreate(kind);
+  };
+  const pickExisting = () =>
+    openLinkPicker({
+      current: { eventId: v.linkedEventId, transactionId: v.linkedTransactionId },
+      onPick: (kind, id) => set(kind === 'event' ? 'linkedEventId' : 'linkedTransactionId', id),
+    });
   const submit = (e: FormEvent) => {
     e.preventDefault();
     void save();
@@ -324,11 +361,25 @@ function MemoForm({
         </div>
       )}
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
         <span className="text-sm font-semibold">연결된 항목</span>
-        <p className="text-sm text-text/70">
-          {base?.linkedEventId || base?.linkedTransactionId ? [base.linkedEventId && '일정 연결됨', base.linkedTransactionId && '거래 연결됨'].filter(Boolean).join(' · ') : '연결된 항목 없음'}
-        </p>
+        <LinkRows
+          eventId={v.linkedEventId}
+          txId={v.linkedTransactionId}
+          mode="edit"
+          onUnlink={(kind) => set(kind === 'event' ? 'linkedEventId' : 'linkedTransactionId', undefined)}
+        />
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={linkBtn} disabled={!base || !!v.linkedEventId} onClick={() => startCreate('event')}>
+            일정으로 만들기
+          </button>
+          <button type="button" className={linkBtn} disabled={!base || !!v.linkedTransactionId} onClick={() => startCreate('expense')}>
+            지출로 만들기
+          </button>
+          <button type="button" className={linkBtn} onClick={pickExisting}>
+            기존 항목 연결
+          </button>
+        </div>
       </div>
 
       {fail && (

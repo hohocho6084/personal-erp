@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { todayStr } from '../../domain/dates';
 import {
   applyMemoQuery, countDueTodayOpenTasks, filterMemos, localIso, memoEmptyKind, parseMemoQuery, splitMemos,
@@ -14,6 +14,8 @@ import { showToast } from '../../platform/toast';
 import { Button } from '../../ui/Button';
 import { EmptyState, InlineError, Skeleton } from '../../ui/StatePrimitives';
 import { MemoCard } from './MemoCard';
+import { createLinked } from './links/createLinked';
+import { useLinkTargets } from './links/useLinkTargets';
 import { openMemoSheet } from './openMemoSheet';
 import { useMemoData } from './useMemoData';
 
@@ -51,6 +53,13 @@ export function MemoPage() {
   const [sp, setSp] = useSearchParams();
   const weekStart = useSettings((s) => s.weekStart);
   const { loading, error, retry, data } = useMemoData();
+  const navigate = useNavigate();
+  const targets = useLinkTargets({
+    eventIds: (data ?? []).flatMap((m) => (m.linkedEventId ? [m.linkedEventId] : [])),
+    txIds: (data ?? []).flatMap((m) => (m.linkedTransactionId ? [m.linkedTransactionId] : [])),
+  });
+  const create = (m: MemoRecord, kind: 'event' | 'expense') => createLinked(kind, m);
+  const openTx = (txId: string) => navigate(`/finance?tx=${encodeURIComponent(txId)}`);
   const today = todayStr();
   const query = useMemo(() => parseMemoQuery(sp), [sp]);
 
@@ -228,7 +237,7 @@ export function MemoPage() {
           {active.length > 0 && (
             <ul aria-label="메모 목록" data-testid="memo-list">
               {active.map((m) => (
-                <MemoCard key={m.id} memo={m} today={today} onOpen={openDetail(m.id)} onToggle={toggle} />
+                <MemoCard key={m.id} memo={m} today={today} targets={targets} onOpen={openDetail(m.id)} onToggle={toggle} onCreate={create} onOpenTx={openTx} />
               ))}
             </ul>
           )}
@@ -246,7 +255,7 @@ export function MemoPage() {
               {doneOpen && (
                 <ul id="memo-done-list" aria-label="완료 목록" data-testid="memo-done-list">
                   {done.map((m) => (
-                    <MemoCard key={m.id} memo={m} today={today} doneView onOpen={openDetail(m.id)} onToggle={toggle} />
+                    <MemoCard key={m.id} memo={m} today={today} doneView targets={targets} onOpen={openDetail(m.id)} onToggle={toggle} onCreate={create} onOpenTx={openTx} />
                   ))}
                 </ul>
               )}

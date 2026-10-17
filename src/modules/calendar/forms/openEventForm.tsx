@@ -10,7 +10,13 @@ export interface EventFormRequest {
   time?: string;
   /** true면 날짜 필드에 Focus(Month에서 선택/오늘이 없어 1일로 채운 경우) */
   focusDate?: boolean;
+  /** Add Prefill 제목 · 날짜 비움 · 안내 문구(메모에서 만들기, 6-2) */
+  title?: string;
+  emptyDate?: boolean;
+  notice?: string;
   onSaved?: (event: EventRecord) => void;
+  /** 저장이든 취소든 Form 이 닫히면 호출된다(호출 Context 복귀용) */
+  onClosed?: () => void;
 }
 
 /** 일정 Form(2-3)을 연다. Desktop Modal / Mobile Full-height Sheet. 반환 = Overlay id. */
@@ -19,12 +25,16 @@ export function openEventForm(req: EventFormRequest = {}): string {
     kind: 'modal',
     tall: true,
     title: req.event ? '일정 수정' : '일정 추가',
+    onClose: req.onClosed,
     render: ({ close }) => (
       <EventForm
         event={req.event}
         date={req.date}
         time={req.time}
         focusDate={req.focusDate}
+        title={req.title}
+        emptyDate={req.emptyDate}
+        notice={req.notice}
         onSaved={req.onSaved}
         close={close}
       />

@@ -14,12 +14,11 @@ const receipt = { id: 'r1', blob: new Blob(['x']), mime: 'image/png', name: 'r',
 const memo = { id: 'm1', body: '메모', isTask: false, done: false, linkedTransactionId: 'a', createdAt: '', updatedAt: '' };
 
 describe('transactionsRepo 삭제/Undo (AC14-16)', () => {
-  it('삭제 → 복원: 거래 · 연결 메모 복원, 영수증은 확정 전까지 유지', async () => {
+  it('삭제 → 복원: 거래 복원, 메모 Link 는 유지(삭제된 거래로 표시), 영수증은 확정 전까지 유지', async () => {
     await testHooks.seed({ transactions: [tx], receipts: [receipt], memos: [memo] });
     const snap = await transactionsRepo.remove('a');
-    expect(snap?.linkedMemoIds).toEqual(['m1']);
     expect(await db.transactions.count()).toBe(0);
-    expect((await db.memos.get('m1'))?.linkedTransactionId).toBeUndefined();
+    expect((await db.memos.get('m1'))?.linkedTransactionId).toBe('a');
     expect(await db.receipts.count()).toBe(1);
     await transactionsRepo.restore(snap!);
     expect(await db.transactions.get('a')).toMatchObject({ title: '스타벅스' });

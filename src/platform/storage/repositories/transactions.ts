@@ -8,10 +8,9 @@ export interface FinanceSnapshot {
   budgets: BudgetRecord[];
 }
 
-/** 삭제 직전 Snapshot(TD-D16): 거래 · 연결된 메모 id. 영수증 Blob 은 확정(finalize) 전까지 DB 에 그대로 둔다. */
+/** 삭제 직전 Snapshot(TD-D16). 메모의 연결은 그대로 둔다(MEMO1 State D: "삭제된 거래"로 표시) — Undo 시 거래만 복원하면 연결이 다시 유효해진다. 영수증 Blob 은 확정(finalize) 전까지 DB 에 그대로 둔다. */
 export interface DeletedTx {
   tx: TransactionRecord;
-  linkedMemoIds: string[];
 }
 
 export interface SaveTxInput {
@@ -46,28 +45,20 @@ export const transactionsRepo = {
     const [transactions, categories, budgets] = await query;
     return { transactions, categories, budgets };
   },
-  /** 거래 + 연결 메모 해제를 한 Transaction 으로. 영수증은 남겨 둔다. */
+  /** 거래 삭제. 연결된 메모의 Link 는 남겨 둔다. 영수증은 남겨 둔다. */
   async remove(id: string): Promise<DeletedTx | null> {
     await applyFault('transactions.write');
-    return db.transaction('rw', db.transactions, db.memos, async () => {
+    return db.transaction('rw', db.transactions, async () => {
       const tx = await db.transactions.get(id);
       if (!tx) return null;
-      const linked = await db.memos.where('linkedTransactionId').equals(id).toArray();
       await db.transactions.delete(id);
-      for (const m of linked) await db.memos.put({ ...m, linkedTransactionId: undefined });
-      return { tx, linkedMemoIds: linked.map((m) => m.id) };
+      return { tx };
     });
   },
-  /** [되돌리기]: 거래와 연결관계를 한 Transaction 으로 복원. */
+  /** [되돌리기]: 거래 복원. */
   async restore(s: DeletedTx): Promise<void> {
     await applyFault('transactions.write');
-    await db.transaction('rw', db.transactions, db.memos, async () => {
-      await db.transactions.put(s.tx);
-      for (const mid of s.linkedMemoIds) {
-        const m = await db.memos.get(mid);
-        if (m) await db.memos.put({ ...m, linkedTransactionId: s.tx.id });
-      }
-    });
+    await db.transactions.put(s.tx);
   },
   /** 삭제 확정: 영수증 Blob 영구 삭제. */
   async finalize(s: DeletedTx): Promise<void> {
