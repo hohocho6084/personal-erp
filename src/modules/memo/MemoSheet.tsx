@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useBlocker } from 'react-router';
 import { todayStr } from '../../domain/dates';
 import {
   dotted, formatDateInput, initialMemoValues, isMemoDirty, parseDotted, toMemoRecord, validateMemo, localIso,
@@ -16,13 +17,14 @@ import { Button } from '../../ui/Button';
 import { DatePicker } from '../../ui/DatePicker';
 
 /** S11 Unsaved Changes 확인 */
-export function confirmDiscardMemo(onLeave: () => void): string {
+export function confirmDiscardMemo(onLeave: () => void, onDismiss?: () => void): string {
   return openConfirm({
     title: '변경사항이 저장되지 않았습니다.',
     message: '수정한 내용을 저장하지 않고 나갈까요?',
     confirmLabel: '저장하지 않고 나가기',
     cancelLabel: '계속 수정',
     onConfirm: onLeave,
+    onDismiss,
   });
 }
 
@@ -174,6 +176,13 @@ function MemoForm({
   useEffect(() => {
     ctl.sync({ dirty, cancel });
   });
+  // 다른 Page 이동(브라우저 뒤로가기 포함)도 S11 확인을 거친다
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && currentLocation.pathname !== nextLocation.pathname);
+  const blockedState = blocker.state;
+  useEffect(() => {
+    if (blockedState !== 'blocked') return;
+    confirmDiscardMemo(() => blocker.proceed?.(), () => blocker.reset?.());
+  }, [blockedState]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => bodyRef.current?.focus(), []);
 
   const set = <K extends keyof MemoFormValues>(key: K, value: MemoFormValues[K]) => {

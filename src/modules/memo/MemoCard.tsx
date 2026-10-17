@@ -1,5 +1,5 @@
 import type { MemoRecord } from '../../platform/storage/db';
-import { dotted, dueLabel } from '../../domain/memoRules';
+import { dueLabel, shortDate } from '../../domain/memoRules';
 
 /** 6-1 카드. Checkbox 는 할 일에만 · 정보가 없는 줄은 숨긴다(Placeholder 없음). 본문 클릭 = 6-2 Detail. */
 export function MemoCard({
@@ -14,7 +14,7 @@ export function MemoCard({
 }) {
   const third = doneView
     ? memo.doneAt
-      ? `완료 ${dotted(memo.doneAt.slice(0, 10)).slice(5)}`
+      ? `완료 ${shortDate(memo.doneAt.slice(0, 10))}`
       : null
     : memo.isTask && memo.dueDate
       ? dueLabel(memo.dueDate, today)

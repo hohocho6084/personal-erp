@@ -49,7 +49,7 @@ test.describe('@6-1 memo', () => {
     for (const l of ['전체', '오늘', '이번 주']) await expect(period(page, l)).toBeVisible();
     for (const l of ['전체', '미완료', '완료']) await expect(status(page, l)).toBeVisible();
     await expect(page.getByRole('button', { name: /유형|memo|task/i })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: '필터 초기화' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '필터 초기화' })).toBeVisible(); // 기본 상태에서도 노출(AC01)
     // 미완료 할 일(최신 작성순) → 순수 메모(최신 작성순)
     expect(await order(page)).toEqual(['mm-library', 'mm-fee', 'mm-dentist', 'mm-report', 'mm-onboarding', 'mm-grocery', 'mm-old']);
     // Checkbox 는 할 일에만
@@ -68,7 +68,7 @@ test.describe('@6-1 memo', () => {
     await expect(card(page, 'mm-done1')).toHaveCount(0);
     await toggle.click();
     await expect(page.getByRole('button', { name: '▾ 완료 2개 접기' })).toBeVisible();
-    await expect(card(page, 'mm-done1')).toContainText('완료 09.15');
+    await expect(card(page, 'mm-done1')).toContainText('완료 9/15');
     await expect(card(page, 'mm-done1').getByRole('checkbox')).toBeChecked();
     expect(info(i)).toBeTruthy();
   });
@@ -316,6 +316,30 @@ test.describe('@6-1 memo', () => {
     await page.getByRole('button', { name: '저장하지 않고 나가기' }).click();
     await expect(s).toHaveCount(0);
     expect((await memos(page)).length).toBe(9);
+  });
+
+  test('browser Back with unsaved New asks S11 (AC14)', async ({ page }, i) => {
+    test.skip(info(i) === 'mobile', 'Mobile 하단 Nav 에 메모 링크가 없어 Link 이동 Fixture 구성 불가(더보기 Sheet 경유)');
+    await page.goto('/'); // Router 가 만든 History 항목만 쓴다
+    await page.waitForFunction(() => '__myerp' in window);
+    // Router 가 만든 History 항목이어야 Back 을 가로챌 수 있다(Link 클릭으로 이동)
+    await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/calendar"]')!.click());
+    await expect(page).toHaveURL(/\/calendar/);
+    await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/memo"]')!.click());
+    await expect(page).toHaveURL(/\/memo$/);
+    await page.getByRole('button', { name: '+ 길게 쓰기' }).first().click();
+    const s = sheet(page, '메모 작성');
+    await s.getByLabel(/본문/).fill('뒤로가기 테스트');
+    await page.goBack();
+    const c = page.getByRole('alertdialog', { name: '변경사항이 저장되지 않았습니다.' });
+    await expect(c).toBeVisible();
+    await c.getByRole('button', { name: '계속 수정' }).click();
+    await expect(s.getByLabel(/본문/)).toHaveValue('뒤로가기 테스트');
+    await expect(page).toHaveURL(/\/memo$/);
+    await page.goBack();
+    await page.getByRole('alertdialog').getByRole('button', { name: '저장하지 않고 나가기' }).click();
+    await expect(page).toHaveURL(/\/calendar/);
+    await expect(s).toHaveCount(0);
   });
 
   test('delete confirm + 5s undo restores (AC15)', async ({ page }) => {

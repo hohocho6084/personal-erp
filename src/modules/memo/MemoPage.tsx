@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { todayStr } from '../../domain/dates';
 import {
-  applyMemoQuery, countDueTodayOpenTasks, filterMemos, hasMemoFilter, localIso, memoEmptyKind, parseMemoQuery, splitMemos,
+  applyMemoQuery, countDueTodayOpenTasks, filterMemos, localIso, memoEmptyKind, parseMemoQuery, splitMemos,
   type MemoPeriod, type MemoQuery, type MemoStatus,
 } from '../../domain/memoRules';
 import { now } from '../../platform/clock';
@@ -180,11 +180,9 @@ export function MemoPage() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Segment label="기간" items={PERIODS} value={query.period} onChange={(period) => pick({ period })} />
           <Segment label="상태" items={STATUSES} value={query.status} onChange={(status) => pick({ status })} />
-          {hasMemoFilter(query) && (
-            <button type="button" className={ghost} onClick={reset}>
-              필터 초기화
-            </button>
-          )}
+          <button type="button" className={ghost} onClick={reset}>
+            필터 초기화
+          </button>
         </div>
         {query.ctx === 'due-today' && (
           <div className="flex items-center gap-2" data-testid="ctx-chip">

@@ -101,7 +101,6 @@ export function memoEmptyKind(total: number, rows: number, q: MemoQuery): MemoEm
   return 'filter';
 }
 
-export const hasMemoFilter = (q: MemoQuery): boolean => q.period !== 'all' || q.status !== 'all' || q.ctx !== null;
 
 /** 카드 셋째 줄: "기한 오늘" · "기한 9/30 (화)" */
 export function dueLabel(due: string, today: string): string {
