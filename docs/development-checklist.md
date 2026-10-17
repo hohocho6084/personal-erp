@@ -31,7 +31,7 @@
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | DONE | feature/DEV-4-3-txn-form (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 87/87 · e2e 전체 274 pass/8 skip · @4-3 17×3) | PASS 11/11 | a9b1e83 (impl c7a6312) | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | DONE | feature/DEV-4-1-3-category-manager (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 91/91 · e2e @4-1-3 17 pass/1 skip · @4-1+@4-3 회귀 pass) | PASS 9/9 (BUG-4-1-3-01 RESOLVED) | 00e1264 (impl 1b9ed90, fix 1910fff) | - |
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | DONE | feature/DEV-4-2-budget (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 96/96 · e2e @4-2 · @G-01 · @4-1+@4-3 회귀 pass) | PASS 7/7 (BUG-REG-01 RESOLVED) | 23de861 (impl c08bb4c, fix 02d9eea) | - |
-| DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | QA | feature/DEV-4-5-recurring | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | - | (impl 99a8a8f) | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -401,6 +401,13 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 중간 — 회차 추적(TD-A10)과 말일 규칙의 경계.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → PASS (typecheck · lint · vitest 111/111 · build) · `npx playwright test tests/e2e/fin45.spec.ts` → 34 pass/2 skip(Mobile 전용 skip) · `--grep "@4-1 |@4-3|@G-01|@4-2|@4-1-3"` 회귀 pass(g01 4-5 Placeholder 기대 → RecurringPage 로 갱신) → tests/unit/recurring-payments.test.ts · tests/e2e/fin45.spec.ts · impl 99a8a8f
+  - `getUpcomingPayments(today?: string): Promise<{ items: ScheduledPayment[]; count: number; total: number }>` (src/platform/storage/repositories/recurringRules.ts) · 순수형 `upcomingPayments(rules, txs, today)` (src/domain/recurringPayments.ts). items = Rule당 1건(지난 미기록 + 오늘 이후 이번 달 말일까지, TD-A11), ScheduledPayment = {ruleId,title,amount,categoryId,method,freq,date,overdue}
+  - L2 Decision: 회차 기록 판정 = Transaction.recurringRuleId+recurringOccurrence. [지출로 기록]은 openTransactionForm 에 `recurring:{ruleId,occurrence}` 옵션을 추가해 저장 거래에 남김(날짜를 바꿔 저장해도 해당 회차로 기록). Reason: TD §반복 결제 판정 기준 + 4-3 Prefill 계약 유지. Affected: forms/openTransactionForm.tsx · TransactionForm.tsx
+  - L2 Decision: 반복 주기 초기 상태 = 미선택(필수 오류 "반복 주기를 선택해주세요."), 매월 29~31일 · 2/29 시작일은 보조 Text에 말일/평년 안내 추가. Reason: FIN3 RS6 State A는 선택 없음, RS7 말일 처리 안내. Affected: recurring/RecurringSheet.tsx · domain/recurringPayments.ts
+  - L2 Decision: 거래 상세 "반복 결제에서 생성됨"은 '출처' 행으로 표시(규칙이 삭제돼도 유지). Affected: detail/TransactionDetail.tsx
+  - L1: Sheet = Overlay 'drawer'(4-2와 동일), Desktop 표/Mobile 목록 분기, 삭제 확인 = openConfirm(alertdialog) 중첩, 'finance-recurring' Seed Fixture 추가(기준 2026-09-29), 읽기 Fault target `recurringRules.read`.
+  - Changed: domain/recurringPayments · repositories/recurringRules · modules/finance/recurring/** · router · forms(recurring 옵션) · TransactionDetail · testFinanceFixtures · tests
 
 ### DEV-4-4 — 리포트
 - Scope: `/finance/reports` View 전환, 기간(6/12개월), 월별 추이 SVG 막대 + 수치 표, 카테고리별 비중, State A–D, 항목 클릭 → 4-1 Filter.
