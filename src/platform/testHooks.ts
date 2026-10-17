@@ -29,6 +29,10 @@ export const testHooks = {
   async seedFixture(name: CalendarFixtureName | FinanceFixtureName): Promise<void> {
     await testHooks.seed(allFixtures[name]());
   },
+  /** QA 보조: 내 카테고리를 비운다(Empty 상태 재현) */
+  async clearCategories(): Promise<void> {
+    await db.categories.clear();
+  },
   fixtureNames: Object.keys(allFixtures),
   async reset(): Promise<void> {
     resetNow();

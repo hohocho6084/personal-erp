@@ -8,6 +8,7 @@ import { closeOverlay, openOverlay, useOverlays } from '../../../platform/overla
 import { transactionsRepo } from '../../../platform/storage/repositories/transactions';
 import { commitUndo } from '../../../platform/undo';
 import { Button } from '../../../ui/Button';
+import { openCategoryManager as openManager } from '../category-manager/openCategoryManager';
 import { Dropdown } from '../../../ui/Dropdown';
 import { EmptyState, InlineError, Skeleton } from '../../../ui/StatePrimitives';
 import { TransactionDetail } from '../detail/TransactionDetail';
@@ -25,9 +26,6 @@ import {
 import { useFinanceData } from './useFinanceData';
 
 const ghost = 'min-h-11 rounded-control border border-ink/30 px-4 text-sm text-ink hover:bg-surface-1 md:min-h-9';
-
-// 카테고리 관리(4-1-3)는 후속 Unit(DEV-4-1-3)에서 연결한다. 진입은 열린 Form 의 Unsaved 관문(T12)을 거친다.
-const openCategoryManager = () => guardLeave(() => {});
 
 const EMPTY_COPY: Record<EmptyKind, { title: string; hint?: (q: string) => string }> = {
   period: { title: '이 기간에 등록된 거래가 없습니다.', hint: () => '기간을 바꾸거나 새 거래를 입력해 보세요.' },
@@ -147,6 +145,12 @@ export function FinancePage() {
 
   // 다른 거래 선택은 열린 Form 의 Unsaved 관문을 거친다(T12)
   const select = (id: string) => guardLeave(() => update({ tx: id }));
+  // 카테고리 관리: 열린 Form 의 Unsaved 관문(T12) → 상세 Drawer 는 닫고(중첩 금지) Manager 를 연다
+  const openCategoryManager = () =>
+    guardLeave(() => {
+      if (latest.current.has('tx')) update({ tx: null });
+      openManager(document.activeElement as HTMLElement | null);
+    });
   const resetFilters = () => update({ type: 'all', category: null, method: null });
   const clearSearch = () => {
     setQInput('');
