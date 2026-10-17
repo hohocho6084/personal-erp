@@ -3,6 +3,7 @@ import { Outlet, useLocation, useMatches } from 'react-router';
 import { useBreakpoint } from '../../platform/breakpoint';
 import { OverlayHost } from '../../platform/overlay/OverlayHost';
 import { useOverlays } from '../../platform/overlay/store';
+import { useQuickAddShortcuts } from '../../modules/quickadd';
 import { ToastHost } from '../../ui/ToastHost';
 import { BottomNav } from './BottomNav';
 import { Sidebar } from './Sidebar';
@@ -30,6 +31,7 @@ export function AppShell() {
   const location = useLocation();
   const title = (matches.at(-1)?.handle as { title?: string } | undefined)?.title ?? 'MY.ERP';
   const mobile = presentation === 'mobile';
+  useQuickAddShortcuts();
 
   useEffect(() => {
     document.title = `${title} · MY.ERP`;

@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router';
+import { openQuickAddSheet } from '../../modules/quickadd';
 import { openOverlay } from '../../platform/overlay/store';
 import { MoreSheetContent } from './MoreSheet';
 
@@ -15,8 +16,12 @@ export function BottomNav() {
       <NavLink to="/calendar" className={link}>
         <span aria-hidden="true">▤</span>캘린더
       </NavLink>
-      {/* 동작 연결은 DEV-G-02 */}
-      <button type="button" aria-label="빠른 등록" className="min-h-11 flex-1 text-xl text-ink">
+      <button
+        type="button"
+        aria-label="빠른 등록"
+        className="min-h-11 flex-1 text-xl text-ink"
+        onClick={(e) => openQuickAddSheet(e.currentTarget)}
+      >
         ＋
       </button>
       <NavLink to="/finance" className={link}>
