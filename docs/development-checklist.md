@@ -34,7 +34,7 @@
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | DONE | feature/DEV-4-5-recurring (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | PASS 9/9 | d6496b9 (impl 99a8a8f) | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | DONE | feature/DEV-4-4-reports (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 116/116 · e2e @4-4 24 pass) | PASS 9/9 (BUG-4-4-01..03 RESOLVED) | 8de511f (impl b9623ff, fix 0aac9d4) | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | DONE | feature/DEV-6-1-memo (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 127/127 · e2e @6-1 65 pass/1 skip · @G-01 nav pass) | PASS 14/14 (BUG-6-1-01..03 RESOLVED) | f509dff (impl 6ddd2d4, fix 311e26e) | - |
-| DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | QA | feature/DEV-6-2-memo-links | 0/5 | 0/3 | PASS (check · vitest 133/133 · e2e @6-2 39 pass · 회귀 240 pass) | - | - | - |
+| DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | RETEST | feature/DEV-6-2-memo-links | 0/5 | 1/3 | PASS (check · vitest 133/133 · e2e @6-2 39 pass · 회귀 240 pass) | - | - | - |
 | DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-1 | Yes | 설정 › 연동 · 해제 확인 · Sidebar 연동 박스 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-2 | Yes | 설정 › 일반(주 시작일) | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -512,6 +512,7 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
   - L2 Decision: 거래 삭제 시 메모 Link 유지 (DEV-4-1 `transactionsRepo.remove`의 Link 해제 제거). Reason: MEMO1 State D / AC10 "삭제된 거래 Row 유지·Undo 시 정상 복귀"와 TD §11.2 "원본 삭제 시 Link는 남긴다"가 TD-D16 구 문구(Undo Snapshot에 연결 포함)보다 우선. Affected: platform/storage/repositories/transactions · tests/unit/transactions-repo.test.ts
   - L2 Decision: AC11 "삭제된 메모" 비활성 줄은 도달 불가(메모 삭제 = 레코드 삭제 = Link 소멸, 역방향 조회 결과 없음 → 줄 없음). Undo 시 줄이 복원된다. Reason: TD §11.2 "Memo 삭제 = Link 제거". Affected: modules/memo/links/LinkedMemoLines
   - L2 Decision: 카드 둘째 줄은 설명 우선, 설명이 없고 일정+거래 모두 연결이면 두 줄로 모두 표시(정보 숨김 방지). 완료 영역 행에는 바로가기 버튼 없음(Wireframe ⑨). Affected: MemoCard
+  - Fix (a1ca1b7): BUG-6-2-01 메모 삭제 후 5초 Undo 동안 2-4/4-1-1 연결 줄에 비활성 "삭제된 메모"(modules/memo/links/deletedMemos) · L2 Decision 정정: 이전 "도달 불가" 기록 대체 · e2e 42 pass · check PASS(133)
   - L1: 6-2 ↔ 2-4/4-1-1는 `hidesBelow`로 아래 상세를 숨기고 닫으면 그대로 복귀 · 6-2 Detail [열기]→2-4는 닫으면 6-2 복귀(`onClosed`), →4-1-1은 `/finance?tx=` 이동 + returnContext · 만들기 후 복귀는 6-2 Detail(연결됨 확인) · 6-2-1 정렬 = 날짜 최신순 · Fixture `memo-links`
 
 ### DEV-3-1 — 메일 받은편지함 · 상세 · Provider 경계
