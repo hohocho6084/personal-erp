@@ -31,7 +31,7 @@
 | DEV-4-3 | Yes | 거래 입력/수정 Form · 영수증 첨부 · Unsaved · Prefill 계약 | DONE | feature/DEV-4-3-txn-form (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 87/87 · e2e 전체 274 pass/8 skip · @4-3 17×3) | PASS 11/11 | a9b1e83 (impl c7a6312) | - |
 | DEV-4-1-3 | Yes | 카테고리 관리 | DONE | feature/DEV-4-1-3-category-manager (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 91/91 · e2e @4-1-3 17 pass/1 skip · @4-1+@4-3 회귀 pass) | PASS 9/9 (BUG-4-1-3-01 RESOLVED) | 00e1264 (impl 1b9ed90, fix 1910fff) | - |
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | DONE | feature/DEV-4-2-budget (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 96/96 · e2e @4-2 · @G-01 · @4-1+@4-3 회귀 pass) | PASS 7/7 (BUG-REG-01 RESOLVED) | 23de861 (impl c08bb4c, fix 02d9eea) | - |
-| DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | QA | feature/DEV-4-5-recurring | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | - | (impl 99a8a8f) | - |
+| DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | DONE | feature/DEV-4-5-recurring (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | PASS 9/9 | d6496b9 (impl 99a8a8f) | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | TODO | - | 0/5 | 0/3 | - | - | - | - |
