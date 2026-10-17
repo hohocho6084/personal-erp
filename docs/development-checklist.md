@@ -33,7 +33,7 @@
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | DONE | feature/DEV-4-2-budget (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 96/96 · e2e @4-2 · @G-01 · @4-1+@4-3 회귀 pass) | PASS 7/7 (BUG-REG-01 RESOLVED) | 23de861 (impl c08bb4c, fix 02d9eea) | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | DONE | feature/DEV-4-5-recurring (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | PASS 9/9 | d6496b9 (impl 99a8a8f) | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | DONE | feature/DEV-4-4-reports (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 116/116 · e2e @4-4 24 pass) | PASS 9/9 (BUG-4-4-01..03 RESOLVED) | 8de511f (impl b9623ff, fix 0aac9d4) | - |
-| DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | QA | feature/DEV-6-1-memo | 0/5 | 0/3 | PASS (check · vitest 127/127 · e2e @6-1 63 pass · @G-01 회귀 pass) | - | - | - |
+| DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | RETEST | feature/DEV-6-1-memo | 0/5 | 1/3 | PASS (check · vitest 127/127 · e2e @6-1 65 pass/1 skip · @G-01 nav pass) | FAIL→Retest 중 (BUG-6-1-01~03 READY_FOR_RETEST) | impl 6ddd2d4, fix 311e26e | - |
 | DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-1 | Yes | 설정 › 연동 · 해제 확인 · Sidebar 연동 박스 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -476,6 +476,7 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
   - L2 Decision: `ctx=due-today`는 기간·상태 Filter를 대체(칩 n = 선택자 값), 기간/상태를 고르면 ctx 해제. 완료 영역은 Status=완료에서도 기본 접힘 유지(AC04). 한 줄 입력 Prefill = [+ 길게 쓰기]가 입력창 텍스트를 본문으로 전달, 저장 성공 시 입력 비움. Edit에서 Discard(✕/ESC 포함) = Detail 복귀, 변경 없는 ✕ = 완전 닫기. Affected: MemoPage · MemoSheet
   - L1: createdAt/doneAt = 로컬 시각 문자열(`YYYY-MM-DDTHH:mm:ss.SSS`, Z 없음 → 기간 판정이 TimeZone 무관) · 연결(일정/거래) 표시는 "연결됨" 텍스트 최소 표기(Row·열기는 DEV-6-2) · Fixture `memo-basic`(기준 2026-09-16)/`memo-notes-only` · `memos.read/write` fault target · g01.spec의 /memo, /finance/reports 라우트 기대값 갱신(기존 4-4 누락분 보정)
   - 다른 Page 이동 Unsaved: Modal Backdrop이 Sidebar/Nav를 가려 Sheet가 열린 동안 이동 불가(브라우저 뒤로가기는 Sheet 유지)
+  - Fix (311e26e): BUG-6-1-01 [필터 초기화] 항상 노출 · BUG-6-1-02 완료일 "완료 9/15" · BUG-6-1-03 `useBlocker`로 Unsaved New/Edit 시 Page 이동·브라우저 Back에 S11 확인(위 "다른 Page 이동" 기록 정정). e2e Back 케이스는 Mobile skip(하단 Nav에 메모 링크 없음)
   - Changed: domain/memoRules · repositories/memos · modules/memo/** · router · testHooks/testMemoFixtures · tests
 
 ### DEV-6-2 — 메모 ↔ 일정/거래 연결
