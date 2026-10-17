@@ -33,7 +33,7 @@
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | DONE | feature/DEV-4-2-budget (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 96/96 · e2e @4-2 · @G-01 · @4-1+@4-3 회귀 pass) | PASS 7/7 (BUG-REG-01 RESOLVED) | 23de861 (impl c08bb4c, fix 02d9eea) | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | DONE | feature/DEV-4-5-recurring (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | PASS 9/9 | d6496b9 (impl 99a8a8f) | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | DONE | feature/DEV-4-4-reports (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 116/116 · e2e @4-4 24 pass) | PASS 9/9 (BUG-4-4-01..03 RESOLVED) | 8de511f (impl b9623ff, fix 0aac9d4) | - |
-| DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | RETEST | feature/DEV-6-1-memo | 0/5 | 1/3 | PASS (check · vitest 127/127 · e2e @6-1 65 pass/1 skip · @G-01 nav pass) | FAIL→Retest 중 (BUG-6-1-01~03 READY_FOR_RETEST) | impl 6ddd2d4, fix 311e26e | - |
+| DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | DONE | feature/DEV-6-1-memo (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 127/127 · e2e @6-1 65 pass/1 skip · @G-01 nav pass) | PASS 14/14 (BUG-6-1-01..03 RESOLVED) | f509dff (impl 6ddd2d4, fix 311e26e) | - |
 | DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-1 | Yes | 설정 › 연동 · 해제 확인 · Sidebar 연동 박스 | TODO | - | 0/5 | 0/3 | - | - | - | - |
