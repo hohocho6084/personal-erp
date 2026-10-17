@@ -12,8 +12,9 @@ import { repos } from './storage/repositories';
 import { todayStr } from '../domain/dates';
 import { calendarFixtures, type CalendarFixtureName } from './testFixtures';
 import { financeFixtures, type FinanceFixtureName } from './testFinanceFixtures';
+import { memoFixtures, type MemoFixtureName } from './testMemoFixtures';
 
-const allFixtures: Record<string, () => SeedData> = { ...calendarFixtures, ...financeFixtures };
+const allFixtures: Record<string, () => SeedData> = { ...calendarFixtures, ...financeFixtures, ...memoFixtures };
 
 type SeedData = Partial<Record<TableName, unknown[]>>;
 
@@ -26,7 +27,7 @@ export const testHooks = {
     }
   },
   /** 이름 있는 Seed Fixture(예: 'calendar-basic' · 'finance-basic'). 기존 데이터에 추가한다. */
-  async seedFixture(name: CalendarFixtureName | FinanceFixtureName): Promise<void> {
+  async seedFixture(name: CalendarFixtureName | FinanceFixtureName | MemoFixtureName): Promise<void> {
     await testHooks.seed(allFixtures[name]());
   },
   /** QA 보조: 내 카테고리를 비운다(Empty 상태 재현) */
