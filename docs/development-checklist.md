@@ -35,7 +35,7 @@
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | DONE | feature/DEV-4-4-reports (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 116/116 · e2e @4-4 24 pass) | PASS 9/9 (BUG-4-4-01..03 RESOLVED) | 8de511f (impl b9623ff, fix 0aac9d4) | - |
 | DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | DONE | feature/DEV-6-1-memo (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 127/127 · e2e @6-1 65 pass/1 skip · @G-01 nav pass) | PASS 14/14 (BUG-6-1-01..03 RESOLVED) | f509dff (impl 6ddd2d4, fix 311e26e) | - |
 | DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | DONE | feature/DEV-6-2-memo-links (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 133/133 · e2e @6-2 42 pass · 회귀 240 pass) | PASS 9/9 (BUG-6-2-01 RESOLVED) | dfc530b (impl 3377ead, fix a1ca1b7) | - |
-| DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | QA | feature/DEV-3-1-mail | 0/5 | 0/3 | PASS (check · vitest 146/146 · e2e @3-1 28 pass/2 skip · @G-01 30 pass · dist grep 0) | - | impl c1b5cf9 | - |
+| DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | DONE | feature/DEV-3-1-mail (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 146/146 · e2e @3-1 28 pass/2 skip · @G-01 30 pass · dist grep 0) | PASS 12/12 | 70d2e52 (impl c1b5cf9) | - |
 | DEV-5-1 | Yes | 설정 › 연동 · 해제 확인 · Sidebar 연동 박스 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-2 | Yes | 설정 › 일반(주 시작일) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-G-02 | Yes | 빠른 등록(Dropdown/Sheet · 단축키 · 최근 입력) | TODO | - | 0/5 | 0/3 | - | - | - | - |
