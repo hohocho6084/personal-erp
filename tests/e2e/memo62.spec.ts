@@ -260,4 +260,18 @@ test.describe('@6-2 memo links', () => {
     await expect(card(page, 'ml-both')).toBeVisible();
     expect(await memoOf(page, 'ml-both')).toMatchObject({ linkedEventId: 'ev-dentist', linkedTransactionId: 'tx-dental' });
   });
+
+  test('deleting a memo shows disabled "삭제된 메모" on 2-4 during undo, undo restores (AC11 BUG-6-2-01)', async ({ page }) => {
+    await open(page, '/calendar/day/2026-09-18');
+    await page.locator('[data-event-card]', { hasText: '치과 진료' }).click();
+    const d = page.getByRole('dialog', { name: '일정 상세' });
+    await d.getByRole('button', { name: /연결된 메모/ }).click();
+    await sheet(page, '메모 상세').getByRole('button', { name: '삭제' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: '삭제' }).click();
+    await expect(d.getByTestId('linked-memo-deleted')).toHaveText(/삭제된 메모/);
+    await expect(d.getByRole('button', { name: /연결된 메모/ })).toHaveCount(0);
+    await page.getByRole('button', { name: '되돌리기' }).click();
+    await expect(d.getByTestId('linked-memo-title')).toHaveText('“치과 다시 예약하기”');
+    await expect(d.getByTestId('linked-memo-deleted')).toHaveCount(0);
+  });
 });

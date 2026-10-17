@@ -15,6 +15,7 @@ import { showToast } from '../../platform/toast';
 import { pushUndo } from '../../platform/undo';
 import { Button } from '../../ui/Button';
 import { DatePicker } from '../../ui/DatePicker';
+import { clearMemoDeleted, markMemoDeleted } from './links/deletedMemos';
 import { createLinked } from './links/createLinked';
 import { LinkRows } from './links/LinkRows';
 import { openLinkPicker } from './links/LinkPicker';
@@ -108,12 +109,15 @@ function Detail({ memo, onEdit, close }: { memo: MemoRecord; onEdit: () => void;
       showToast({ message: '메모를 삭제하지 못했습니다.', durationMs: 5000, action: { label: '재시도', onClick: () => remove() } });
       return;
     }
+    markMemoDeleted(memo);
     close();
     pushUndo({
       message: '메모가 삭제되었습니다.',
+      finalize: () => clearMemoDeleted(memo.id),
       restore: async () => {
         try {
           await memosRepo.save(memo);
+          clearMemoDeleted(memo.id);
         } catch {
           showToast({ message: '메모를 되돌리지 못했습니다.' });
         }
