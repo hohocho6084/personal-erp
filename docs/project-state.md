@@ -7,7 +7,7 @@
 - Stage Status: IN_PROGRESS · dev-lead Stage 7 루프(DEV-G-01부터 Dependency 순서) · 완료 후 Stage 8 Final Regression 자동 진행
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
 - Active Agent: fullstack-dev
-- Active Work Unit: DEV-4-4
+- Active Work Unit: DEV-6-1
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
