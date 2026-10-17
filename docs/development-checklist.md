@@ -33,7 +33,7 @@
 | DEV-4-2 | Yes | 예산 현황 · 예산 설정 Sheet | DONE | feature/DEV-4-2-budget (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 96/96 · e2e @4-2 · @G-01 · @4-1+@4-3 회귀 pass) | PASS 7/7 (BUG-REG-01 RESOLVED) | 23de861 (impl c08bb4c, fix 02d9eea) | - |
 | DEV-4-5 | Yes | 예정·반복 결제 · 설정 Sheet · 지출로 기록 | DONE | feature/DEV-4-5-recurring (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 111/111 · e2e @4-5 34 pass/2 skip · @G-01+@4-1+@4-3+@4-2+@4-1-3 회귀 pass) | PASS 9/9 | d6496b9 (impl 99a8a8f) | - |
 | DEV-4-4 | Yes | 리포트(월별 추이 · 카테고리별) | DONE | feature/DEV-4-4-reports (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 116/116 · e2e @4-4 24 pass) | PASS 9/9 (BUG-4-4-01..03 RESOLVED) | 8de511f (impl b9623ff, fix 0aac9d4) | - |
-| DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-6-1 | Yes | 메모·할 일 목록 · 시트(New/Detail/Edit/삭제) | QA | feature/DEV-6-1-memo | 0/5 | 0/3 | PASS (check · vitest 127/127 · e2e @6-1 63 pass · @G-01 회귀 pass) | - | - | - |
 | DEV-6-2 | Yes | 메모 ↔ 일정/거래 연결 · 연결 선택 · 역방향 표시 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-3-1 | Yes | 메일 받은편지함 · 상세 · MailProvider 경계 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-1 | Yes | 설정 › 연동 · 해제 확인 · Sidebar 연동 박스 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -470,6 +470,13 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 중간 — 기간 기준일 규칙, Dirty/Return Context 조합.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → PASS (typecheck·lint·vitest 127/127·build) · `npx playwright test --grep "@6-1"` → 63 pass (3 Viewport × 21) · `--grep "@G-01"` → pass · Ref: tests/e2e/memo61.spec.ts · tests/unit/memo-rules.test.ts
+  - 공개 API: `openMemoSheet({mode:'new',body?,onSaved?,returnTo?} | {mode:'detail',memoId})` · `countDueTodayOpenTasks(memos, today)` (`modules/memo/index.ts`, 구현 `domain/memoRules.ts`)
+  - L2 Decision: 6-2 = `modal` kind(Desktop Modal+Backdrop / Mobile 전체높이 Sheet), Detail↔Edit는 같은 Overlay 내 전환. Reason: AC14 Backdrop 닫기·MEMO1 S1 "하나의 Sheet". Affected: modules/memo/openMemoSheet · MemoSheet
+  - L2 Decision: `ctx=due-today`는 기간·상태 Filter를 대체(칩 n = 선택자 값), 기간/상태를 고르면 ctx 해제. 완료 영역은 Status=완료에서도 기본 접힘 유지(AC04). 한 줄 입력 Prefill = [+ 길게 쓰기]가 입력창 텍스트를 본문으로 전달, 저장 성공 시 입력 비움. Edit에서 Discard(✕/ESC 포함) = Detail 복귀, 변경 없는 ✕ = 완전 닫기. Affected: MemoPage · MemoSheet
+  - L1: createdAt/doneAt = 로컬 시각 문자열(`YYYY-MM-DDTHH:mm:ss.SSS`, Z 없음 → 기간 판정이 TimeZone 무관) · 연결(일정/거래) 표시는 "연결됨" 텍스트 최소 표기(Row·열기는 DEV-6-2) · Fixture `memo-basic`(기준 2026-09-16)/`memo-notes-only` · `memos.read/write` fault target · g01.spec의 /memo, /finance/reports 라우트 기대값 갱신(기존 4-4 누락분 보정)
+  - 다른 Page 이동 Unsaved: Modal Backdrop이 Sidebar/Nav를 가려 Sheet가 열린 동안 이동 불가(브라우저 뒤로가기는 Sheet 유지)
+  - Changed: domain/memoRules · repositories/memos · modules/memo/** · router · testHooks/testMemoFixtures · tests
 
 ### DEV-6-2 — 메모 ↔ 일정/거래 연결
 - Scope: `[일정으로]` `[지출로]` `[지출 열기]` 카드 바로가기, 6-2 Edit의 만들기·연결 해제·기존 항목 연결(6-2-1 Modal/Sheet), 연결 한도·삭제된 원본·역방향 표시(2-4 · 4-1-1의 "연결된 메모"), Memo 삭제/Undo 시 Link 처리.

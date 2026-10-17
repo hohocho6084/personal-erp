@@ -5,6 +5,7 @@ import { FinancePage } from '../modules/finance/list/FinancePage';
 import { BudgetPage } from '../modules/finance/budget/BudgetPage';
 import { ReportsPage } from '../modules/finance/reports/ReportsPage';
 import { RecurringPage } from '../modules/finance/recurring/RecurringPage';
+import { MemoPage } from '../modules/memo/MemoPage';
 import { MonthView } from '../modules/calendar/MonthView';
 import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
 
@@ -43,7 +44,7 @@ export const routes: RouteObject[] = [
           { path: 'data', ...page('설정 · 데이터 관리', '5-3') },
         ],
       },
-      { path: 'memo', ...page('메모·할 일', '6-1') },
+      { path: 'memo', element: <MemoPage />, handle: { title: '메모·할 일' } },
       { path: '*', element: <NotFound />, handle: { title: '페이지를 찾을 수 없습니다' } },
     ],
   },
