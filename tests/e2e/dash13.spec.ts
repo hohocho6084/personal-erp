@@ -345,4 +345,12 @@ test.describe('@1-3 widget drawer — Mobile', () => {
     await page.reload();
     await expect(widget(page, 'monthCalendar')).toBeVisible();
   });
+  test('BUG-REG-05 Sheet 의 ✕ 에 Focus 가 있어도 Escape 로 닫히고 호출 요소로 Focus 복귀', async ({ page }) => {
+    await setup(page, null);
+    await openDrawer(page);
+    await page.getByRole('dialog', { name: '위젯 추가' }).getByRole('button', { name: /닫기/ }).focus();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: '위젯 추가' })).toHaveCount(0);
+    await expect(page.getByTestId('widget-add-open')).toBeFocused();
+  });
 });
