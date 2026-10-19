@@ -11,6 +11,7 @@ import { InlineError, Skeleton } from '../../../../ui/StatePrimitives';
 import { openMemoSheet } from '../../../memo';
 import { useLinkTargets, type LinkTargets } from '../../../memo/links/useLinkTargets';
 import { useMemoData } from '../../../memo/useMemoData';
+import { useEditChrome } from '../../edit/EditChrome';
 import { WidgetFrame } from '../../WidgetFrame';
 import type { WidgetVariant } from '../../variants';
 
@@ -74,6 +75,7 @@ function MemoRow({ memo, targets, done }: { memo: MemoRecord; targets?: LinkTarg
 
 export function MemoWidget({ variant }: { variant: WidgetVariant }) {
   const { loading, error, retry, data } = useMemoData();
+  const editing = useEditChrome() !== null;
   const memos = data ?? [];
   const { active, done } = splitMemos(memos);
   const shownActive = active.slice(0, COUNT[variant]);
@@ -143,6 +145,11 @@ export function MemoWidget({ variant }: { variant: WidgetVariant }) {
   if (wide)
     return (
       <WidgetFrame id={ID} sizeLabel={variant} title={title} footer={footer}>
+        {editing ? (
+          <p data-testid="memo-widget-locked" className="mb-1 flex h-8 items-center text-sm text-text/70">
+            편집 중에는 입력할 수 없습니다
+          </p>
+        ) : (
         <div className="mb-1 flex items-center gap-2">
           <input
             type="text"
@@ -171,6 +178,7 @@ export function MemoWidget({ variant }: { variant: WidgetVariant }) {
             + 길게 쓰기
           </button>
         </div>
+        )}
         {fail && (
           <p role="alert" className="text-xs text-warning-ink">
             저장하지 못했습니다. 다시 시도해 주세요.
