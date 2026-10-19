@@ -4,6 +4,8 @@ import { footprintOf } from '../../domain/widgetRegistry';
 import { useBreakpoint } from '../../platform/breakpoint';
 import { useDashboardLayout } from '../../platform/storage/dashboardLayoutStore';
 import { EmptyState } from '../../ui/StatePrimitives';
+import { AddDropPlaceholder, useAddDragPreview } from './drawer/useAddDragPreview';
+import { useDrawerStore } from './drawer/drawerStore';
 import { DesktopEditGrid } from './edit/DesktopEditGrid';
 import { useDashboardUi } from './edit/editStore';
 import { MobileEditList } from './edit/MobileEditList';
@@ -23,6 +25,7 @@ export function WidgetGrid() {
   const ensureMobile = useDashboardLayout((s) => s.ensureMobile);
   const mobile = presentation === 'mobile';
   const editing = useDashboardUi((s) => s.editing);
+  const highlight = useDrawerStore((s) => s.highlight);
 
   // 모바일 Layout 은 처음 모바일로 렌더되는 순간 Desktop 순서로 만들어 저장한다(TD-A05)
   const hasMobile = stored.mobile !== null;
@@ -39,7 +42,7 @@ export function WidgetGrid() {
     return (
       <div data-testid="widget-grid" data-mode="mobile" className="flex flex-col gap-4">
         {list.map((i) => (
-          <div key={i.id} data-widget-slot={i.id}>
+          <div key={i.id} data-widget-slot={i.id} data-highlight={highlight === i.id ? 'true' : undefined} className={highlight === i.id ? HIGHLIGHT : undefined}>
             <WidgetBody id={i.id} variant={i.size} />
           </div>
         ))}
@@ -47,8 +50,17 @@ export function WidgetGrid() {
     );
   }
 
+  return <DesktopGrid />;
+}
+
+const HIGHLIGHT = 'rounded-card ring-2 ring-ink ring-offset-2 transition-shadow';
+
+function DesktopGrid() {
+  const stored = useDashboardLayout((s) => s.stored);
+  const highlight = useDrawerStore((s) => s.highlight);
   const items = resolveDesktop(stored);
-  if (items.length === 0) return <EmptyDashboard />;
+  const { display, placeholder, active } = useAddDragPreview(items);
+  if (items.length === 0 && !active) return <EmptyDashboard />;
   return (
     <div
       data-testid="widget-grid"
@@ -58,16 +70,18 @@ export function WidgetGrid() {
         gridTemplateColumns: 'repeat(var(--grid-cols), minmax(0, 1fr))',
         gridAutoRows: 'var(--grid-row)',
         gap: 'var(--grid-gap)',
+        minHeight: items.length === 0 ? 'calc(var(--grid-row) * 3)' : undefined,
       }}
     >
-      {items.map((i) => {
+      {display.map((i) => {
         const fp = footprintOf(i.id, i.size)!;
         return (
-          <div key={i.id} data-widget-slot={i.id} style={{ gridColumn: `${i.x + 1} / span ${fp.w}`, gridRow: `${i.y + 1} / span ${fp.h}`, minHeight: 0 }}>
+          <div key={i.id} data-widget-slot={i.id} data-highlight={highlight === i.id ? 'true' : undefined} className={highlight === i.id ? HIGHLIGHT : undefined} style={{ gridColumn: `${i.x + 1} / span ${fp.w}`, gridRow: `${i.y + 1} / span ${fp.h}`, minHeight: 0 }}>
             <WidgetBody id={i.id} variant={i.size} />
           </div>
         );
       })}
+      {placeholder && <AddDropPlaceholder rect={placeholder} />}
     </div>
   );
 }

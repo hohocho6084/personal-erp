@@ -44,7 +44,7 @@
 | DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | DONE | feature/DEV-1-1-dashboard-home (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 197/197 · e2e @1-1 + @G-02/03/04 143 pass/16 skip · g01 보정) | PASS 15/15 (QA-1-1-15 = 4-2 AC06 재확인 추가) | f13532a (impl fffdee4, fix 2b7f127) | - |
 | DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | DONE | feature/DEV-1-1-W-finance-memo-widgets (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 201/201 · e2e @1-1-W + @1-1 + @G-01 107 pass/25 skip) | PASS 8/8 | 0c8f5ee (impl 3c64a13) | - |
 | DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | DONE | feature/DEV-1-2-edit-mode (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 229/229 · e2e @1-2 21 pass/15 skip · 회귀 dash11/11w/g01 107 pass) | PASS 13/13 (BUG-1-2-01 RESOLVED) | 30abeb0 | - |
-| DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | QA | feature/DEV-1-3-widget-drawer | 0/5 | 0/3 | PASS (check · vitest 237/237 · e2e @1-3 21 pass/15 skip · 회귀 dash11/11w/12/g01 pass) | - | - | - |
 | DEV-5-3 | Yes | 설정 › 데이터 관리(JSON 내보내기·가져오기) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 
 ## 실행 순서 · 의존성 (요약)
@@ -808,6 +808,10 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 중간 — Drawer→Grid 간 DnD(dnd-kit DragOverlay across containers), Preview 컴포넌트 재사용.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → typecheck/lint OK · vitest 237/237 · build OK / `npx playwright test tests/e2e/dash13.spec.ts` → 21 pass, 15 skip(Viewport 해당 없음) / 회귀 `dash11 dash11w dash12 g01` pass → tests/e2e/dash13.spec.ts · tests/unit/widget-drawer.test.ts
+  - Decision(L2): Drag Add 는 dnd-kit 대신 자체 Pointer 이벤트(Drawer 가 편집 Grid 의 DndContext 밖이라 · 일반 모드에도 동작해야 함). Layout Engine previewDrop/placeAt 그대로 사용. Pointer 아래 칸 = 추가 위젯의 좌상단 칸. Reason: 일반/편집 모드 공통 · Context 분리. Affected: drawer/PreviewCard.tsx · useAddDragPreview.tsx · WidgetGrid · DesktopEditGrid
+  - Decision(L2): Mobile [선택] = 즉시 맨 아래 Standard 추가 후 Sheet 닫음, [미리보기]는 Compact/Standard 탭 인라인(추가 동작 없음). Desktop [선택] = Size Preview 고정 열기, Preview Card 클릭/Enter/Space = Click Add. Reason: AC03/05/07/08 해석. Affected: drawer/WidgetDrawer.tsx
+  - Decision(L1): 추가 결과 aria-live 는 DashboardPage 의 role=status(add-live), 강조 1.8초 ring.
 
 ### DEV-5-3 — 설정 › 데이터 관리 (JSON 내보내기 · 가져오기)
 - Scope: `/settings/data` 내보내기/가져오기 전체 State(A–G), 백업 직렬화·zod 검증·단일 Transaction 대체 복원, 영수증 제외 처리, Layout/설정 포함.

@@ -1,15 +1,25 @@
 import { useEffect } from 'react';
+import { WidgetDrawer } from './drawer/WidgetDrawer';
+import { useDrawerStore } from './drawer/drawerStore';
 import { EditBar } from './edit/EditBar';
 import { useDashboardUi } from './edit/editStore';
 import { KpiRow } from './KpiRow';
 import { WidgetGrid } from './WidgetGrid';
 
-/** 1-1 대시보드 홈: 고정 KPI 4 + "내 대시보드" 영역 + 편집 모드(1-2-x). 위젯 추가 Drawer 동작은 DEV-1-3. */
+/** 1-1 대시보드 홈: 고정 KPI 4 + "내 대시보드" 영역 + 편집 모드(1-2-x) + 위젯 추가 Drawer(1-3-x). */
 export default function DashboardPage() {
   const editing = useDashboardUi((s) => s.editing);
   const setEditing = useDashboardUi((s) => s.setEditing);
   // 편집 State 는 Page 를 떠나면 꺼진다(복원하지 않음)
-  useEffect(() => () => useDashboardUi.setState({ editing: false, live: '' }), []);
+  useEffect(
+    () => () => {
+      useDashboardUi.setState({ editing: false, live: '' });
+      useDrawerStore.setState({ open: false, addDrag: null, live: '', highlight: null });
+    },
+    [],
+  );
+  const addLive = useDrawerStore((s) => s.live);
+  const openDrawer = () => useDrawerStore.getState().setOpen(true);
   return (
     <div data-testid="dashboard-page" className="flex flex-col gap-6">
       <h1 className="sr-only">대시보드</h1>
@@ -28,8 +38,7 @@ export default function DashboardPage() {
               </h2>
               <p className="text-xs text-text/70">위젯 배치는 내가 정한다</p>
             </div>
-            {/* 위젯 추가 Drawer 는 DEV-1-3 */}
-            <button type="button" disabled className="min-h-9 rounded-control border border-ink/30 px-3 text-sm text-ink disabled:opacity-60">
+            <button type="button" data-testid="widget-add-open" onClick={openDrawer} className="min-h-9 rounded-control border border-ink/30 px-3 text-sm text-ink hover:bg-surface-1">
               + 위젯 추가
             </button>
             <button type="button" onClick={() => setEditing(true)} className="min-h-9 rounded-control border border-ink/30 px-3 text-sm text-ink hover:bg-surface-1">
@@ -39,6 +48,10 @@ export default function DashboardPage() {
         )}
         <WidgetGrid />
       </section>
+      <p role="status" aria-live="polite" data-testid="add-live" className="sr-only">
+        {addLive}
+      </p>
+      <WidgetDrawer />
     </div>
   );
 }
