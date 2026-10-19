@@ -52,7 +52,8 @@ const gridPoint = async (page: Page, col: number, row: number) => {
 };
 
 test.describe('@1-2 edit mode — Desktop', () => {
-  test.beforeEach((_fixtures, info) => {
+  // eslint-disable-next-line no-empty-pattern -- Playwright 은 첫 인자에 구조 분해 패턴을 요구한다
+  test.beforeEach(({}, info) => {
     test.skip(info.project.name === 'mobile', 'Desktop 편집');
   });
 
@@ -240,7 +241,8 @@ test.describe('@1-2 edit mode — Desktop', () => {
 });
 
 test.describe('@1-2 edit mode — Mobile', () => {
-  test.beforeEach((_fixtures, info) => {
+  // eslint-disable-next-line no-empty-pattern -- Playwright 은 첫 인자에 구조 분해 패턴을 요구한다
+  test.beforeEach(({}, info) => {
     test.skip(info.project.name !== 'mobile', 'Mobile 편집');
   });
 
