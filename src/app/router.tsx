@@ -9,6 +9,7 @@ import { MailPage } from '../modules/mail/MailPage';
 import { IntegrationsPage } from '../modules/settings/integrations/IntegrationsPage';
 import { MemoPage } from '../modules/memo/MemoPage';
 import { SearchPage } from '../modules/search';
+import DashboardPage from '../modules/dashboard/DashboardPage';
 import { MonthView } from '../modules/calendar/MonthView';
 import { GeneralPage } from '../modules/settings/general/GeneralPage';
 import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
@@ -23,7 +24,7 @@ export const routes: RouteObject[] = [
   {
     element: <AppShell />,
     children: [
-      { index: true, ...page('대시보드', '1-1') },
+      { index: true, element: <DashboardPage />, handle: { title: '대시보드' } },
       { path: 'search', element: <SearchPage />, handle: { title: '통합 검색' } },
       { path: 'calendar', element: <MonthView />, handle: { title: '캘린더' } },
       { path: 'calendar/day/:date', element: <DayView />, handle: { title: '캘린더 일 뷰' } },

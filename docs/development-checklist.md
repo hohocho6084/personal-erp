@@ -41,7 +41,7 @@
 | DEV-G-02 | Yes | 빠른 등록(Dropdown/Sheet · 단축키 · 최근 입력) | DONE | feature/DEV-G-02-quickadd (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 151/151 · @G-02 40 pass/5 skip) | PASS 7/7 | d1db2a5 (impl c153f9a) | - |
 | DEV-G-03 | Yes | 알림 패널 | DONE | feature/DEV-G-03-notifications (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 165/165 · @G-03 54 pass(2회) · @G-01 30/30 · @G-02+@5-1+@4-5+@2-3 회귀 pass; Fix 871be33: check PASS · @G-03+@G-01+@G-02 97 pass/5 skip · @4-1+@4-3+@6-1 222 pass(1 flaky, 단독 재실행 pass)) | PASS 8/8 (BUG-G-03-01~03·BUG-REG-02 RESOLVED) | 010824f (impl 0a1096d, fix 871be33) | - |
 | DEV-G-04 | Yes | 통합 검색 | DONE | feature/DEV-G-04-search (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 174/174 · @G-04 27 pass(x3 반복 81 pass) · @G-01+@G-02+@G-03 97 pass/5 skip) | PASS 8/8 | 3806506 (impl c45076f) | - |
-| DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | QA | feature/DEV-1-1-dashboard-home | 0/5 | 0/3 | PASS (check · vitest 197/197 · e2e @1-1 + @G-02/03/04 143 pass/16 skip · g01 보정) | - | - | - |
 | DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -709,6 +709,13 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 높음 — 위젯별 Footprint/정보량 Size Config의 단일 원본화, Density 규칙 준수, 미구현 위젯 Placeholder 임시 처리(R6). `--grid-row` 초기값 확인·조정.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → typecheck/lint/vitest 197/197(신규 dashboardLayout·widgetRegistry·kpi 17)/build PASS · `npx playwright test --grep "@1-1|@G-02|@G-03|@G-04"` → 143 pass/16 skip(Viewport 한정 skip) · g01/cal21/mail31/memo61 회귀 166 pass → tests/e2e/dash11.spec.ts
+  - 구현 위치: `src/modules/dashboard/**` · `src/domain/{widgetRegistry,dashboardLayout,dashboardKpi}.ts` · `src/platform/storage/dashboardLayoutStore.ts`(Zustand 미러 · 모바일 Layout 최초 생성 저장)
+  - WidgetPlaceholder 대상 4종(DEV-1-1-W에서 제거): 카테고리별 지출(categorySpending) · 다가오는 결제(upcomingPayments) · 예산 현황(budgetStatus) · 메모(memo). Default Layout 기준 실제 렌더 Placeholder = 3(categorySpending · upcomingPayments · memo), budgetStatus는 위젯 추가(DEV-1-3) 후에만 노출.
+  - Decision (L1): `--grid-row` 112px 유지 — 2행(240px)에 Medium 타임라인/메일/월간 캘린더가 Header+Row+CTA까지 들어감을 스크린샷으로 확인. Reason: TD §14.4 초기값 충족. Affected: tokens.css 변경 없음.
+  - Decision (L1): 타임라인 "비어 있음" 행 = 08:00–22:00 내 첫 60분 이상 빈 구간 시작 시각 1줄(일정 건수에 미포함). Reason: Product에 기준 시각 없음, 샘플은 일정 사이 1줄. Affected: widgets/TimelineWidget.tsx.
+  - Decision (L1): KPI/위젯은 `<header>/<footer>` 대신 div 사용(G-01 landmark 규칙 header 1개 유지) · 위젯 추가/편집 버튼은 자리만(disabled, DEV-1-3/1-2). g01.spec의 `/` Placeholder 기대를 dashboard-page로 보정.
+  - 4-2 AC06(대시보드 예산 KPI 갱신): e2e "Live update without reload" 에서 예산 수정 저장 후 SPA 복귀 시 95%/₩60,000 남음 · 대시보드 표시 중 예산 변경 시 즉시 31% 반영 확인(QA 재확인 대상: QA-1-1-15)
 
 ### DEV-1-1-W — 대시보드 가계부 · 메모 위젯
 - Scope: 카테고리별 지출(S/M/L) · 다가오는 결제(S/M/L) · 예산 현황(S/M, 선택 추가) · 메모(M/W) 위젯 본문과 Mobile Compact/Standard 변형, 메모 한 줄 입력·체크·바로가기. WidgetPlaceholder 제거.
