@@ -91,6 +91,7 @@ test.describe('@G-01 navigation', () => {
       else if (r === '/mail') await expect(page.getByTestId('mail-page')).toBeVisible(); // 3-1 은 DEV-3-1 에서 구현
       else if (r === '/settings/integrations') await expect(page.getByTestId('integrations-page')).toBeVisible(); // 5-1 은 DEV-5-1 에서 구현
       else if (r === '/memo') await expect(page.getByTestId('memo-page')).toBeVisible(); // 6-1 은 DEV-6-1 에서 구현
+      else if (r.startsWith('/search')) await expect(page.getByTestId('search-page')).toBeVisible(); // 1-1-4 는 DEV-G-04 에서 구현
       else if (r === '/settings/general') await expect(page.getByTestId('general-page')).toBeVisible(); // 5-2 는 DEV-5-2 에서 구현
       else await expect(page.getByTestId('route-placeholder')).toBeVisible();
     }
