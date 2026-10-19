@@ -43,7 +43,7 @@
 | DEV-G-04 | Yes | 통합 검색 | DONE | feature/DEV-G-04-search (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 174/174 · @G-04 27 pass(x3 반복 81 pass) · @G-01+@G-02+@G-03 97 pass/5 skip) | PASS 8/8 | 3806506 (impl c45076f) | - |
 | DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | DONE | feature/DEV-1-1-dashboard-home (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 197/197 · e2e @1-1 + @G-02/03/04 143 pass/16 skip · g01 보정) | PASS 15/15 (QA-1-1-15 = 4-2 AC06 재확인 추가) | f13532a (impl fffdee4, fix 2b7f127) | - |
 | DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | DONE | feature/DEV-1-1-W-finance-memo-widgets (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 201/201 · e2e @1-1-W + @1-1 + @G-01 107 pass/25 skip) | PASS 8/8 | 0c8f5ee (impl 3c64a13) | - |
-| DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | IN_PROGRESS | feature/DEV-1-2-edit-mode | 0/5 | 0/3 | - | - | - | - |
 | DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-3 | Yes | 설정 › 데이터 관리(JSON 내보내기·가져오기) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 
@@ -778,6 +778,9 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: Yes — Dashboard 편집 경험(드래그·리사이즈·초기화) Module 경계 Preview.
 - Technical Risk: 높음 — Layout Engine 규칙(연쇄 Reflow/Compact)과 Pointer 입력/DragOverlay/Scroll 상호작용, 모바일 Long-press. Engine 먼저 구현·테스트하고 UI 연결.
 - Evidence: (Command → Result → Reference)
+  - Engine 먼저: `npx vitest run dashboardLayout` → 2 files / 43 tests PASS(Unit 예제 + Property 무작위 200×40단계) → tests/unit/dashboardLayoutEngine.test.ts · src/domain/dashboardLayout.ts
+  - Decision(L2): Drop/Resize 한 위젯은 놓은 열(x)을 유지하고 위로만 Compact(pinned), 나머지는 위→왼쪽 Compact. Reason: 서로 자리 교환·왼쪽 빈칸 의도 유지(TD §9.3 "이동 위젯이 그 위치를 차지"). Affected: dashboardLayout.ts `compact(layout, pinnedId)`
+  - Decision(L1): 접근성 이동 moveBy = 위치가 실제로 바뀌는 가장 가까운 칸까지 시도, 없으면 변경 없음. 제거 시 Compact.
 
 ### DEV-1-3 — 위젯 추가 Drawer · Size Preview · Drag/Click Add
 - Scope: `[+ 위젯 추가]` Drawer(일반/편집 모드 공통), 위젯 목록(카테고리 순서 = 사이드바 모듈 순), 검색, 추가됨 Dimmed, Size Preview Panel(실제 UI, 지원 Size 탭, Footprint 표기), Drag Add(Primary) / Click Add(접근성 보조), Mobile Click Add.
