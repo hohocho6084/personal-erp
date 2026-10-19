@@ -138,6 +138,13 @@ function Body({ mobile, onClose }: { mobile: boolean; onClose(): void }) {
     if (!mobile) searchRef.current?.focus();
   }, [mobile]);
   const sections = drawerSections(query);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // Drag Add 중에는 Drawer 를 잠시 숨겨 가려진 Grid 칸에도 놓을 수 있게 한다
+  const dragging = useDrawerStore((s) => s.addDrag !== null);
+  useEffect(() => {
+    const aside = rootRef.current?.closest('aside');
+    if (aside) aside.style.visibility = dragging ? 'hidden' : '';
+  }, [dragging]);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -166,7 +173,7 @@ function Body({ mobile, onClose }: { mobile: boolean; onClose(): void }) {
   };
 
   return (
-    <div role="presentation" data-testid="widget-drawer" onKeyDown={onKeyDown} className="flex flex-col gap-4">
+    <div ref={rootRef} role="presentation" data-testid="widget-drawer" onKeyDown={onKeyDown} className="flex flex-col gap-4">
       <input
         type="search"
         aria-label="위젯 검색"

@@ -20,10 +20,8 @@ export function cellMetrics(): { colW: number; rowH: number; gap: number } {
   return { colW: Math.max(120, (w - gap * (GRID_COLS - 1)) / GRID_COLS), rowH: 112, gap };
 }
 
-/** Pointer 아래 Grid 칸. Grid 밖이거나 Drawer 위면 null (놓아도 추가되지 않음) */
+/** Pointer 아래 Grid 칸. Grid 밖이면 null (놓아도 추가되지 않음). 끄는 동안 Drawer 는 숨겨져 Drawer 아래 칸에도 놓을 수 있다 */
 function cellAt(clientX: number, clientY: number): { x: number; y: number } | null {
-  const drawer = document.querySelector('[data-testid="widget-drawer"]')?.closest('aside');
-  if (drawer && clientX >= drawer.getBoundingClientRect().left) return null;
   const grid = document.querySelector<HTMLElement>('[data-testid="widget-grid"][data-mode="desktop"]');
   if (!grid) return null;
   const m = measure(grid);

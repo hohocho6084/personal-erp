@@ -294,6 +294,26 @@ test.describe('@1-3 widget drawer — Desktop/Tablet', () => {
   });
 });
 
+test.describe('@1-3 BUG-1-3-01 Drawer 아래 칸 Drop', () => {
+  test('오른쪽 끝 열(Drawer 아래)에도 Drag Add', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'Desktop/Tablet');
+    await setup(page, null);
+    await openDrawer(page);
+    await item(page, 'memo').getByRole('button', { name: '메모 미리보기' }).waitFor();
+    await item(page, 'budgetStatus').getByRole('button', { name: '예산 현황 선택' }).click();
+    const cb = (await page.getByTestId('preview-card').boundingBox())!;
+    await page.mouse.move(cb.x + 30, cb.y + 30);
+    await page.mouse.down();
+    const p = await gridPoint(page, 3, 0);
+    await page.mouse.move(p.x, p.y, { steps: 12 });
+    await expect(page.getByTestId('add-drop-placeholder')).toBeVisible();
+    await page.mouse.up();
+    const it = await desktopItem(page, 'budgetStatus');
+    expect(it!.x + 2).toBeLessThanOrEqual(4);
+    await expect(page.getByRole('dialog', { name: '위젯 추가' })).toBeVisible();
+  });
+});
+
 test.describe('@1-3 widget drawer — Mobile', () => {
   // eslint-disable-next-line no-empty-pattern -- Playwright 은 첫 인자에 구조 분해 패턴을 요구한다
   test.beforeEach(({}, info) => {
