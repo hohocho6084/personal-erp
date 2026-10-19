@@ -11,15 +11,11 @@ import { MemoPage } from '../modules/memo/MemoPage';
 import { SearchPage } from '../modules/search';
 import DashboardPage from '../modules/dashboard/DashboardPage';
 import { MonthView } from '../modules/calendar/MonthView';
+import { DataPage } from '../modules/settings/data/DataPage';
 import { GeneralPage } from '../modules/settings/general/GeneralPage';
-import { FinanceLayout, NotFound, RoutePlaceholder, SettingsLayout } from './pages/pages';
+import { FinanceLayout, NotFound, SettingsLayout } from './pages/pages';
 
 // Screen ID ↔ Route (TD §4). 구현 전 Unit은 RoutePlaceholder.
-const page = (title: string, screenId: string) => ({
-  element: <RoutePlaceholder title={title} screenId={screenId} />,
-  handle: { title },
-});
-
 export const routes: RouteObject[] = [
   {
     element: <AppShell />,
@@ -46,7 +42,7 @@ export const routes: RouteObject[] = [
           { index: true, element: <Navigate to="/settings/integrations" replace /> },
           { path: 'integrations', element: <IntegrationsPage />, handle: { title: '설정 · 연동' } },
           { path: 'general', element: <GeneralPage />, handle: { title: '설정 · 일반' } },
-          { path: 'data', ...page('설정 · 데이터 관리', '5-3') },
+          { path: 'data', element: <DataPage />, handle: { title: '설정 · 데이터 관리' } },
         ],
       },
       { path: 'memo', element: <MemoPage />, handle: { title: '메모·할 일' } },
