@@ -73,6 +73,7 @@ test.describe('@G-01 navigation', () => {
   });
 
   test('NotFound and every route renders without console errors', async ({ page }) => {
+    test.slow(); // 17개 route 순차 goto
     const errors: string[] = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
