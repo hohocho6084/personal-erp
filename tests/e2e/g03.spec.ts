@@ -106,9 +106,9 @@ test.describe('@G-03 notifications', () => {
     await expect(f.getByLabel(/메모/)).toHaveValue('');
     await f.getByRole('button', { name: '취소' }).click();
     await expect(f).toHaveCount(0);
-    await expect(badge(page)).toBeVisible();
+    await expect(badge(page)).toHaveText('4'); // 취소하면 알림 상태 그대로(읽음 처리 안 됨)
     await bell(page).click();
-    await expect(items(page).filter({ hasText: '카드 대금' })).toHaveCount(1);
+    await expect(items(page).filter({ hasText: '카드 대금' })).toHaveAttribute('data-unread', 'true');
     await page.keyboard.press('Escape');
     await bell(page).click();
     await items(page).nth(1).getByRole('button', { name: '카드 대금 지출로 기록' }).click();
@@ -126,6 +126,9 @@ test.describe('@G-03 notifications', () => {
     await items(page).nth(1).getByRole('button', { name: '카드 대금 나중에' }).click();
     await expect(items(page).filter({ hasText: '카드 대금' })).toHaveCount(0);
     await expect(badge(page)).toHaveText('3');
+    await page.keyboard.press('Escape'); // 나중에 후에도 Focus 가 Panel 안에 있어 ESC 로 닫힌다
+    await expect(panel(page)).toHaveCount(0);
+    await bell(page).click();
     for (const [t, shown] of [['2026-09-18T20:00', false], ['2026-09-19T07:59', false], ['2026-09-19T08:00', true]] as const) {
       await page.evaluate((x) => window.__myerp.setNow(x), t);
       await page.keyboard.press('Escape');
@@ -172,6 +175,10 @@ test.describe('@G-03 notifications', () => {
     await expect(panel(page)).toBeVisible();
     expect(await page.evaluate(() => !!document.activeElement?.closest('[role=dialog]'))).toBe(true);
     if (mobile) {
+      const bb = (await bell(page).boundingBox())!;
+      expect(Math.min(bb.width, bb.height)).toBeGreaterThanOrEqual(44);
+      const cb = (await panel(page).getByRole('button', { name: '닫기' }).boundingBox())!;
+      expect(Math.min(cb.width, cb.height)).toBeGreaterThanOrEqual(44);
       await expect(page.getByTestId('backdrop')).toHaveCount(1);
       await expect(page.getByRole('banner')).toContainText('🔔');
     }

@@ -66,7 +66,7 @@ export function NotificationBell() {
         aria-haspopup="dialog"
         aria-expanded={mobile ? undefined : open}
         onClick={toggle}
-        className="relative inline-flex size-9 items-center justify-center rounded-control text-ink hover:bg-surface-1"
+        className="relative inline-flex size-11 md:size-9 items-center justify-center rounded-control text-ink hover:bg-surface-1"
       >
         <span aria-hidden="true">🔔</span>
         {unreadCount > 0 && (

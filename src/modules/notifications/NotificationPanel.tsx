@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { snoozeUntilFor, type AppNotification } from '../../domain/notifications';
 import { now } from '../../platform/clock';
@@ -12,6 +13,7 @@ import { useNotifications } from './useNotifications';
 export function NotificationPanelBody({ onClose, getReturnTo }: { onClose: () => void; getReturnTo: () => HTMLElement | null }) {
   const navigate = useNavigate();
   const { loading, error, retry, list, readSet, unreadCount, markAllRead } = useNotifications();
+  const body = useRef<HTMLDivElement>(null);
   const markRead = (n: AppNotification) => useNotifState.getState().markRead([n.id]);
 
   const open = (n: AppNotification) => {
@@ -24,7 +26,6 @@ export function NotificationPanelBody({ onClose, getReturnTo }: { onClose: () =>
 
   const record = (n: AppNotification) => {
     const p = n.payment!;
-    markRead(n);
     onClose();
     openTransactionForm({
       mode: 'new',
@@ -35,10 +36,14 @@ export function NotificationPanelBody({ onClose, getReturnTo }: { onClose: () =>
     });
   };
 
-  const later = (n: AppNotification) => useNotifState.getState().snooze(n.id, snoozeUntilFor(n.payment!.date, now()));
+  const later = (n: AppNotification) => {
+    useNotifState.getState().snooze(n.id, snoozeUntilFor(n.payment!.date, now()));
+    // 눌렀던 버튼이 사라지므로 Focus 를 Panel 안에 유지한다(ESC/Tab 계속 동작).
+    body.current?.focus();
+  };
 
   return (
-    <div data-testid="notification-panel">
+    <div ref={body} tabIndex={-1} data-testid="notification-panel" className="outline-none">
       <div className="mb-2 flex justify-end">
         <Button variant="secondary" className="min-h-11 md:min-h-9" disabled={unreadCount === 0} onClick={markAllRead}>
           모두 읽음

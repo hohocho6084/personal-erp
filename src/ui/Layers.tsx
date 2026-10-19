@@ -18,7 +18,7 @@ function Header({ title, titleId, onClose }: { title: string; titleId: string; o
       <h2 id={titleId} className="text-base font-semibold text-ink">
         {title}
       </h2>
-      <IconButton label="닫기" onClick={onClose}>
+      <IconButton label="닫기" className="size-11! md:size-9!" onClick={onClose}>
         ✕
       </IconButton>
     </div>
