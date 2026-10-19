@@ -39,7 +39,7 @@
 | DEV-5-1 | Yes | 설정 › 연동 · 해제 확인 · Sidebar 연동 박스 | DONE | feature/DEV-5-1-integrations (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 148/148 · e2e @5-1 20 pass/4 skip · @G-01 30/30) | PASS 6/6 (BUG-5-1-01 RESOLVED) | 890a8d5 (impl 876779e, fix d28f14d) | - |
 | DEV-5-2 | Yes | 설정 › 일반(주 시작일) | DONE | feature/DEV-5-2-general (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 148/148 · e2e @5-2 13 pass/2 skip) | PASS 5/5 | eb7bbf4 (impl 4e6877d) | - |
 | DEV-G-02 | Yes | 빠른 등록(Dropdown/Sheet · 단축키 · 최근 입력) | DONE | feature/DEV-G-02-quickadd (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 151/151 · @G-02 40 pass/5 skip) | PASS 7/7 | d1db2a5 (impl c153f9a) | - |
-| DEV-G-03 | Yes | 알림 패널 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-G-03 | Yes | 알림 패널 | RETEST | feature/DEV-G-03-notifications | 0/5 | 1/3 | PASS (check · vitest 165/165 · @G-03 54 pass(2회) · @G-01 30/30 · @G-02+@5-1+@4-5+@2-3 회귀 pass; Fix 871be33: check PASS · @G-03+@G-01+@G-02 97 pass/5 skip · @4-1+@4-3+@6-1 222 pass(1 flaky, 단독 재실행 pass)) | - | - | - |
 | DEV-G-04 | Yes | 통합 검색 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -643,7 +643,9 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Parallel Safe: No
 - Human Checkpoint: No
 - Technical Risk: 중간 — Product 임계값 미정(TD-A01) → 상수 한 곳 관리, 시간 경계.
-- Evidence: (Command → Result → Reference)
+- Evidence: `npm run check` -> exit 0 (vitest 165/165, build OK) · `test:e2e --grep @G-03` 3 viewport 27 pass, repeat 54 pass · @G-01 30/30(stale mobile 2건 수정: g01.spec.ts /settings/general=general-page, placeholder 잔존 route = `/` `/search` `/settings/data`) · 회귀 e2e g01+g02+set51+fin45+cal23 211 pass/14 skip · `NOTIFICATION_RULES` = `src/domain/notifications.ts` (상수 한 곳) · Unit = tests/unit/notifications.test.ts(14, 경계 24h/7일/90%/Snooze 08:00) · 읽음/나중에 = localStorage `myerp.notifications.v1`(platform/storage/localStore.ts useNotifState)
+  - Level1: 정렬 = 다가오는 일정·결제(가까운 순) → 예산 → 지난 항목(최근 순) (DASH3 샘플 순서) · 줄 클릭 시 해당 알림 개별 읽음 처리 · 결제 줄 클릭 → /finance/recurring · Snooze가 이미 지난 결제일이면 다음 날 08:00 · 시각은 30초마다 재계산 + 패널 열 때 갱신 · 종일 일정 시작 = 당일 00:00/종료 = 다음 날 00:00 · Desktop Panel = non-modal dialog(Overlay Stack 미사용), Mobile = Sheet(Overlay)
+
 
 ### DEV-G-04 — 통합 검색
 - Scope: 상단바 검색 입력(범위 Select + Enter 제출), `/search` 결과 Page(탭·건수·기간·그룹·지출 합계), 결과 클릭 연결, Empty/Loading.
