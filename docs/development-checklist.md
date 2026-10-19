@@ -40,7 +40,7 @@
 | DEV-5-2 | Yes | 설정 › 일반(주 시작일) | DONE | feature/DEV-5-2-general (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 148/148 · e2e @5-2 13 pass/2 skip) | PASS 5/5 | eb7bbf4 (impl 4e6877d) | - |
 | DEV-G-02 | Yes | 빠른 등록(Dropdown/Sheet · 단축키 · 최근 입력) | DONE | feature/DEV-G-02-quickadd (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 151/151 · @G-02 40 pass/5 skip) | PASS 7/7 | d1db2a5 (impl c153f9a) | - |
 | DEV-G-03 | Yes | 알림 패널 | DONE | feature/DEV-G-03-notifications (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 165/165 · @G-03 54 pass(2회) · @G-01 30/30 · @G-02+@5-1+@4-5+@2-3 회귀 pass; Fix 871be33: check PASS · @G-03+@G-01+@G-02 97 pass/5 skip · @4-1+@4-3+@6-1 222 pass(1 flaky, 단독 재실행 pass)) | PASS 8/8 (BUG-G-03-01~03·BUG-REG-02 RESOLVED) | 010824f (impl 0a1096d, fix 871be33) | - |
-| DEV-G-04 | Yes | 통합 검색 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-G-04 | Yes | 통합 검색 | QA | feature/DEV-G-04-search | 0/5 | 0/3 | PASS (check · vitest 174/174 · @G-04 27 pass(x3 반복 81 pass) · @G-01+@G-02+@G-03 97 pass/5 skip) | - | - | - |
 | DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -671,7 +671,9 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Parallel Safe: No
 - Human Checkpoint: No
 - Technical Risk: 낮음 — 다중 모듈 읽기 결합, IME.
-- Evidence: (Command → Result → Reference)
+- Evidence: `npm run check` -> exit 0 (vitest 174/174, build OK) · `test:e2e --grep @G-04` 3 viewport 27 pass (repeat 81 pass) · @G-01+@G-02+@G-03 97 pass/5 skip(g01 /search placeholder 기대를 search-page로 갱신) · 규칙 = `src/domain/search.ts` · Unit = tests/unit/search.test.ts(9) · UI = `src/modules/search/**` (SearchBox = 상단바/Mobile 헤더 공용) · URL = `/search?q=&scope=&tab=&period=`
+  - Level2 Decision: 지출 탭/그룹은 type=expense 거래만 대상 / Reason: 탭·합계 라벨이 "지출"이고 합계가 수입과 섞이면 의미 불명(TD는 "거래명") / Evidence: Wireframe 1-1-4 샘플 전부 지출 / Affected: domain/search.ts searchTransactions
+  - Level1: 정렬 = 일정·지출 날짜 최신순(샘플 순서), 메일 수신 최신순 · 반복 일정 = 오늘과 가장 가까운 회차(같으면 미래) · Mobile = 헤더 ⌕ 아이콘 → /search + Page 상단 검색 입력 · × = 이전 화면(router state searchFrom, 없으면 `/`) · 기간 Select/범위 Select = native select · 이전 연도 날짜는 연도 표기 · 메일 매칭은 제목만(발신자 제외)
 
 ### DEV-1-1 — 대시보드 홈 (KPI · Grid 렌더 · 일정/메일 위젯)
 - Scope: `/` Summary(고정 KPI 4) + "내 대시보드" 영역 헤더 + 4칸 Grid 렌더(저장된 Layout/Default Layout) + 위젯 Frame/Registry + 위젯 3종(오늘 타임라인 M/L/W, 월간 캘린더 M/L, 최근 메일 S/M/L) + 모바일 1열(Compact/Standard) 렌더 + Layout 로드 검증. 편집 모드·Drawer 동작은 DEV-1-2/1-3. 가계부·메모 위젯 4종은 DEV-1-1-W(그때까지 WidgetPlaceholder — 개발 전용 임시 Component, 사용자 문구 없음).
