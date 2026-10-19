@@ -15,6 +15,7 @@ import { mobileFromDesktop, reorderMobile, resolveDesktop, type MobileItem } fro
 import { WIDGETS, type WidgetId } from '../../../domain/widgetRegistry';
 import { useDashboardLayout } from '../../../platform/storage/dashboardLayoutStore';
 import { EmptyState } from '../../../ui/StatePrimitives';
+import { useDrawerStore } from '../drawer/drawerStore';
 import { WidgetBody } from '../WidgetBody';
 import { EditChromeContext } from './EditChrome';
 import { EditHeader } from './EditHeader';
@@ -47,6 +48,7 @@ function menuEntries(item: MobileItem, index: number, count: number): MenuEntry[
 
 function SortableItem({ item, index, count }: { item: MobileItem; index: number; count: number }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
+  const highlight = useDrawerStore((s) => s.highlight) === item.id;
   const chrome = {
     header: (title: ReactNode) => (
       <EditHeader
@@ -66,7 +68,8 @@ function SortableItem({ item, index, count }: { item: MobileItem; index: number;
       ref={setNodeRef}
       data-widget-slot={item.id}
       data-placeholder={isDragging ? 'true' : undefined}
-      className="relative"
+      data-highlight={highlight ? 'true' : undefined}
+      className={highlight ? 'relative rounded-card ring-2 ring-ink ring-offset-2' : 'relative'}
       style={{ transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined, transition }}
     >
       <div className={isDragging ? 'invisible' : ''}>

@@ -14,6 +14,8 @@ import { useRef, useState, type ButtonHTMLAttributes } from 'react';
 import { previewDrop, previewResize, resolveDesktop, snapSize, type DesktopItem } from '../../../domain/dashboardLayout';
 import { GRID_COLS, SIZE_NAME, WIDGETS, footprintOf, type DesktopSize, type WidgetId } from '../../../domain/widgetRegistry';
 import { useDashboardLayout } from '../../../platform/storage/dashboardLayoutStore';
+import { useDrawerStore } from '../drawer/drawerStore';
+import { AddDropPlaceholder, useAddDragPreview } from '../drawer/useAddDragPreview';
 import { WidgetBody } from '../WidgetBody';
 import { EditChromeContext } from './EditChrome';
 import { EditHeader } from './EditHeader';
@@ -28,7 +30,7 @@ interface Metrics {
   gap: number;
 }
 
-function measure(grid: HTMLElement): Metrics {
+export function measure(grid: HTMLElement): Metrics {
   const r = grid.getBoundingClientRect();
   const cs = getComputedStyle(grid);
   const gap = parseFloat(cs.columnGap) || 0;
@@ -65,9 +67,11 @@ function menuEntries(item: DesktopItem): MenuEntry[] {
 function EditItem({
   item,
   placeholder,
+  highlight,
   onResizeStart,
 }: {
   item: DesktopItem;
+  highlight: boolean;
   placeholder: boolean;
   onResizeStart: (e: React.PointerEvent, id: WidgetId) => void;
 }) {
@@ -90,7 +94,8 @@ function EditItem({
       ref={setNodeRef}
       data-widget-slot={item.id}
       data-placeholder={placeholder ? 'true' : undefined}
-      className="relative"
+      data-highlight={highlight ? 'true' : undefined}
+      className={highlight ? 'relative rounded-card ring-2 ring-ink ring-offset-2 transition-shadow' : 'relative'}
       style={{ gridColumn: `${item.x + 1} / span ${fp.w}`, gridRow: `${item.y + 1} / span ${fp.h}`, minHeight: 0 }}
     >
       <div className={placeholder ? 'invisible h-full' : 'h-full'}>
@@ -221,7 +226,9 @@ export function DesktopEditGrid() {
     window.addEventListener('pointercancel', cancel);
   };
 
-  let display = layout;
+  const addPreview = useAddDragPreview(layout);
+  const highlight = useDrawerStore((s) => s.highlight);
+  let display = addPreview.display;
   let ghost: { x: number; y: number; w: number; h: number; label: string; raw: { w: number; h: number } } | null = null;
   if (drag) {
     const it = layout.find((i) => i.id === drag.id)!;
@@ -262,11 +269,17 @@ export function DesktopEditGrid() {
         data-mode="desktop"
         data-editing="true"
         className="relative grid"
-        style={{ gridTemplateColumns: 'repeat(var(--grid-cols), minmax(0, 1fr))', gridAutoRows: 'var(--grid-row)', gap: 'var(--grid-gap)' }}
+        style={{
+          gridTemplateColumns: 'repeat(var(--grid-cols), minmax(0, 1fr))',
+          gridAutoRows: 'var(--grid-row)',
+          gap: 'var(--grid-gap)',
+          minHeight: layout.length === 0 ? 'calc(var(--grid-row) * 3)' : undefined,
+        }}
       >
         {display.map((i) => (
-          <EditItem key={i.id} item={i} placeholder={drag?.id === i.id} onResizeStart={startResize} />
+          <EditItem key={i.id} item={i} placeholder={drag?.id === i.id} highlight={highlight === i.id} onResizeStart={startResize} />
         ))}
+        {addPreview.placeholder && <AddDropPlaceholder rect={addPreview.placeholder} />}
         {ghost && (
           <>
             {(ghost.raw.w !== ghost.w || ghost.raw.h !== ghost.h) && (

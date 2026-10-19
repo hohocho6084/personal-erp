@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '../../../ui/Button';
 import { ConfirmDialog } from '../../../ui/Layers';
 import { useBreakpoint } from '../../../platform/breakpoint';
+import { useDrawerStore } from '../drawer/drawerStore';
 import { useDashboardUi } from './editStore';
 import { resetToDefault } from './layoutActions';
 
@@ -21,8 +22,7 @@ export function EditBar() {
           </p>
           {!mobile && <p className="text-xs text-text/70">끌어서 옮기고, 모서리를 끌어 크기를 바꿉니다</p>}
         </div>
-        {/* 위젯 추가 Drawer 는 DEV-1-3. 이 Unit 에서는 버튼 자리만 둔다. */}
-        <Button variant="secondary" disabled className="disabled:opacity-60">
+        <Button variant="secondary" data-testid="widget-add-open" onClick={() => useDrawerStore.getState().setOpen(true)}>
           + 위젯 추가
         </Button>
         <Button variant="secondary" onClick={() => setConfirm(true)}>
