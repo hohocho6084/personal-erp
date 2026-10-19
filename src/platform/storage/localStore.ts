@@ -89,10 +89,17 @@ export const useNotifState = create<NotifStore>((set) => {
   };
 });
 // 다른 탭에서 바뀐 값을 반영한다.
+// dashboardLayoutStore 는 이 파일을 import 하므로(KEYS) 순환을 피하려고 reload 훅을 등록 방식으로 둔다.
+let layoutReload: () => void = () => {};
+export function registerLayoutReload(fn: () => void): void {
+  layoutReload = fn;
+}
+
 export function installStorageSync(): () => void {
   const onStorage = (e: StorageEvent) => {
     if (e.key === KEYS.settings || e.key === null) useSettings.getState().reload();
     if (e.key === KEYS.notifications || e.key === null) useNotifState.getState().reload();
+    if (e.key === KEYS.dashboardLayout || e.key === null) layoutReload();
   };
   window.addEventListener('storage', onStorage);
   return () => window.removeEventListener('storage', onStorage);
@@ -103,4 +110,5 @@ export function clearLocalStore(): void {
   localStorage.removeItem('myerp.dev.mailMock.v1');
   useSettings.getState().reload();
   useNotifState.getState().reload();
+  layoutReload();
 }
