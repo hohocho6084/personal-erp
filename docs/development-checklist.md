@@ -43,7 +43,7 @@
 | DEV-G-04 | Yes | 통합 검색 | DONE | feature/DEV-G-04-search (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 174/174 · @G-04 27 pass(x3 반복 81 pass) · @G-01+@G-02+@G-03 97 pass/5 skip) | PASS 8/8 | 3806506 (impl c45076f) | - |
 | DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | DONE | feature/DEV-1-1-dashboard-home (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 197/197 · e2e @1-1 + @G-02/03/04 143 pass/16 skip · g01 보정) | PASS 15/15 (QA-1-1-15 = 4-2 AC06 재확인 추가) | f13532a (impl fffdee4, fix 2b7f127) | - |
 | DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | DONE | feature/DEV-1-1-W-finance-memo-widgets (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 201/201 · e2e @1-1-W + @1-1 + @G-01 107 pass/25 skip) | PASS 8/8 | 0c8f5ee (impl 3c64a13) | - |
-| DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | IN_PROGRESS | feature/DEV-1-2-edit-mode | 0/5 | 0/3 | - | - | - | - |
+| DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | QA | feature/DEV-1-2-edit-mode | 0/5 | 0/3 | PASS (check · vitest 229/229 · e2e @1-2 21 pass/15 skip · 회귀 dash11/11w/g01 107 pass) | - | - | - |
 | DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-3 | Yes | 설정 › 데이터 관리(JSON 내보내기·가져오기) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 
@@ -781,6 +781,9 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
   - Engine 먼저: `npx vitest run dashboardLayout` → 2 files / 43 tests PASS(Unit 예제 + Property 무작위 200×40단계) → tests/unit/dashboardLayoutEngine.test.ts · src/domain/dashboardLayout.ts
   - Decision(L2): Drop/Resize 한 위젯은 놓은 열(x)을 유지하고 위로만 Compact(pinned), 나머지는 위→왼쪽 Compact. Reason: 서로 자리 교환·왼쪽 빈칸 의도 유지(TD §9.3 "이동 위젯이 그 위치를 차지"). Affected: dashboardLayout.ts `compact(layout, pinnedId)`
   - Decision(L1): 접근성 이동 moveBy = 위치가 실제로 바뀌는 가장 가까운 칸까지 시도, 없으면 변경 없음. 제거 시 Compact.
+  - UI 연결 후: `npm run check` → typecheck/lint OK · vitest 229/229 · build OK / `npx playwright test tests/e2e/dash12.spec.ts` → 21 pass, 15 skip(Viewport 해당 없음) / 회귀 `dash11 dash11w g01` → 107 pass → tests/e2e/dash12.spec.ts
+  - Decision(L2): 편집 Header 는 WidgetFrame 이 EditChrome Context 로 교체(위젯 코드 무수정), 본문은 `inert`+opacity 로 잠금. ⋯ 메뉴는 Portal+fixed(위젯 overflow 회피, 화면 밖이면 위로). 모바일 이동 = dnd-kit Sortable(Mouse distance / Touch 250ms long-press, 제목 영역도 활성). Affected: WidgetFrame.tsx · MemoWidget.tsx · edit/**
+  - Decision(L2): [+ 위젯 추가]는 편집 바에 표시하되 Drawer 는 DEV-1-3 이므로 disabled(AC07 "Drawer에서 다시 활성화"는 DEV-1-3 연동, 현재는 5초 Undo로만 복원).
 
 ### DEV-1-3 — 위젯 추가 Drawer · Size Preview · Drag/Click Add
 - Scope: `[+ 위젯 추가]` Drawer(일반/편집 모드 공통), 위젯 목록(카테고리 순서 = 사이드바 모듈 순), 검색, 추가됨 Dimmed, Size Preview Panel(실제 UI, 지원 Size 탭, Footprint 표기), Drag Add(Primary) / Click Add(접근성 보조), Mobile Click Add.

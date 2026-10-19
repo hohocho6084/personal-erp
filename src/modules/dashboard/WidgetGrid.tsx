@@ -1,37 +1,13 @@
 import { useEffect } from 'react';
 import { mobileFromDesktop, resolveDesktop } from '../../domain/dashboardLayout';
-import { footprintOf, type WidgetId } from '../../domain/widgetRegistry';
+import { footprintOf } from '../../domain/widgetRegistry';
 import { useBreakpoint } from '../../platform/breakpoint';
 import { useDashboardLayout } from '../../platform/storage/dashboardLayoutStore';
 import { EmptyState } from '../../ui/StatePrimitives';
-import { BudgetStatusWidget } from './widgets/budget/BudgetStatusWidget';
-import { CategorySpendingWidget } from './widgets/category/CategorySpendingWidget';
-import { MemoWidget } from './widgets/memo/MemoWidget';
-import { MonthCalendarWidget } from './widgets/MonthCalendarWidget';
-import { RecentMailWidget } from './widgets/RecentMailWidget';
-import { TimelineWidget } from './widgets/TimelineWidget';
-import { UpcomingPaymentsWidget } from './widgets/upcoming/UpcomingPaymentsWidget';
-import type { WidgetVariant } from './variants';
-
-/** Registry id -> 본문 */
-function WidgetBody({ id, variant }: { id: WidgetId; variant: WidgetVariant }) {
-  switch (id) {
-    case 'timeline':
-      return <TimelineWidget variant={variant} />;
-    case 'monthCalendar':
-      return <MonthCalendarWidget variant={variant} />;
-    case 'recentMail':
-      return <RecentMailWidget variant={variant} />;
-    case 'categorySpending':
-      return <CategorySpendingWidget variant={variant} />;
-    case 'upcomingPayments':
-      return <UpcomingPaymentsWidget variant={variant} />;
-    case 'budgetStatus':
-      return <BudgetStatusWidget variant={variant} />;
-    case 'memo':
-      return <MemoWidget variant={variant} />;
-  }
-}
+import { DesktopEditGrid } from './edit/DesktopEditGrid';
+import { useDashboardUi } from './edit/editStore';
+import { MobileEditList } from './edit/MobileEditList';
+import { WidgetBody } from './WidgetBody';
 
 function EmptyDashboard() {
   return (
@@ -46,12 +22,15 @@ export function WidgetGrid() {
   const stored = useDashboardLayout((s) => s.stored);
   const ensureMobile = useDashboardLayout((s) => s.ensureMobile);
   const mobile = presentation === 'mobile';
+  const editing = useDashboardUi((s) => s.editing);
 
   // 모바일 Layout 은 처음 모바일로 렌더되는 순간 Desktop 순서로 만들어 저장한다(TD-A05)
   const hasMobile = stored.mobile !== null;
   useEffect(() => {
     if (mobile && !hasMobile) ensureMobile();
   }, [mobile, hasMobile, ensureMobile]);
+
+  if (editing) return mobile ? <MobileEditList /> : <DesktopEditGrid />;
 
   if (mobile) {
     // 저장 직전 첫 렌더에도 같은 결과가 보이도록 Desktop 순서에서 즉시 유도한다
