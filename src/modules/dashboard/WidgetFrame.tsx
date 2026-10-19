@@ -36,16 +36,3 @@ export function WidgetFrame({
     </article>
   );
 }
-
-/** 개발 전용 임시 Component (TD R6). 사용자용 문구 없음. DEV-1-1-W 에서 제거한다. */
-export function WidgetPlaceholder({ id, sizeLabel }: { id: WidgetId; sizeLabel: string }) {
-  return (
-    <article
-      data-testid="widget"
-      data-widget-id={id}
-      data-widget-size={sizeLabel}
-      data-placeholder="true"
-      className="h-full min-w-0 rounded-card bg-surface-1"
-    />
-  );
-}

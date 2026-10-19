@@ -42,7 +42,7 @@
 | DEV-G-03 | Yes | 알림 패널 | DONE | feature/DEV-G-03-notifications (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 165/165 · @G-03 54 pass(2회) · @G-01 30/30 · @G-02+@5-1+@4-5+@2-3 회귀 pass; Fix 871be33: check PASS · @G-03+@G-01+@G-02 97 pass/5 skip · @4-1+@4-3+@6-1 222 pass(1 flaky, 단독 재실행 pass)) | PASS 8/8 (BUG-G-03-01~03·BUG-REG-02 RESOLVED) | 010824f (impl 0a1096d, fix 871be33) | - |
 | DEV-G-04 | Yes | 통합 검색 | DONE | feature/DEV-G-04-search (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 174/174 · @G-04 27 pass(x3 반복 81 pass) · @G-01+@G-02+@G-03 97 pass/5 skip) | PASS 8/8 | 3806506 (impl c45076f) | - |
 | DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | DONE | feature/DEV-1-1-dashboard-home (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 197/197 · e2e @1-1 + @G-02/03/04 143 pass/16 skip · g01 보정) | PASS 15/15 (QA-1-1-15 = 4-2 AC06 재확인 추가) | f13532a (impl fffdee4, fix 2b7f127) | - |
-| DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | TODO | - | 0/5 | 0/3 | - | - | - | - |
+| DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | QA | feature/DEV-1-1-W-finance-memo-widgets | 0/5 | 0/3 | PASS (check · vitest 201/201 · e2e @1-1-W + @1-1 + @G-01 107 pass/25 skip) | - | - | - |
 | DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | TODO | - | 0/5 | 0/3 | - | - | - | - |
 | DEV-5-3 | Yes | 설정 › 데이터 관리(JSON 내보내기·가져오기) | TODO | - | 0/5 | 0/3 | - | - | - | - |
@@ -741,6 +741,12 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - Human Checkpoint: No
 - Technical Risk: 중간 — 위젯 4종×다중 Size×Density 일관성, 모듈 소유 데이터 읽기 경계.
 - Evidence: (Command → Result → Reference)
+  - `npm run check` → PASS (typecheck · lint · vitest 201/201 · build) · `npx playwright test dash11w dash11 g01` → 107 pass / 25 skip(viewport 전용) · Ref: tests/e2e/dash11w.spec.ts, tests/unit/dashboardWidgets.test.ts
+  - AC10: WidgetPlaceholder · PLACEHOLDER_WIDGETS 코드 제거, dash11 AC06 기대를 placeholder 0으로 갱신.
+  - Decision (L1): 카테고리 L은 총합 줄 없이 5막대+코멘트(240px 높이 내 Overflow 방지) · 코멘트 대상 = 상위 5 중 전월 대비 증가율 최대 항목, 전월 0원 항목 제외. Affected: widgets/category.
+  - Decision (L1): 메모 Wide 목록 좌우 각 3건(한 줄 입력 포함 240px 내 수용), Medium 4건. "미완료 n" = 미완료 할 일 수, 완료 m = 완료 할 일 수. Affected: widgets/memo.
+  - Decision (L1): 다가오는 결제 L 컨텍스트 = 남은 예산 vs 합계 (예산 미설정이면 안내 문구). 예산 현황 미설정은 "예산 미설정" + 설정 링크. Affected: widgets/upcoming, widgets/budget.
+  - Decision (L1): 순수 계산은 src/domain/dashboardWidgets.ts(categorySpend · biggestIncrease · dailyAllowance)에 분리, 다른 모듈 데이터는 공개 hook(useFinanceData · useRecurringData · useMemoData)로만 읽음.
 
 ### DEV-1-2 — 대시보드 편집 모드
 - Scope: 편집 모드 State(1-2-1), 드래그(1-2-2) · 리사이즈(1-2-3) · ⋯ 메뉴(1-2-4) · 초기화 Modal(1-2-5), Layout Engine 완성(Reflow/Compact/Resize/FirstFit)과 Unit Test, 자동 저장, Undo(5초), Desktop/Mobile Layout 분리 저장, Mobile 편집(세로 재정렬·⋯ 이동), 접근성 보조 이동 명령.

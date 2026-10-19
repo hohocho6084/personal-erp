@@ -137,7 +137,7 @@ test.describe('@1-1 dashboard home', () => {
     await expect(kpi(page, 'budget')).toContainText('92%');
   });
 
-  test('Default Layout renders 5 widgets in a 4-col grid, placeholders = 3 (AC06)', async ({ page }) => {
+  test('Default Layout renders 5 widgets in a 4-col grid, no placeholders (AC06)', async ({ page }) => {
     await setup(page);
     const expected: Record<string, [number, number, number, number]> = {
       timeline: [0, 0, 2, 2], recentMail: [2, 0, 2, 2], categorySpending: [0, 2, 3, 2], upcomingPayments: [3, 2, 1, 2], memo: [0, 4, 4, 2],
@@ -157,8 +157,7 @@ test.describe('@1-1 dashboard home', () => {
       }
     }
     for (const id of ['monthCalendar', 'budgetStatus']) await expect(widget(page, id)).toHaveCount(0);
-    await expect(page.locator('[data-placeholder="true"]')).toHaveCount(3);
-    await expect(page.locator('[data-placeholder="true"]').first()).toHaveText('');
+    await expect(page.locator('[data-placeholder="true"]')).toHaveCount(0); // DEV-1-1-W: 4종 본문 구현 완료
   });
 
   test('timeline Medium: title, add, 3 events, gap, more, week footer (AC07)', async ({ page }) => {

@@ -79,6 +79,3 @@ export const MOBILE_DEFAULT_SIZE: Record<WidgetId, MobileSize> = {
   monthCalendar: 'standard',
   budgetStatus: 'standard',
 };
-
-/** DEV-1-1 시점에 실제 본문이 없는 위젯(WidgetPlaceholder). DEV-1-1-W에서 제거한다. */
-export const PLACEHOLDER_WIDGETS: readonly WidgetId[] = ['categorySpending', 'upcomingPayments', 'budgetStatus', 'memo'];
