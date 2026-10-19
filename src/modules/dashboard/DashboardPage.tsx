@@ -4,7 +4,7 @@ import { WidgetGrid } from './WidgetGrid';
 /** 1-1 대시보드 홈: 고정 KPI 4 + "내 대시보드" 영역. 편집 모드 · 위젯 추가 Drawer 동작은 DEV-1-2 / 1-3. */
 export default function DashboardPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div data-testid="dashboard-page" className="flex flex-col gap-6">
       <h1 className="sr-only">대시보드</h1>
       <KpiRow />
       <section aria-labelledby="my-dashboard" className="flex flex-col gap-3">

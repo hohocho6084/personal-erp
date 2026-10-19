@@ -27,12 +27,12 @@ export function WidgetFrame({
       data-widget-size={sizeLabel}
       className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-card bg-surface-1 p-3.5"
     >
-      <header className="mb-1 flex min-h-7 items-center justify-between gap-2">
+      <div className="mb-1 flex min-h-7 items-center justify-between gap-2">
         <h2 className="min-w-0 truncate text-sm font-semibold text-ink">{title}</h2>
         {headerRight}
-      </header>
+      </div>
       <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
-      {footer && <footer className="shrink-0 pt-1 text-xs">{footer}</footer>}
+      {footer && <div className="shrink-0 pt-1 text-xs">{footer}</div>}
     </article>
   );
 }

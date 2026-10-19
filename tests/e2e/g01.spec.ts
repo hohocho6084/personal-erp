@@ -93,6 +93,7 @@ test.describe('@G-01 navigation', () => {
       else if (r === '/memo') await expect(page.getByTestId('memo-page')).toBeVisible(); // 6-1 은 DEV-6-1 에서 구현
       else if (r.startsWith('/search')) await expect(page.getByTestId('search-page')).toBeVisible(); // 1-1-4 는 DEV-G-04 에서 구현
       else if (r === '/settings/general') await expect(page.getByTestId('general-page')).toBeVisible(); // 5-2 는 DEV-5-2 에서 구현
+      else if (r === '/') await expect(page.getByTestId('dashboard-page')).toBeVisible(); // 1-1 은 DEV-1-1 에서 구현
       else await expect(page.getByTestId('route-placeholder')).toBeVisible();
     }
     await page.goto('/calendar/day/2026-09-01');
@@ -252,8 +253,8 @@ test.describe('@G-01 a11y', () => {
     await expect(page.locator('header')).toHaveCount(1);
     await expect(page.locator('nav').first()).toBeVisible();
     await expect(page.locator('main')).toHaveCount(1);
-    // placeholder 가 남은 route(대시보드 DEV-1-1 · 설정 데이터 DEV-5-3 전까지) + 구현된 5-2 는 자체 testid
-    for (const [r, testId] of [['/', 'route-placeholder'], ['/settings/data', 'route-placeholder'], ['/settings/general', 'general-page']]) {
+    // placeholder 가 남은 route(설정 데이터 DEV-5-3 전까지) + 구현된 1-1 · 5-2 는 자체 testid
+    for (const [r, testId] of [['/', 'dashboard-page'], ['/settings/data', 'route-placeholder'], ['/settings/general', 'general-page']]) {
       await page.goto(r);
       await expect(page.getByTestId(testId)).toBeVisible();
       const res = await new AxeBuilder({ page }).analyze();
