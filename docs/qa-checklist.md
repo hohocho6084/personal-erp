@@ -227,15 +227,15 @@
 | QA-1-2-11 | Yes | DEV-1-2 AC15 (Src: POL2 §02; §27) | 편집 중 KPI 영역 조작 불가 | Negative | DONE | 편집 중 KPI: Desktop 핸들·◢·⋯ 없음, 클릭해도 이동·변경 0 · Mobile KPI inert(opacity 0.4) · Instance 1개 규칙: DEV-1-2는 추가 경로 없음(추가는 DEV-1-3) · spec AC15 PASS | - |
 | QA-1-2-12 | Yes | DEV-1-2 AC16 (Src: TD §9.3) | Layout Engine 단위 테스트(placeAt/compact/resize) | Auto | DONE | npx vitest run dashboardLayout → 2 files / 43 tests PASS (dashboardLayout.test 15 + dashboardLayoutEngine.test 28, Property 200×40 포함) · 2026-10-19, branch 7aa5b69 | - |
 | QA-1-2-13 | Yes | DEV-1-2 Self Test · e2e `@1-2` (tests/e2e/dash12.spec.ts) | e2e 실행 가능 · 3 Viewport 자동 검증 (Coverage 누락 추가) | Auto | DONE | Retest(7b8f00e, 2026-10-19): `npx playwright test tests/e2e/dash12.spec.ts` → 36 tests 로드·실행 · 21 passed / 15 skipped / 0 failed (Desktop·Tablet·Mobile 3 Viewport, Viewport 해당 없는 케이스 skip) · `npm run lint` exit 0 · BUG-1-2-01 RESOLVED | BUG-1-2-01 |
-| QA-1-3-01 | Yes | DEV-1-3 AC01 (Src: DASH3 1-3-1; IA5 1-3-1) | 위젯 추가 Drawer 열기(Non-modal) | Feature | TODO | - | - |
-| QA-1-3-02 | Yes | DEV-1-3 AC02 (Src: POL2 §27) | 이미 추가된 위젯 Dimmed '추가됨' | Feature | TODO | - | - |
-| QA-1-3-03 | Yes | DEV-1-3 AC03 (Src: DASH3 1-3-2; IA5 1-3-2) | Hover/선택 Size Preview | Feature | TODO | - | - |
-| QA-1-3-04 | Yes | DEV-1-3 AC04 (Src: POL2 §26; C §5; 1-3-1 설명) | Drag Add: 놓일 칸 표시 후 추가 | Feature | TODO | - | - |
-| QA-1-3-05 | Yes | DEV-1-3 AC05 (Src: POL2 P1-1 ④; §08; TD §9.3) | Click Add(접근성 보조) | Feature | TODO | - | - |
-| QA-1-3-06 | Yes | DEV-1-3 AC06 (Src: IA5 1-3-1 States) | Empty: 검색 결과 없음 | Feature | TODO | - | - |
-| QA-1-3-07 | Yes | DEV-1-3 AC07 (Src: TD-A04; TD-A24; POL2 모바일 크기) | Mobile Full-height Sheet | Responsive | TODO | - | - |
-| QA-1-3-08 | Yes | DEV-1-3 AC08 (Src: POL2 §26 접근성 보조; TD §13.2) | 키보드 Enter/Space Add | Feature | TODO | - | - |
-| QA-1-3-09 | Yes | DEV-1-3 AC09 (Src: POL2 C §1; §5) | 경계: 가득 찬 Layout · 4칸 경계 · 큰 Size | Negative | TODO | - | - |
+| QA-1-3-01 | Yes | DEV-1-3 AC01 (Src: DASH3 1-3-1; IA5 1-3-1) | 위젯 추가 Drawer 열기(Non-modal) | Feature | DONE | 3 Viewport: aside 352px 우측·aria-modal=false·검색 Focus · 순서 일정/메일/가계부/생산성 + 7종 ID · Size 라벨 · 기본 배치 제외 2종 · 본문 클릭 가능(모달 아님) · × 닫기·ESC 후 편집 유지·Focus 복귀 · Mobile Sheet 390×844 항목 동일 · Console 0 (Ref: /private/tmp/claude-501/-Users-sunghocho-projects-personal-erp/6e4bdf00-70be-4517-bca4-11b9c21a7a9e/scratchpad/run-final3.log) | - |
+| QA-1-3-02 | Yes | DEV-1-3 AC02 (Src: POL2 §27) | 이미 추가된 위젯 Dimmed '추가됨' | Feature | DONE | 3 Viewport: 추가됨 data-added·opacity 0.6·선택 버튼 없음·미리보기 열림·preview-card aria-disabled · Click Add 무동작(count 5→5) · 제거 후 추가됨 해제·선택 재활성 · Mobile 추가됨 disabled | - |
+| QA-1-3-03 | Yes | DEV-1-3 AC03 (Src: DASH3 1-3-2; IA5 1-3-2) | Hover/선택 Size Preview | Feature | DONE | Desktop·Tablet: hover → size-preview · Drawer 왼쪽(preview.right ≤ drawer.left) · 탭 Medium/Large/Wide · 2칸 × 2행 → Large 3칸 × 3행 · Preview 호버 유지 · budgetStatus 탭 Small/Medium · 추가된 위젯 안내 문구 · Mobile 미리보기 = QA-1-3-07 | - |
+| QA-1-3-04 | Yes | DEV-1-3 AC04 (Src: POL2 §26; C §5; 1-3-1 설명) | Drag Add: 놓일 칸 표시 후 추가 | Feature | FIX_REQUESTED | PASS 부분: 보이는 칸(열0·행2) Drop → 점선 1 · budgetStatus M @(0,2) 즉시 저장 · 점유 칸 Reflow 겹침 0 · Grid 밖 Drop 무변화. FAIL: Drawer 가 가린 열3 Drop → 점선 0·저장 0 (Desktop·Tablet 공통) | BUG-1-3-01 |
+| QA-1-3-05 | Yes | DEV-1-3 AC05 (Src: POL2 P1-1 ④; §08; TD §9.3) | Click Add(접근성 보조) | Feature | DONE | Desktop·Tablet: Click Add → timeline M @(0,0) 즉시 저장 · aria-live "오늘 타임라인 위젯을 Medium 크기(2칸 × 2행)로 추가했습니다." · 추가 후 편집 모드 이동 핸들 존재 · 강조는 class 확인만(지속 시간 미측정) | - |
+| QA-1-3-06 | Yes | DEV-1-3 AC06 (Src: IA5 1-3-1 States) | Empty: 검색 결과 없음 | Feature | DONE | Desktop·Tablet: zzzz → 검색 결과 없음 · 메 → 최근 메일·메모 · 지출 → 카테고리별 지출 · Mobile: zzz → 검색 결과 없음 | - |
+| QA-1-3-07 | Yes | DEV-1-3 AC07 (Src: TD-A04; TD-A24; POL2 모바일 크기) | Mobile Full-height Sheet | Responsive | DONE | 390×844: Sheet 390×844 전체 · 가로 overflow 0 · preview-card 0·hover 팝오버 0 · [미리보기] Compact/Standard 탭 · [선택] → 월간 캘린더 standard 마지막 항목·Sheet 닫힘 · 추가됨 disabled · 선택 Enter 추가 · ESC 닫힘 · 새로고침 유지 | - |
+| QA-1-3-08 | Yes | DEV-1-3 AC08 (Src: POL2 §26 접근성 보조; TD §13.2) | 키보드 Enter/Space Add | Feature | DONE | Desktop·Tablet: Preview Card Enter/Space = Click Add(timeline·월간 캘린더) · aria-live 갱신 · ESC 1차 Preview 닫힘·2차 Drawer 닫힘 · aside aria-modal=false · Focus 복귀 · Mobile 선택 Enter 추가 OK | - |
+| QA-1-3-09 | Yes | DEV-1-3 AC09 (Src: POL2 C §1; §5) | 경계: 가득 찬 Layout · 4칸 경계 · 큰 Size | Negative | FIX_REQUESTED | PASS 부분: Click Add 월간 캘린더 L 4×3 가득 찬 Layout → @(0,6) 마지막 행 아래·겹침 0·새로고침 유지 (Desktop·Tablet). FAIL: Drag Large 4칸 경계 Drop 목표 열3 이 Drawer 아래라 미적용·저장 0 (Desktop·Tablet) | BUG-1-3-01 |
 | QA-5-3-01 | Yes | DEV-5-3 AC01 (Src: SET1 DM1–DM4) | 데이터 관리 화면 구성 | Feature | TODO | - | - |
 | QA-5-3-02 | Yes | DEV-5-3 AC02 (Src: SET1 DM1 DM2; TD-D20) | JSON 내보내기 | Feature | TODO | - | - |
 | QA-5-3-03 | Yes | DEV-5-3 AC03 (Src: SET1 State A B C) | JSON 파일 선택 · 검증 요약 | Feature | TODO | - | - |
