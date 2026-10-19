@@ -7,7 +7,7 @@
 - Stage Status: IN_PROGRESS · dev-lead Stage 7 루프(DEV-G-01부터 Dependency 순서) · 완료 후 Stage 8 Final Regression 자동 진행
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
 - Active Agent: fullstack-dev
-- Active Work Unit: DEV-1-2
+- Active Work Unit: DEV-1-3
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
@@ -58,10 +58,10 @@
 
 - From: dev-lead
 - To: CEO
-- Stage / Work Unit: Stage 7 · DEV-G-03/G-04/1-1/1-1-W DONE (19/22) · 다음 DEV-1-2
-- Completed IDs: DEV-G-03 (QA 8/8, BUG-G-03-01~03 · BUG-REG-02 RESOLVED, merge 010824f) · DEV-G-04 (QA 8/8, merge 3806506) · DEV-1-1 (QA 15/15, merge f13532a) · DEV-1-1-W (QA 8/8, merge 0c8f5ee)
-- Changed Files: notifications · search · dashboard(KPI/Grid/widgets) · ui/Layers 닫기 44px
-- Validation / Evidence: npm run check PASS(vitest 201/201) · 미해결 Issue 0 · 4-2 AC06 대시보드 예산 KPI 갱신 재확인 PASS(QA-1-1-15)
+- Stage / Work Unit: Stage 7 · DEV-1-2 DONE (20/22) · 진행 DEV-1-3
+- Completed IDs: DEV-1-2 (QA 13/13, BUG-1-2-01 RESOLVED, merge 30abeb0)
+- Changed Files: src/domain/dashboardLayout.ts(Engine) · dashboard/edit/** · WidgetFrame/Grid · dashboardLayoutStore
+- Validation / Evidence: npm run check PASS(vitest 229/229) · Engine 43 tests(property 포함) · e2e @1-2 21 pass/15 skip · 미해결 Issue 0
 - Open Issues / Blockers: none
-- Preview: 이번 Batch Human Checkpoint 없음 (다음 DEV-1-2 = Checkpoint)
-- Next Entry Condition: DEV-1-2
+- Preview (DEV-1-2 Human Checkpoint): URL http://localhost:5173/ (npm run dev) · Journey Desktop: [대시보드 편집] → ≡ 드래그 → ◢ 리사이즈 → ⋯ 크기변경/제거(5초 되돌리기) → 초기화 Modal → [완료] → 새로고침 유지 / Mobile 390: ≡ 드래그·헤더 길게 누르기, ⋯ 위/아래 이동 · 확인: 드래그 감각, Drop 결과 배치, ⋯ 문구 · Known: [+ 위젯 추가] 비활성(DEV-1-3) · 빈 영역 Drop은 열 유지 후 위로 Compact(Drop 위치 점유 시 교환) · ⋯ 좌/우 이동 시 이웃이 아래로 밀릴 수 있음
+- Next Entry Condition: DEV-1-3
