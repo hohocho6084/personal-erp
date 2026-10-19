@@ -44,7 +44,7 @@
 | DEV-1-1 | Yes | 대시보드 홈: KPI 4 · Grid 렌더 · 일정/메일 위젯 | DONE | feature/DEV-1-1-dashboard-home (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 197/197 · e2e @1-1 + @G-02/03/04 143 pass/16 skip · g01 보정) | PASS 15/15 (QA-1-1-15 = 4-2 AC06 재확인 추가) | f13532a (impl fffdee4, fix 2b7f127) | - |
 | DEV-1-1-W | Yes | 대시보드 가계부·메모 위젯 4종 | DONE | feature/DEV-1-1-W-finance-memo-widgets (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 201/201 · e2e @1-1-W + @1-1 + @G-01 107 pass/25 skip) | PASS 8/8 | 0c8f5ee (impl 3c64a13) | - |
 | DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | DONE | feature/DEV-1-2-edit-mode (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 229/229 · e2e @1-2 21 pass/15 skip · 회귀 dash11/11w/g01 107 pass) | PASS 13/13 (BUG-1-2-01 RESOLVED) | 30abeb0 | - |
-| DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | RETEST | feature/DEV-1-3-widget-drawer | 0/5 | 1/3 | PASS (check · vitest 237/237 · e2e @1-3 21 pass/15 skip · 회귀 dash11/11w/12/g01 pass) | - | - | - |
+| DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | DONE | feature/DEV-1-3-widget-drawer (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 237/237 · e2e @1-3 23 pass/13 skip · 회귀 dash11/11w/12/g01 pass) | PASS 9/9 (BUG-1-3-01 RESOLVED) | dce79ae (impl 4a13d2a, fix 8c1862b) | - |
 | DEV-5-3 | Yes | 설정 › 데이터 관리(JSON 내보내기·가져오기) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 
 ## 실행 순서 · 의존성 (요약)
