@@ -3,11 +3,11 @@
      Stage 6~8 동안 dev-lead가 Active Agent / Active Work Unit / Environment / Last Handoff를 갱신한다(Current Stage는 CEO만).
      다른 Agent는 이 파일을 수정하지 않고 결과를 반환한다. -->
 
-- Current Stage: 8 Verification (Final Regression)
-- Stage Status: IN_PROGRESS · Stage 7 Close = Required DEV 22/22 DONE · 미해결 Issue 0 · CEO `npm run check` PASS(재실행 Vitest 245/245, 1회차는 고부하 flaky 1~7건) · 다음 = dev-lead Stage 8 Final Regression
+- Current Stage: 9 Release
+- Stage Status: Final Release Gate 대기 · Stage 8 Close = Final Regression PASS(REG 17/17 · QA 239/239 DONE · Issue 26건 전부 RESOLVED · Critical/Major 0) · CEO `npm run check` PASS(Vitest 245/245 · build OK) · Secret 점검 0 · 남은 Gate = Human Acceptance + 배포 방식(호스팅) 사용자 결정
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
-- Active Agent: dev-lead
-- Active Work Unit: -  (Final Regression PASS · 다음 Stage 9 Release)
+- Active Agent: -
+- Active Work Unit: -
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
