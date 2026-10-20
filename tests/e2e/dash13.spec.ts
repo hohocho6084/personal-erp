@@ -87,8 +87,14 @@ test.describe('@1-3 widget drawer — Desktop/Tablet', () => {
     await expect(page.getByRole('dialog', { name: '위젯 추가' })).toHaveCount(0);
     await expect(page.getByTestId('widget-add-open')).toBeFocused();
     await page.getByRole('button', { name: '대시보드 편집' }).click();
-    await widget(page, 'memo').getByTestId('widget-menu-button').click();
-    await page.getByRole('menuitem', { name: '대시보드에서 제거' }).click();
+    // memo 위젯이 viewport 밖이면 click 의 스크롤 이벤트가 메뉴를 닫는 race -> 먼저 스크롤 후 settle, 재시도
+    const memoMenu = widget(page, 'memo').getByTestId('widget-menu-button');
+    await memoMenu.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await expect(async () => {
+      if ((await memoMenu.getAttribute('aria-expanded')) !== 'true') await memoMenu.click();
+      await page.getByRole('menuitem', { name: '대시보드에서 제거' }).click({ timeout: 2000 });
+    }).toPass({ timeout: 15000 });
     await openDrawer(page);
     await expect(item(page, 'memo')).not.toContainText('추가됨');
     await expect(item(page, 'memo').getByRole('button', { name: '메모 선택' })).toBeVisible();
