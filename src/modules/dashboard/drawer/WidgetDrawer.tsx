@@ -29,10 +29,10 @@ function useAddedIds(mobile: boolean): Set<WidgetId> {
 }
 
 /** 작은 미리보기: 4열 Grid 에서 가장 흔한 Size 가 차지하는 칸 */
-function Glyph({ id }: { id: WidgetId }) {
+function Glyph({ id, dim }: { id: WidgetId; dim?: boolean }) {
   const fp = footprintOf(id, initialPreviewSize(id))!;
   return (
-    <div aria-hidden="true" data-testid="drawer-thumb" className="grid h-12 w-16 shrink-0 grid-cols-4 grid-rows-3 gap-0.5 rounded-control bg-surface-1 p-1">
+    <div aria-hidden="true" data-testid="drawer-thumb" className={`grid h-12 w-16 shrink-0 grid-cols-4 grid-rows-3 gap-0.5 rounded-control bg-surface-1 p-1 ${dim ? 'opacity-60' : ''}`}>
       <div className="rounded-sm bg-ink/60" style={{ gridColumn: `1 / span ${fp.w}`, gridRow: `1 / span ${Math.min(3, fp.h)}` }} />
     </div>
   );
@@ -203,10 +203,10 @@ function Body({ mobile, onClose }: { mobile: boolean; onClose(): void }) {
                   onMouseLeave={mobile ? undefined : scheduleClose}
                   className="rounded-card border border-border p-2"
                 >
-                  <div className={`flex items-center gap-3 ${isAdded ? 'opacity-60' : ''}`}>
-                    <Glyph id={id} />
+                  <div className="flex items-center gap-3">
+                    <Glyph id={id} dim={isAdded} />
                     <div className="min-w-0 flex-1">
-                      <p className="flex flex-wrap items-center gap-x-2 text-sm font-semibold text-ink">
+                      <p className={`flex flex-wrap items-center gap-x-2 text-sm font-semibold ${isAdded ? 'text-text/75' : 'text-ink'}`}>
                         {WIDGETS[id].name}
                         {isExcludedFromDefault(id) && <span className="rounded-control bg-surface-1 px-1.5 py-0.5 text-[11px] font-normal text-text/80">기본 배치 제외</span>}
                         {isAdded && <span className="rounded-control bg-surface-1 px-1.5 py-0.5 text-[11px] font-normal text-ink">추가됨</span>}
