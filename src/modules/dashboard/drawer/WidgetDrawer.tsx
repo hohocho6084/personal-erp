@@ -281,7 +281,10 @@ export function WidgetDrawer() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      // 다른 Modal(ConfirmDialog 등)이 떠 있으면 그쪽이 먼저. Mobile Sheet 는 Drawer 자신이므로 제외한다.
+      const foreign = [...document.querySelectorAll('[aria-modal="true"]')].some((m) => !m.querySelector('[data-testid="widget-drawer"]'));
+      if (foreign) return;
       close();
     };
     document.addEventListener('keydown', onKey);
