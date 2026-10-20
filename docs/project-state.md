@@ -7,7 +7,7 @@
 - Stage Status: IN_PROGRESS · Stage 7 Close = Required DEV 22/22 DONE · 미해결 Issue 0 · CEO `npm run check` PASS(재실행 Vitest 245/245, 1회차는 고부하 flaky 1~7건) · 다음 = dev-lead Stage 8 Final Regression
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
 - Active Agent: dev-lead
-- Active Work Unit: -  (Required DEV 22/22 DONE · 다음 Stage 8)
+- Active Work Unit: -  (Final Regression PASS · 다음 Stage 9 Release)
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
 - Last Updated: 2026-10-16
@@ -58,10 +58,9 @@
 
 - From: dev-lead
 - To: CEO
-- Stage / Work Unit: Stage 7 · DEV-5-3 DONE (22/22)
-- Completed IDs: DEV-1-2 (QA 13/13, merge 30abeb0) · DEV-1-3 (QA 9/9, BUG-1-3-01 RESOLVED) · DEV-5-3 (QA 10/10, merge ee51cbc)
-- Changed Files: src/domain/dashboardLayout.ts(Engine) · dashboard/edit/** · WidgetFrame/Grid · dashboardLayoutStore
-- Validation / Evidence: npm run check PASS(vitest 229/229) · Engine 43 tests(property 포함) · e2e @1-2 21 pass/15 skip · 미해결 Issue 0
-- Open Issues / Blockers: none
-- Preview (DEV-1-2 Human Checkpoint): URL http://localhost:5173/ (npm run dev) · Journey Desktop: [대시보드 편집] → ≡ 드래그 → ◢ 리사이즈 → ⋯ 크기변경/제거(5초 되돌리기) → 초기화 Modal → [완료] → 새로고침 유지 / Mobile 390: ≡ 드래그·헤더 길게 누르기, ⋯ 위/아래 이동 · 확인: 드래그 감각, Drop 결과 배치, ⋯ 문구 · Known: [+ 위젯 추가] 비활성(DEV-1-3) · 빈 영역 Drop은 열 유지 후 위로 Compact(Drop 위치 점유 시 교환) · ⋯ 좌/우 이동 시 이웃이 아래로 밀릴 수 있음
-- Next Entry Condition: Stage 8 Final Regression (npm run check PASS vitest 245/245)
+- Stage / Work Unit: Stage 8 · FINAL-REGRESSION PASS (main 150f7f2 + docs)
+- Completed IDs: QA-REG-01~17 17/17 DONE · 전체 Case 239/239 DONE · BUG-REG-03~09 (Minor 7건) 전부 RESOLVED (Retry 1/3)
+- Changed Files: zodConfig(jitless) · WidgetDrawer(대비·Esc) · DayView(timeline 키보드 접근) · calendar.test/playwright.config/g01/dash13 spec 안정화
+- Validation / Evidence: npm run check exit 0 (Vitest 245/245, build OK) · e2e 864: 781 pass/84 skip/2 flaky(cal23:29, mail31:44, 단독 PASS) · 미해결 Issue 0
+- Open Issues / Blockers: none · Known Risk = 고부하 시 e2e/Vitest timeout flaky
+- Next Entry Condition: Stage 9 Release Gate (CEO) · Human Acceptance 필요 여부 판단
