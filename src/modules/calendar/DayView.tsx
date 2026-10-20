@@ -163,7 +163,16 @@ export function DayView() {
           </div>
         )}
 
-        <div ref={scroller} data-testid="timeline" className="relative h-[60vh] min-h-72 overflow-y-auto">
+        <div
+          ref={scroller}
+          data-testid="timeline"
+          role="region"
+          aria-label="일정 시간표"
+          // 스크롤 영역은 키보드로 스크롤할 수 있어야 한다 (axe scrollable-region-focusable)
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={0}
+          className="relative h-[60vh] min-h-72 overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
           <div className="relative" style={{ height: 24 * HOUR_H }}>
             {HOURS.map((h) => (
               <div
