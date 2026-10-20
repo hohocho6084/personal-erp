@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
+  timeout: 60_000, // 고부하(864건 병렬)에서 기본 30s 초과 방지
   reporter: [['list']],
   use: { baseURL: 'http://localhost:5173', trace: 'retain-on-failure' },
   projects: [
