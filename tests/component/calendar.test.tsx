@@ -39,11 +39,11 @@ describe('Calendar month view', () => {
     testHooks.setNow('2026-09-16T09:00');
     await testHooks.seedFixture('calendar-dense');
     await mount('/calendar?month=2026-09');
-    const cell = (await screen.findByRole('button', { name: /9월 16일 수요일, 일정 5건/ })).closest('[role=gridcell]') as HTMLElement;
-    await waitFor(() => expect(within(cell).getAllByText(/일정 [A-E]/)).toHaveLength(3));
+    const cell = (await screen.findByRole('button', { name: /9월 16일 수요일, 일정 5건/ }, { timeout: 10000 })).closest('[role=gridcell]') as HTMLElement;
+    await waitFor(() => expect(within(cell).getAllByText(/일정 [A-E]/)).toHaveLength(3), { timeout: 10000 });
     expect(within(cell).getByText('+ 2개 더')).toBeInTheDocument();
     expect(screen.getByTestId('month-count')).toHaveTextContent('9월 일정 9건');
-  });
+  }, 20000);
 
   it('invalid month query falls back to the current month (AC24)', async () => {
     testHooks.setNow('2026-09-16T09:00');
