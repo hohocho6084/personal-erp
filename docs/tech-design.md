@@ -5,7 +5,7 @@
 
 - 작성: 2026-10-16 (dev-lead) · 상태: Stage 6 산출물(CEO가 Manifest `Technical` 행을 CURRENT로 전환 요청)
 - Platform: Responsive Web (Desktop + Mobile responsive · Native 없음) — Level 3 확정, 재질문 없음
-- 입력(Manifest CURRENT): Dashboard v3 · Dashboard Policy v2 · Calendar v2 · Finance v3 · Memo v1 · Mail v1 · Settings v1 · IA v5. Visual = `docs/design/references/DESIGN.md`(REFERENCE ONLY). Decision Log v5 = HISTORY(근거 검색용). `docs/design/시안*.html` = OLD(사용 안 함).
+- 입력(Manifest CURRENT): Dashboard v3 · Dashboard Policy v2 · Calendar v2 · Finance v3 · Memo v1 · Mail v1 · Settings v1 · IA v5. Visual = `docs/design/references/Design_1.md`(REFERENCE ONLY, DB42 · 이전 DESIGN.md = OLD). Decision Log v5 = HISTORY(근거 검색용). `docs/design/시안*.html` = OLD(사용 안 함).
 - 용어 약칭(문서 내): `DASH3`=Dashboard v3 · `POL2`=Dashboard Policy v2 · `CAL2`=Calendar v2 · `FIN3`=Finance v3 · `MEMO1`=Memo v1 · `MAIL1`=Mail v1 · `SET1`=Settings v1 · `IA5`=IA v5. Finance Screen ID는 Wireframe의 `FIN-4-x`와 IA의 `4-x`가 같은 화면이다(IA5 = Canonical).
 
 ---
@@ -77,8 +77,8 @@
 
 ### TD-D08 — Styling: Tailwind v4 + CSS Variable Token, 자체 UI Primitive
 - **Decision**: Tailwind v4(@tailwindcss/vite) + `src/ui/tokens.css`의 CSS 변수. 외부 UI Kit(MUI 등) 없음. Modal/Drawer/Sheet/Popover/Dropdown/Toast/Select 등 Primitive는 `src/ui/*`에 직접 만든다(접근성 규칙은 §13).
-- **Reason**: DESIGN.md가 Tailwind v4 `@theme` 토큰을 그대로 제공한다. Product가 Drawer(Non-modal) · Sheet · Modal 중첩 예외 등 고유 Overlay 규칙을 정의해서 범용 Kit과 충돌한다.
-- **Evidence**: DESIGN.md "Tailwind v4" 블록 · FIN3 Layer 규칙 · IA5 §5 "Modal 중첩 예외".
+- **Reason**: Design_1.md(Visual Reference)의 Color·Radius·Shadow·Typography Token을 Tailwind v4 `@theme` 변수로 그대로 옮길 수 있다(DB42). Product가 Drawer(Non-modal) · Sheet · Modal 중첩 예외 등 고유 Overlay 규칙을 정의해서 범용 Kit과 충돌한다.
+- **Evidence**: Design_1.md "Tailwind v4" 블록 · FIN3 Layer 규칙 · IA5 §5 "Modal 중첩 예외".
 - **Affected Files**: `src/ui/*` · `src/ui/tokens.css`.
 
 ### TD-D09 — Mail은 Adapter 경계만, 기본 Provider는 NullProvider
@@ -143,9 +143,9 @@
 - **Affected Files**: `src/platform/breakpoint.ts` · `src/ui/*`.
 - Tablet(768–1023) 처리는 TD-A03·§12.
 
-### TD-D19 — Visual Token은 DESIGN.md 팔레트 + ERP 밀도로 번역한다
-- **Decision**: §14. 색·표면·평면(그림자 없음)·Border는 DESIGN.md를 따르고, 크기·밀도·Radius는 ERP/Policy Density Token을 우선한다. 유료/한글 미지원 폰트 대체 = §14.2.
-- **Reason / Evidence**: DESIGN.md는 "VISUAL REFERENCE(출발점)", Product는 Row ≥26px 같은 밀도를 이미 확정(POL2 §4).
+### TD-D19 — Visual Token은 Design_1.md 팔레트 + ERP 밀도로 번역한다 (DB42 · 2026-10-26, DESIGN.md 대체)
+- **Decision**: §14. 색(Ink Navy 텍스트 · Signal Blue Primary)·Surface·Hairline Border·Blue-tinted 다층 Shadow(기존 "평면, 그림자 없음" 정책을 대체)는 Design_1.md를 따르고, 크기·밀도는 ERP/Policy Density Token을 우선한다. Card Radius 16px(L2: 16~24 범위에서 위젯 밀도 기준 하한 선택) · Button/Input 8px. 폰트 = Pretendard 단일(§14.2, Gilroy 대체). Landing 전용 요소는 적용하지 않는다.
+- **Reason / Evidence**: Design_1.md는 "VISUAL REFERENCE(REFERENCE ONLY)", Product는 Row ≥26px 같은 밀도를 이미 확정(POL2 §4). decision-log DB42(사용자 확정). Affected: `src/ui/tokens.css` · `src/ui/typography.css` · 하드코딩 색/radius/그림자 클래스 전수.
 - **Affected Files**: `src/ui/tokens.css` · `src/ui/typography.css`.
 
 ### TD-D20 — Backup/Restore는 zod 검증 + 단일 Transaction 대체
@@ -400,7 +400,7 @@ Index: events `id, date`; transactions `id, date, type, categoryId, recurringRul
 
 - `domain/recurrence.ts`: `expand(event, rangeStart, rangeEnd) → Occurrence[]` (`daily` / `weekly`+요일 / `monthly`(TD-A09 말일 처리) / `yearly`(2/29 → 평년 2/28) · `until` 포함 · `exdates` 제외). Month/Day/Dashboard/알림/검색이 모두 이 함수를 쓴다.
 - 삭제: "이 일정만" = `exdates`에 날짜 추가. "이 일정 및 이후" = `repeat.until`을 해당 회차 전날로 줄임(첫 회차면 이벤트 삭제). 지난 회차는 기록으로 남는다.
-- Month Cell: 일정 Preview 최대 3 + "+ n개 더"(Cell 높이 고정). 종일은 "종일 ·" 접두 + 검정 바, 시간 일정은 좌측 4px Slate 바(§14).
+- Month Cell: 일정 Preview 최대 3 + "+ n개 더"(Cell 높이 고정). 종일은 "종일 ·" 접두 + Ink Navy 바, 시간 일정은 좌측 4px Event(Cobalt) 바(§14).
 - Day View: 시간축 `00:00–24:00` 렌더 후 초기 스크롤을 06:00(오늘이면 현재 시각 라인 위치)에 맞춘다(= "기본 06–24, 범위 밖은 스크롤", CAL2 D8). 겹침: Desktop 2열 + "+n", Mobile Stack.
 - Month의 D17 Prefill: ① 선택 날짜 ② 없으면 현재 월이 오늘의 월이면 오늘 ③ 아니면 보고 있는 월 1일(날짜 필드 Focus).
 - 주 시작일 = Settings(TD-A21).
@@ -543,7 +543,7 @@ interface MailProvider {
 - Modal/Sheet: Focus Trap · ESC 닫기 · 닫힌 뒤 호출 요소로 Focus 복귀 · `role="dialog"` + `aria-modal`. Non-modal Drawer(≥768): Focus 이동은 하되 Trap 없음 · ESC로 닫기.
 - 키보드: 모든 Popover/Dropdown/Menu 방향키·ESC. Dashboard 드래그는 dnd-kit KeyboardSensor + ⋯ 메뉴 이동 명령 + `aria-live` 안내. Month Grid = `role="grid"` 화살표 이동.
 - Color 단독 구분 금지(Product 규칙): 읽음/안읽음(●/○+Weight) · 수입/지출(+/− 기호) · 예산 경고(⚠ Text) · Gmail 상태(아이콘+Text) · 차트(채움/빗금+범례).
-- Contrast 4.5:1(본문)/3:1(대형·UI). Sage/Keylime은 Surface 전용(문자색 금지, DESIGN.md Don't).
+- Contrast 4.5:1(본문)/3:1(대형·UI). Mist(#a6bbd1)는 Disabled 전용(본문 문자색 금지, Design_1 기준).
 - `prefers-reduced-motion` 존중(드래그 기울기·Toast 애니메이션 축소). Mobile 터치 타깃 ≥44px.
 - Landmark(`header`/`nav`/`main`), 페이지 `<title>` 갱신, 숫자·금액은 `aria-label`로 의미 있게(예: "마이너스 5,500원").
 
@@ -554,47 +554,62 @@ interface MailProvider {
 
 ---
 
-## 14. Visual Token 방향 (DESIGN.md 기반 · ERP 밀도 우선)
+## 14. Visual Token 방향 (Design_1.md 기반 · ERP 밀도 우선 · DB42)
 
 ### 14.1 원칙
-- 출발점 = DESIGN.md의 "Cream 캔버스 + 평면 Surface(그림자 없음) + 깊은 Forest 단일 Primary + Border Mist hairline". 구조·UX·기능·헬스케어 전용 요소는 참고하지 않는다.
-- 충돌 시 우선순위: Product(Policy Density Token · Color 단독 구분 금지 · Warning 표현) > DESIGN.md의 분위기. DESIGN.md의 대형 Display(40–74px)와 넉넉한 Padding(28–42px)은 ERP 밀도에 맞게 줄인다.
+- 출발점 = Design_1.md "Navy ink on cool marble": Cloud 캔버스 + White Card(Hairline Border + Blue-tinted 다층 Shadow) + Ink Navy 텍스트(순수 #000 금지) + Signal Blue 단일 Primary Action. 구조·UX·기능은 참고하지 않는다.
+- 충돌 시 우선순위: Product(Policy Density Token · Color 단독 구분 금지 · Warning 표현 · WCAG AA) > Design_1.md 분위기. **적용 금지(Landing 전용)**: 50–80px Hero 제목, Trust Logo Strip, magenta/cyan 장식 Blob, Social Sign-in, Gradient 배경, 큰 Section Gap, Card Padding 24px. 제목·Padding은 ERP 밀도로 번역한다.
+- 변경하지 않는 것: Screen ID · Navigation · 기능 · Widget · Layout · Grid · Density Token.
 
-### 14.2 폰트 (Faire Octave · Suisse Intl 대체)
-| 역할 | DESIGN.md 원본 | 구현 대체 | 근거 |
+### 14.2 폰트 (Gilroy 대체) — L2 결정
+| 역할 | Design_1 원본 | 구현 | 근거 |
 |---|---|---|---|
-| UI/본문 Sans | Suisse Intl(유료, 한글 없음) | **Pretendard Variable**(OFL, 한글+Latin, npm `pretendard`, Dynamic Subset CSS로 로딩량 축소) | DESIGN.md가 Inter/Helvetica를 대체로 제시하지만 한글 미지원 → Pretendard가 Inter 계열 Latin + 한글 |
-| Display Serif(페이지 제목 전용, weight 300) | Faire Octave(유료, 한글 없음) | **Noto Serif KR**(OFL, `@fontsource-variable/noto-serif-kr`, wght 300) | DESIGN.md 대체안(Cormorant/Playfair)은 한글 미지원 → Noto Serif KR이 한글 지원 Serif |
-| 숫자·시각(Mono) | (DESIGN.md 없음) | **Space Mono**(OFL, `@fontsource/space-mono`, 숫자·시각 전용) | CAL2 "시간은 Space Mono" · FIN3 "금액은 Mono" |
-- 모두 Self-host(외부 CDN 요청 0). 한글 글리프가 필요한 곳에서 Mono는 Pretendard로 Fallback.
-- Serif는 "페이지 제목"과 큰 KPI 라벨에 한정(DESIGN.md "한 번에 Serif 1종 · 굵게 금지"). 본문/표/버튼은 전부 Pretendard.
+| 전체 UI | Gilroy(유료, 한글 없음) | **Pretendard Variable**(OFL, 한글+Latin, npm `pretendard` 기존 Dependency, Dynamic Subset) | Design_1이 Manrope/Inter 대체를 권고. Pretendard의 Latin은 Inter 계열이라 권고를 충족하며 한글을 지원한다. 신규 Dependency 0, Self-host 유지 |
+| 페이지 제목 | Gilroy 700 | Pretendard 600, 28px(기존 Layout 높이 유지) | Serif 제거 |
+| 숫자·시각 | (없음) | Pretendard + `font-variant-numeric: tabular-nums` | Space Mono는 새 톤과 이질적 → 제거 |
+- **제거 Dependency**: `@fontsource-variable/noto-serif-kr` · `@fontsource/space-mono`(`--font-serif` 제거, `--font-mono`는 Pretendard로 Alias하되 `.font-mono`에 tabular-nums 적용). 외부 CDN 요청 0 유지.
+- Weights: 400 본문 · 500 보조/라벨 · 600 버튼·소제목·제목 · 700 KPI 수치 강조 시.
 
 ### 14.3 Color (CSS 변수 · `tokens.css`)
 | Token | 값 | 용도 |
 |---|---|---|
-| `--color-canvas` | `#fffefc` (Cream Paper) | Page 배경 |
-| `--color-ink` | `#0f3e17` (Forest Ink) | Primary Button · 제목 · Link · Icon |
-| `--color-ink-hover` | `#0c2f10` (Forest Shadow) | Primary Hover |
-| `--color-surface-1` | `#e1f4df` (Keylime Wash) | 연한 Panel(KPI 카드 등) |
-| `--color-surface-2` | `#cfe7d3` (Mint Veil) | Panel/구분 |
-| `--color-surface-3` | `#b1dbb8` (Sage Mist) | 강조 Panel(문자색 금지) |
-| `--color-surface-cool` | `#b6ced5` (Slate Hush) | Preview/보조 Panel |
-| `--color-text` | `#222222` (Charcoal) | 본문 |
-| `--color-border` | `#efeeeb` (Border Mist) | Hairline |
-| `--color-event` | `#3d6573` (Slate 계열 진한 톤, 신규) | 시간 일정 좌측 4px Bar, 일정 Link(파랑 Wireframe 표기의 번역) |
-| `--color-warning-ink` / `--color-warning-wash` | `#7a4b00` / `#fff1d6` (신규) | 예산 Warning·Over, 지난 결제 미기록 — 항상 ⚠ Text 병행 |
-| `--color-destructive` | `#222222` | 파괴적 Action(Wireframe: "검정 Destructive") |
-- 신규 3종(event · warning 2종)은 DESIGN.md에 없는 Hue이지만, Product가 요구하는 "일정 파랑 Bar" · "기존 Warning 표현" · "90%+ 경고색"을 표현하려면 필요한 최소 추가다(DESIGN.md "새 Accent 금지"는 헬스케어 사이트 브랜드 규칙, ERP 의미 색상은 Product 우선). Token 한 곳에서 교체 가능.
+| `--color-canvas` | `#f8f9fb` (Cloud) | Page 배경 전용 |
+| `--color-paper` | `#ffffff` | Card · Modal · Drawer · Popover · Sticky Footer 표면, Primary/Dark 버튼 글자 |
+| `--color-ink` | `#0b3558` (Ink Navy) | 텍스트 · 제목 · Icon · Dark(Secondary) Button |
+| `--color-ink-hover` | `#082a45` | Dark Button Hover |
+| `--color-text` | `#0b3558` | 본문(= Ink). 순수 #000/#222 금지 |
+| `--color-slate` | `#476788` (Slate Gray) | 보조 텍스트(기존 `text-text/70` 계열 대체, AA 4.5:1 이상) |
+| `--color-mist` | `#a6bbd1` | Disabled·비활성 Icon 전용(본문 텍스트 금지) |
+| `--color-primary` / `--color-primary-hover` | `#006bff` / `#0057d1` | Primary Action 채움(글자 White ≥4.5:1) · Focus Ring · Link |
+| `--color-surface-1` | `#f0f3f8` (Pebble) | Input Fill · 칩 · Hover Wash · 보조 Panel |
+| `--color-surface-2` | `#e3eaf4` | Hover (Pebble 위) |
+| `--color-surface-3` | `#dbe8fb` | Selected(Segmented/필터) — 글자 Ink |
+| `--color-border` | `#d4e0ed` (Hairline) | Card/구분선 Border |
+| `--color-badge` / `--color-badge-ink` | `#e6f0ff` / `#004eba` (Deep Cobalt) | Badge · Active Nav(배경/글자) — Signal Blue 글자는 `#e6f0ff` 위에서 AA 미달이라 Cobalt 사용 |
+| `--color-event` | `#004eba` | 시간 일정 좌측 4px Bar · 일정 Link(Wireframe 파랑 표기의 번역) |
+| `--color-warning-ink` / `--color-warning-wash` | `#7a4b00` / `#fff3dc` | 예산 Warning·Over, 지난 결제 — 항상 ⚠ Text 병행(의미 보존) |
+| `--color-destructive` | `#0b3558` (+ 확인 Modal 문구) | 파괴적 Action("검정 Destructive" 의미를 Dark Navy로 번역, Primary Blue와 구분) |
+| `--color-now` | `#d92d4b` | 일 뷰 현재 시각선(기존 red-600 대체) |
+| Backdrop | `ink/40` (Navy 틴트) | 중립 Black 금지 |
+- 장식 Blob 색(Magenta/Cyan)·Carbon 은 정의하지 않는다. 모든 Hex는 `tokens.css` 한 곳에만 둔다(컴포넌트에 하드코딩 0).
+- 파괴적 Action은 Dark Navy 채움이라 Primary(Blue)와 시각적으로 구분되며, 의미는 항상 Label/확인 Modal로 병행한다.
 
-### 14.4 Shape / Spacing / Density
-- Radius: Card/Modal/Drawer 14px · Control(Input·Select·Button) 10px(밀집 Row와 균형) · Badge/Chip 999px · Nav 7px. 그림자 없음(Elevation = Surface 색 + Border). 유일한 예외: 드래그 중 Floating 위젯(Product가 "그림자 + 살짝 회전" 명시).
-- Spacing: DESIGN.md 4/7/9/11/14/18/21/28 스케일 중 4·7·11·14·18·28을 사용(기본 Card Padding 18–21px, Modal 28px).
+### 14.4 Shape / Shadow / Spacing / Density
+- Radius: **Card/Modal/Drawer/Widget 16px**(L2: Design_1의 16~24 중 ERP Widget 밀도 기준 16) · **Control(Input·Select·Button) 8px** · Badge/Chip 9999px · Nav Item 8px · 소형 Bar 4px.
+- Shadow(Blue-tinted, `rgba(71,103,136,…)`, `@theme --shadow-*`로 Tailwind 클래스를 재정의): 정지 상태 Widget/Card = `--shadow-card`(Design_1 "Link card" 3층, 밀집 Grid용으로 가장 약한 안) · Dropdown/Popover = `shadow-lg`(= Button 3층) · Modal/Drawer/Sheet/Drag Overlay = `shadow-xl`·`shadow-2xl`(= Elevated Product Card 3층). 중립 Black 그림자 금지. Primary/Dark Button은 Hover 시에만 Shadow.
+- Spacing: Base 8px 계열. Card Padding은 기존 Layout 유지(Design_1 24px는 Landing용 → 미적용).
 - **Density Token (Product 우선)**: `--row-min-h: 26px` · `--row-pad-y: 3px` · Row 간 추가 여백 0(점선 divider).
-- Dashboard Grid: `--grid-cols: 4` · `--grid-gap: 16px` · `--grid-row: 112px`(초기값; 2행 = 240px에 "Header + 3 Row + 여백 + CTA"가 들어가는지 DEV-1-1이 확인 후 조정). 값은 Token 한 곳.
-- Type Scale(ERP): caption 11 · body 13–14 · label 12(600, 대문자 Eyebrow는 쓰지 않음) · subheading 16 · heading-sm 20 · page-title 28(Serif 300). 숫자 KPI는 Mono 24–28.
+- Dashboard Grid: `--grid-cols: 4` · `--grid-gap: 16px` · `--grid-row: 112px`. 값은 Token 한 곳.
+- Type Scale(ERP): caption 11 · body 13–14 · label 12(600) · subheading 16 · heading-sm 20 · page-title 28(Pretendard 600) · KPI 수치 24–28(tabular-nums). Design_1의 38–80px Display는 사용하지 않는다.
 
 ### 14.5 Component 시각 요약
-Primary Button = Forest Ink 채움 + Canvas 글자. Secondary = Border + Ink 글자. Destructive = Charcoal 채움. Segmented/Chip = Surface-1 + Ink. Card = Canvas 위 Surface-1(No Border/No Shadow). Warning Card = Warning-wash + Warning-ink + ⚠. Drawer/Sheet/Modal = Canvas + Border(hairline). Focus Ring = 2px Ink offset 2px.
+- Primary Button = Signal Blue 채움 + White 글자(600) · Hover Primary-hover. Secondary(Dark) = Ink Navy 채움. Outline/Ghost = Hairline(또는 ink/30) + Ink 글자. Destructive = Ink Navy 채움. Disabled = Mist 글자 + Pebble 배경.
+- Input/Select/Textarea = Pebble 채움 + 1px ink/30 Border + 8px · Focus = 2px Primary Ring.
+- Card/Widget = Paper + 1px Hairline + `--shadow-card` + 16px. KPI 카드 동일. Warning Card = Warning-wash + Warning-ink + ⚠.
+- Badge/Chip = Badge 배경 + Cobalt 글자 + 9999px. Segmented 선택 = Surface-3 + Ink(600).
+- Nav Item(Sidebar/BottomNav) Active = Badge 배경 + Cobalt 글자 + 600. Hover = Surface-1.
+- Drawer/Sheet/Modal/Popover = Paper + Hairline + Blue-tinted Shadow. Focus Ring 전역 = 2px Primary, offset 2px.
+- 접근성: 텍스트 4.5:1 / UI 3:1 유지, axe e2e 통과가 Gate.
 
 ---
 

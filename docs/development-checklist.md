@@ -46,10 +46,11 @@
 | DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | DONE | feature/DEV-1-2-edit-mode (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 229/229 · e2e @1-2 21 pass/15 skip · 회귀 dash11/11w/g01 107 pass) | PASS 13/13 (BUG-1-2-01 RESOLVED) | 30abeb0 | - |
 | DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | DONE | feature/DEV-1-3-widget-drawer (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 237/237 · e2e @1-3 23 pass/13 skip · 회귀 dash11/11w/12/g01 pass) | PASS 9/9 (BUG-1-3-01 RESOLVED) | dce79ae (impl 4a13d2a, fix 8c1862b) | - |
 | DEV-5-3 | Yes | 설정 › 데이터 관리(JSON 내보내기·가져오기) | DONE | feature/DEV-5-3-data-backup (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 245/245 · e2e @5-3 25 pass/2 skip · g01/set51/set52 pass) | PASS 10/10 | ee51cbc (impl 7478f8e) | - |
+| DEV-G-05 | Yes | Visual Re-skin (DB42): Design_1.md Token · Typography · 전 화면 색/Radius/Shadow 치환 (기능·Layout·Density 불변) | TODO | - | 0/5 | 0/3 | - | - | - | - |
 
 ## 실행 순서 · 의존성 (요약)
 
-`DEV-G-01` → `DEV-2-1` → `DEV-2-3` → `DEV-4-1` → `DEV-4-3` → (`DEV-4-1-3` · `DEV-4-2` · `DEV-4-5` · `DEV-4-4`) → `DEV-6-1` → `DEV-6-2` → `DEV-3-1` → `DEV-5-1` → `DEV-5-2` → `DEV-G-02` → `DEV-G-03` → `DEV-G-04` → `DEV-1-1` → `DEV-1-1-W` → `DEV-1-2` → `DEV-1-3` → `DEV-5-3` → Stage 8.
+`DEV-G-01` → `DEV-2-1` → `DEV-2-3` → `DEV-4-1` → `DEV-4-3` → (`DEV-4-1-3` · `DEV-4-2` · `DEV-4-5` · `DEV-4-4`) → `DEV-6-1` → `DEV-6-2` → `DEV-3-1` → `DEV-5-1` → `DEV-5-2` → `DEV-G-02` → `DEV-G-03` → `DEV-G-04` → `DEV-1-1` → `DEV-1-1-W` → `DEV-1-2` → `DEV-1-3` → `DEV-5-3` → Stage 8 PASS(2026-10-20) → **`DEV-G-05` Visual Re-skin(DB42, 2026-10-26)** → Stage 8 Final Regression 재실행.
 
 Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertical Slice) · DEV-4-3(가계부 입력~조회 Module 경계) · DEV-1-2(Dashboard 편집 Module 경계).
 
@@ -841,6 +842,23 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
   - `npm run check` → PASS (vitest 30 files / 245 tests, build OK) · `npx playwright test tests/e2e/set53.spec.ts` → 25 pass / 2 skip(mobile 전용 skip) · g01(경로 렌더 기대값을 data-page로 갱신)/set51/set52 pass.
   - 백업 Schema(zod) 위치: `src/domain/backup.ts` (backupSchema · checkIntegrity · buildBackup · restoreBackup) · UI `src/modules/settings/data/DataPage.tsx` · 테스트 `tests/unit/backup.test.ts` · `tests/e2e/set53.spec.ts`.
   - Decision(L2): 백업 포맷 {app:'myerp', schemaVersion:1, exportedAt, data:{6 table}, settings, dashboardLayout} / Reason: TD-D20 / Affected: backup.ts. 영수증 receiptId는 Schema에서 제외(파일에 있어도 폐기). 메모 연결(linkedEventId 등)은 기존 앱이 삭제된 대상을 허용하므로 참조 강제 안 함. 잘못된 Layout은 parseStoredLayout로 Device별 Default 복구. 복원 쓰기 실패 주입 = `*.write` fail(Transaction 중간 throw → Rollback), `restore.write` delay는 Transaction 밖에서 처리.
+
+### DEV-G-05 — Visual Re-skin (Design_1.md · DB42)
+- **Required**: Yes · **Parallel Safe**: No (전 화면 공통 파일 수정) · **Human Checkpoint**: Yes (Re-skin 완료 Preview 보고: Desktop/Mobile 대표 화면) · **Dependencies**: 모든 기존 DEV DONE (Stage 8 PASS 상태에서 재개)
+- **Scope**: Visual만. `src/ui/tokens.css` · `typography.css` Token 재정의, 컴포넌트의 하드코딩 색/radius/shadow 클래스 전수 치환, 폰트 Dependency 정리(Noto Serif KR · Space Mono 제거). Screen ID · Navigation · 기능 · Widget · Layout · Grid · Density Token · Product Policy는 변경 금지. Landing 전용 요소(Hero 대형 제목 · Logo Strip · Blob · Social Sign-in · Gradient) 적용 금지.
+- **Source**: `docs/design/references/Design_1.md`(REFERENCE ONLY) · tech-design TD-D08/TD-D19/§14(Token 표 = 구현 기준) · decision-log DB42 · POL2 C §4(Density) · TD §13(A11y).
+- **Acceptance Criteria**
+  - AC01 [Scope] Given 전 src, When `grep -rnE "#[0-9a-fA-F]{3,8}\b|rgba?\(|\b(red|amber|gray|slate|neutral|black|white)-[0-9]*" src` (tokens.css 제외), Then 컴포넌트 내 하드코딩 색 0 (Tailwind 기본 팔레트·`bg-black/*`·`shadow-*`의 중립 Black 0).
+  - AC02 [Happy] Given tokens.css, Then Color = TD §14.3 표(Canvas #f8f9fb · Paper #fff · Ink #0b3558 · Primary #006bff · Slate #476788 · Hairline #d4e0ed · Pebble #f0f3f8 · Badge #e6f0ff/#004eba), 텍스트 색에 #000/#222 0.
+  - AC03 [Happy] Primary Button = Signal Blue 채움 + White 글자, Dark/Destructive = Ink Navy 채움, Input = Pebble 채움 + 8px, Control/Button radius 8px, Card/Widget/Modal/Drawer radius 16px, Badge/Chip 9999px, Active Nav = Badge 배경 + Cobalt 글자.
+  - AC04 [Happy] Card/Widget = Paper + Hairline + Blue-tinted 다층 Shadow(rgba(71,103,136,…)); Dropdown/Popover/Modal/Drawer/Drag Overlay도 Blue-tinted Shadow. 중립 Black Shadow 0. Backdrop = Navy 틴트.
+  - AC05 [Happy] 폰트 = Pretendard 단일(Self-host), 페이지 제목 Serif 제거, 숫자·시각 tabular-nums. `@fontsource-variable/noto-serif-kr` · `@fontsource/space-mono` 제거 후 build 성공, dist·src·index.html 외부 Font/CDN 0.
+  - AC06 [A11y] 3 Viewport 전 Route + Overlay axe Serious/Critical 0(color-contrast 포함), Focus Ring = 2px Primary 가시, 의미 색(Warning/Event/Destructive/Now)은 ⚠·Label 병행 유지.
+  - AC07 [Boundary] Layout/Density 불변: `--row-min-h:26px`·`--row-pad-y:3px`·Grid Token 값 불변, 기존 e2e(Layout·Overlap·가로 Scroll 0) 전부 PASS, Vitest 245/245 유지.
+  - AC08 [Resp] Desktop 1280×800 · Tablet 900×1000 · Mobile 390×844 대표 화면(Dashboard · Calendar 월/일 · Finance · Memo · Mail · Settings · 주요 Overlay) 스크린샷 Evidence.
+- **Validation Commands**: `npm run check` · `npm run test:e2e` (axe 포함 Project 3종) · 위 AC01 grep · `npm run build && grep -rE "fonts.googleapis|fonts.gstatic|cdn" dist index.html`
+- **Technical Risk**: 대비 부족(Slate/Mist/Primary on Badge) · 폰트 교체로 Text 폭 변화에 의한 Layout Wrap · `text-canvas`/`bg-canvas` 의미 분리(Canvas=Page, Paper=Surface) 누락.
+- **Implementation Hint (dev-lead L2)**: `bg-canvas`(표면용)→`bg-paper`, `text-canvas`→`text-paper`, `bg-ink`(Primary 버튼)→`bg-primary`(Dark 버튼만 `bg-ink`), `text-text/NN`→`text-slate`, `bg-text`→`bg-ink`, `red-600`→`now` Token, `bg-black/NN`→`bg-ink/40`, Widget/KPI Card=`bg-paper border border-border shadow-card`.
 
 ---
 
