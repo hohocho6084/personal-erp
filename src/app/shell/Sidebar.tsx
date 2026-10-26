@@ -10,8 +10,8 @@ function Item({ item, rail }: { item: NavItem; rail: boolean }) {
       aria-label={rail ? item.label : undefined}
       title={rail ? item.label : undefined}
       className={({ isActive }) =>
-        `flex min-h-9 items-center gap-2 rounded-nav px-2 text-sm text-text ${rail ? 'justify-center' : ''} ${
-          isActive ? 'bg-badge font-semibold text-badge-ink' : 'hover:bg-surface-1'
+        `flex min-h-9 items-center gap-2 rounded-nav px-2 text-sm ${rail ? 'justify-center' : ''} ${
+          isActive ? 'bg-badge font-semibold text-badge-ink' : 'text-text hover:bg-surface-1'
         }`
       }
     >

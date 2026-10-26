@@ -22,7 +22,7 @@ export function CategorySummary({
   monthLabel: string;
 }) {
   return (
-    <section aria-label="카테고리별 지출" className="rounded-card border border-border p-4">
+    <section aria-label="카테고리별 지출" className="rounded-card border border-border bg-paper p-4 shadow-card">
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <h2 className="text-sm font-semibold text-ink">
           카테고리별 지출 · {monthLabel} <span className="font-normal text-slate">(당월 고정)</span>
