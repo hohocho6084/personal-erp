@@ -3,14 +3,14 @@
      Stage 6~8 동안 dev-lead가 Active Agent / Active Work Unit / Environment / Last Handoff를 갱신한다(Current Stage는 CEO만).
      다른 Agent는 이 파일을 수정하지 않고 결과를 반환한다. -->
 
-- Current Stage: 9 Release
-- Stage Status: Final Release Gate 대기 · Stage 8 Close = Final Regression PASS(REG 17/17 · QA 239/239 DONE · Issue 26건 전부 RESOLVED · Critical/Major 0) · CEO `npm run check` PASS(Vitest 245/245 · build OK) · Secret 점검 0 · 남은 Gate = Human Acceptance + 배포 방식(호스팅) 사용자 결정
+- Current Stage: 7 Implementation (Visual Re-skin · DB42)
+- Stage Status: Visual Re-skin 진행 중 — 사용자 요청(2026-10-26)으로 Visual Reference를 Design_1.md로 교체 · 기능/구조 변경 없음 · 완료 후 Stage 8 Final Regression 재실행 → Stage 9 Release Gate(Human Acceptance + 배포 방식) 복귀 · 직전 상태 = Stage 8 PASS(93a1036)
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
 - Active Agent: -
 - Active Work Unit: -
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
-- Last Updated: 2026-10-16
+- Last Updated: 2026-10-26
 
 ## Source of Truth
 <!-- 행은 프로젝트에 맞게 자유롭게 추가/분리한다 (예: IA, Dashboard, Dashboard Policy, Calendar, Finance Policy ...).
@@ -28,8 +28,9 @@
 | Settings | docs/wireframe/Personal ERP Settings v1 Wireframe.dc.html | CURRENT | Global Settings 5-1 · 5-1-1 · 5-2 · 5-3 · ST1–ST8 |
 | IA | docs/wireframe/Personal ERP IA v5.dc.html | CURRENT | Structure / Navigation / Screen hierarchy / Canonical Screen ID / Cross-module route · 모듈 Wireframe 상세 UI를 덮어쓰지 않음 |
 | Technical | docs/tech-design.md | CURRENT | Architecture · Routing · Data Model · Integration Boundary · Technical Decisions TD-D01~D22 · Assumptions TD-A01~25 · Work Unit 상세 = docs/development-checklist.md(22 DEV) · QA Coverage = docs/qa-checklist.md(237 Case) |
-| Decision History | docs/wireframe/Personal ERP Decision Log v5.dc.html | HISTORY | 결정 이력 · 변경 이유 · 제외 대안만 · 구현 기준 아님 · 다음 번호 DB42– · F55– · M22– · E23– · ST9– |
-| Design Reference | docs/design/references/ | REFERENCE ONLY | VISUAL REFERENCE · DESIGN.md = 구현 Visual의 기본 출발점(Tone · Color 방향 · Surface / Card · Typography 위계 분위기 · Spacing · Border / Radius · Density · Component 시각 처리만 참고) · 타 서비스(Ease Health) 자료이므로 기능 · IA · 화면 구조 · 헬스케어 전용 Component는 참고 금지 · 기능 / 정책 / Screen ID / Navigation / Widget / Layout Authority 아님 · 원본 폰트(유료 · 한글 미지원)는 Technical Design에서 구현 가능한 대체 폰트 제안 |
+| Decision History | docs/wireframe/Personal ERP Decision Log v5.dc.html | HISTORY | 결정 이력 · 변경 이유 · 제외 대안만 · 구현 기준 아님 · 다음 번호 DB43– · F55– · M22– · E23– · ST9– |
+| Design Reference | docs/design/references/Design_1.md | REFERENCE ONLY | VISUAL REFERENCE (DB42 · 2026-10-26 사용자 확정) · Calendly 계열 Navy ink / Signal Blue / Blue-tinted shadow · Color · Surface · Border · Radius · Shadow · Typography 톤 · Component 시각 처리만 참고 · Landing 전용 요소(Hero 대형 제목 · Logo Strip · 장식 Blob · Social Sign-in) 적용 금지 · 기능 / 정책 / Screen ID / Navigation / Widget / Layout / Density Authority 아님 · 원본 폰트 Gilroy(유료 · 한글 미지원) → 대체 폰트는 Technical Design |
+| Design Reference (이전) | docs/design/references/DESIGN.md | OLD | Ease Health Visual Reference · DB42로 Design_1.md에 대체됨 · 구현 기준 사용 금지 |
 | Design Concepts (미채택) | docs/design/시안1-그린하우스.html · 시안2-슬레이트.html · 시안3-워밍-그래파이트.html | OLD | 미채택 Draft (fc577e3) · 구현 기준 아님 · Final Design / Product Source로 승격하지 않음 |
 
 **구현 해석 우선순위** (같은 내용을 여러 문서가 설명하면 상위 Authority 기준 · 새 충돌 해결 규칙 아님 · CURRENT끼리 실제 충돌 시 CEO Escalate)
