@@ -48,7 +48,7 @@ function SizeTabs<T extends string>({ sizes, value, onChange, label }: { sizes: 
           role="tab"
           aria-selected={s === value}
           onClick={() => onChange(s)}
-          className={`min-h-8 rounded-control px-3 text-xs ${s === value ? 'bg-ink text-canvas' : 'border border-ink/30 text-ink hover:bg-surface-1'}`}
+          className={`min-h-8 rounded-control px-3 text-xs ${s === value ? 'bg-surface-3 font-semibold text-ink' : 'border border-ink/30 text-ink hover:bg-surface-1'}`}
         >
           {label(s)}
         </button>
@@ -90,7 +90,7 @@ function PreviewPanel({
       data-testid="size-preview"
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className={`fixed z-40 flex max-h-[calc(100vh-88px)] max-w-[calc(100vw-min(var(--drawer-w),80vw)-24px)] flex-col gap-2 overflow-auto rounded-card border border-border bg-canvas p-3 shadow-xl ${dragging ? 'invisible' : ''}`}
+      className={`fixed z-40 flex max-h-[calc(100vh-88px)] max-w-[calc(100vw-min(var(--drawer-w),80vw)-24px)] flex-col gap-2 overflow-auto rounded-card border border-border bg-paper p-3 shadow-xl ${dragging ? 'invisible' : ''}`}
       style={{ top, right: 'calc(min(var(--drawer-w), 80vw) + 8px)' }}
     >
       <div className="flex items-center justify-between gap-3">
@@ -100,13 +100,13 @@ function PreviewPanel({
         </button>
       </div>
       <SizeTabs<DesktopSize> sizes={desktopSizesOf(id)} value={size} onChange={setSize} label={(s) => SIZE_NAME[s]} />
-      <p data-testid="preview-footprint" className="font-mono text-xs text-text/70">
+      <p data-testid="preview-footprint" className="font-mono text-xs text-slate">
         {footprintLabel(id, size)}
       </p>
       {added ? (
-        <p className="text-xs text-text/70">이미 올려둔 위젯이라 다른 크기 모습만 확인합니다</p>
+        <p className="text-xs text-slate">이미 올려둔 위젯이라 다른 크기 모습만 확인합니다</p>
       ) : (
-        <p className="text-xs text-text/70">끌어서 원하는 위치에 놓거나, 눌러서 자동 배치합니다</p>
+        <p className="text-xs text-slate">끌어서 원하는 위치에 놓거나, 눌러서 자동 배치합니다</p>
       )}
       <PreviewCard key={size} id={id} size={size} added={added} onClickAdd={onAdd} onDragged={onClose} cardRef={(el) => (card.current = el)} />
     </div>
@@ -181,16 +181,16 @@ function Body({ mobile, onClose }: { mobile: boolean; onClose(): void }) {
         value={query}
         ref={searchRef}
         onChange={(e) => setQuery(e.target.value)}
-        className="min-h-10 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm text-ink"
+        className="min-h-10 w-full rounded-control border border-ink/30 bg-surface-1 px-3 text-sm text-ink"
       />
       {sections.length === 0 && (
-        <p data-testid="drawer-empty" className="py-8 text-center text-sm text-text/70">
+        <p data-testid="drawer-empty" className="py-8 text-center text-sm text-slate">
           검색 결과 없음
         </p>
       )}
       {sections.map((s) => (
         <section key={s.group} aria-label={s.group} className="flex flex-col gap-2">
-          <h3 className="text-xs font-semibold text-text/70">{s.group}</h3>
+          <h3 className="text-xs font-semibold text-slate">{s.group}</h3>
           <ul className="flex flex-col gap-2">
             {s.ids.map((id) => {
               const isAdded = added.has(id);
@@ -206,12 +206,12 @@ function Body({ mobile, onClose }: { mobile: boolean; onClose(): void }) {
                   <div className="flex items-center gap-3">
                     <Glyph id={id} dim={isAdded} />
                     <div className="min-w-0 flex-1">
-                      <p className={`flex flex-wrap items-center gap-x-2 text-sm font-semibold ${isAdded ? 'text-text/75' : 'text-ink'}`}>
+                      <p className={`flex flex-wrap items-center gap-x-2 text-sm font-semibold ${isAdded ? 'text-slate' : 'text-ink'}`}>
                         {WIDGETS[id].name}
-                        {isExcludedFromDefault(id) && <span className="rounded-control bg-surface-1 px-1.5 py-0.5 text-[11px] font-normal text-text/80">기본 배치 제외</span>}
+                        {isExcludedFromDefault(id) && <span className="rounded-control bg-surface-1 px-1.5 py-0.5 text-[11px] font-normal text-slate">기본 배치 제외</span>}
                         {isAdded && <span className="rounded-control bg-surface-1 px-1.5 py-0.5 text-[11px] font-normal text-ink">추가됨</span>}
                       </p>
-                      <p className="text-xs text-text/70">{sizesLabel(id)}</p>
+                      <p className="text-xs text-slate">{sizesLabel(id)}</p>
                     </div>
                   </div>
                   <div className="mt-2 flex justify-end gap-2">

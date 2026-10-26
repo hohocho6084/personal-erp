@@ -29,7 +29,7 @@ export function TrendChart({ data }: { data: TrendDatum[] }) {
     >
       <defs>
         <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="6" height="6" fill="var(--color-surface-1, #fff)" />
+          <rect width="6" height="6" fill="var(--color-paper)" />
           <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" strokeWidth="2" />
         </pattern>
       </defs>
@@ -43,7 +43,7 @@ export function TrendChart({ data }: { data: TrendDatum[] }) {
               {d.current && (
                 <rect x={x + 3} y={PAD_T} width={W_PER - 6} height={plot} fill="none" stroke="currentColor" strokeDasharray="3 3" opacity={0.5} />
               )}
-              {d.income > 0 && <rect data-bar="income" x={x + 10} y={PAD_T + plot - hi} width={16} height={hi} />}
+              {d.income > 0 && <rect data-bar="income" fill="var(--color-primary)" x={x + 10} y={PAD_T + plot - hi} width={16} height={hi} />}
               {d.expense > 0 && (
                 <rect data-bar="expense" x={x + 30} y={PAD_T + plot - he} width={16} height={he} fill="url(#hatch)" stroke="currentColor" strokeWidth="1" />
               )}

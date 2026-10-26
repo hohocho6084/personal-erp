@@ -24,7 +24,7 @@ export function GeneralPage() {
   };
 
   return (
-    <section aria-label="일반" data-testid="general-page" className="rounded-card border border-border bg-canvas p-5">
+    <section aria-label="일반" data-testid="general-page" className="rounded-card border border-border bg-paper p-5">
       <div className={mobile ? 'flex flex-col gap-3' : 'flex items-center justify-between gap-6'}>
         <div>
           <h2 id="week-start-label" className="text-base font-semibold text-ink">주 시작일</h2>
@@ -44,7 +44,7 @@ export function GeneralPage() {
               aria-checked={weekStart === o.value}
               onClick={() => choose(o.value)}
               className={`min-h-9 rounded-control px-4 text-sm ${mobile ? 'flex-1' : ''} ${
-                weekStart === o.value ? 'bg-ink text-canvas' : 'text-ink hover:bg-canvas'
+                weekStart === o.value ? 'bg-surface-3 font-semibold text-ink' : 'text-ink hover:bg-paper'
               }`}
             >
               {o.label}

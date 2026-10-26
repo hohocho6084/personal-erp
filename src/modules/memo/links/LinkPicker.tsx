@@ -72,7 +72,7 @@ function LinkPicker({ current, onPick }: LinkPickerRequest) {
             aria-selected={tab === k}
             aria-controls={`${uid}-panel`}
             onClick={() => setTab(k)}
-            className={`min-h-11 rounded-control text-sm md:min-h-8 ${tab === k ? 'bg-ink text-canvas' : 'text-ink hover:bg-surface-1'}`}
+            className={`min-h-11 rounded-control text-sm md:min-h-8 ${tab === k ? 'bg-surface-3 font-semibold text-ink' : 'text-ink hover:bg-surface-1'}`}
           >
             {k === 'event' ? '일정' : '거래'}
           </button>
@@ -85,16 +85,16 @@ function LinkPicker({ current, onPick }: LinkPickerRequest) {
           placeholder={isEvent ? '일정 제목 검색' : '거래명 검색'}
           value={q[tab]}
           onChange={(e) => setQ((x) => ({ ...x, [tab]: e.target.value }))}
-          className="min-h-11 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9"
+          className="min-h-11 w-full rounded-control border border-ink/30 bg-surface-1 px-3 text-sm md:min-h-9"
         />
         <div className="text-sm" data-testid="link-status">
           <p>현재 연결: {curLabel}{!limited && ` · ${noun}은 1개까지 연결할 수 있습니다.`}</p>
           {limited && <p className="text-warning-ink">{noun}은 1개만 연결할 수 있습니다. 기존 연결을 해제한 후 선택해주세요.</p>}
         </div>
         {!data ? (
-          <p className="text-sm text-text/70">불러오는 중</p>
+          <p className="text-sm text-slate">불러오는 중</p>
         ) : count === 0 ? (
-          <p className="text-sm text-text/70" data-testid="link-empty">
+          <p className="text-sm text-slate" data-testid="link-empty">
             검색 결과가 없습니다.
           </p>
         ) : (
@@ -107,7 +107,7 @@ function LinkPicker({ current, onPick }: LinkPickerRequest) {
                       <button type="button" disabled={limited} onClick={() => onPick('event', e.id)} className={`${row} disabled:opacity-60`} data-testid="link-result">
                         <span className="min-w-0">
                           <span className="block break-words">{e.title}</span>
-                          <span className="block text-xs text-text/70">{eventWhen(e)}</span>
+                          <span className="block text-xs text-slate">{eventWhen(e)}</span>
                         </span>
                         {mine && <span className="shrink-0 text-xs">연결됨</span>}
                       </button>
@@ -121,7 +121,7 @@ function LinkPicker({ current, onPick }: LinkPickerRequest) {
                       <button type="button" disabled={limited} onClick={() => onPick('transaction', t.id)} className={`${row} disabled:opacity-60`} data-testid="link-result">
                         <span className="min-w-0">
                           <span className="block break-words">{t.title}</span>
-                          <span className="block text-xs text-text/70">
+                          <span className="block text-xs text-slate">
                             {formatSigned(t.type, t.amount)} · {dotted(t.date)}
                           </span>
                         </span>

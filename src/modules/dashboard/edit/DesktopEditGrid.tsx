@@ -95,7 +95,7 @@ function EditItem({
       data-widget-slot={item.id}
       data-placeholder={placeholder ? 'true' : undefined}
       data-highlight={highlight ? 'true' : undefined}
-      className={highlight ? 'relative rounded-card ring-2 ring-ink ring-offset-2 transition-shadow' : 'relative'}
+      className={highlight ? 'relative rounded-card ring-2 ring-primary ring-offset-2 transition-shadow' : 'relative'}
       style={{ gridColumn: `${item.x + 1} / span ${fp.w}`, gridRow: `${item.y + 1} / span ${fp.h}`, minHeight: 0 }}
     >
       <div className={placeholder ? 'invisible h-full' : 'h-full'}>
@@ -299,7 +299,7 @@ export function DesktopEditGrid() {
               className="pointer-events-none z-10 flex items-end justify-end rounded-card border-[3px] border-dashed border-ink p-2"
               style={{ gridColumn: `${ghost.x + 1} / span ${ghost.w}`, gridRow: `${ghost.y + 1} / span ${ghost.h}` }}
             >
-              <span className="rounded-control bg-ink px-2 py-0.5 font-mono text-xs text-canvas">{ghost.label}</span>
+              <span className="rounded-control bg-ink px-2 py-0.5 font-mono text-xs text-paper">{ghost.label}</span>
             </div>
           </>
         )}

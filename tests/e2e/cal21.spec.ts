@@ -224,7 +224,7 @@ test.describe('@2-1 day view', () => {
     await expect(page.getByTestId('allday-area')).toContainText('회사 창립기념일');
     const labels = page.locator('[data-hour-label]');
     await expect(labels).toHaveCount(24);
-    expect(await labels.first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain('Space Mono');
+    expect(await labels.first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain('Pretendard');
     expect(await labels.first().evaluate((el) => getComputedStyle(el).textAlign)).toBe('left');
     // 06:00 부터 보이고 00:00-06:00 은 스크롤로 도달
     const top = await page.getByTestId('timeline').evaluate((el) => el.scrollTop);
@@ -260,7 +260,7 @@ test.describe('@2-1 day view', () => {
     await page.getByRole('button', { name: '오늘', exact: true }).click();
     const line = page.getByTestId('now-line');
     await expect(line).toBeInViewport();
-    await expect(line).toHaveClass(/border-red-600/);
+    await expect(line).toHaveClass(/border-now/);
   });
 
   test('overlap: desktop 2 columns + "+n", mobile stack (AC20)', async ({ page }, info) => {

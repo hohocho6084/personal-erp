@@ -3,9 +3,9 @@ import type { ButtonHTMLAttributes } from 'react';
 type Variant = 'primary' | 'secondary' | 'destructive';
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-ink text-canvas hover:bg-ink-hover',
-  secondary: 'border border-ink/30 text-ink bg-canvas hover:bg-surface-1',
-  destructive: 'bg-destructive text-canvas',
+  primary: 'bg-primary text-paper hover:bg-primary-hover',
+  secondary: 'border border-ink/30 text-ink bg-paper hover:bg-surface-1',
+  destructive: 'bg-destructive text-paper',
 };
 
 export function Button({

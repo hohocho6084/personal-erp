@@ -35,7 +35,7 @@ export function MonthPicker({
               data-month={val}
               onClick={() => onSelect(val)}
               className={`relative flex h-11 items-center justify-center rounded-control text-sm md:h-9 ${
-                current ? 'bg-ink text-canvas' : 'hover:bg-surface-1'
+                current ? 'bg-primary text-paper' : 'hover:bg-surface-1'
               }`}
             >
               {i + 1}월

@@ -37,15 +37,15 @@ function Row({
               <span className="min-w-0 truncate font-medium">{tx.title}</span>
               {amount}
             </span>
-            <span className="block truncate text-xs text-text/70">
+            <span className="block truncate text-xs text-slate">
               {cat} · {method}
             </span>
           </>
         ) : (
           <span className="grid grid-cols-[minmax(0,1fr)_96px_80px_112px] items-center gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_124px_100px_128px]">
             <span className="truncate font-medium">{tx.title}</span>
-            <span className="truncate text-text/80">{cat}</span>
-            <span className="truncate text-text/80">{method}</span>
+            <span className="truncate text-slate">{cat}</span>
+            <span className="truncate text-slate">{method}</span>
             {amount}
           </span>
         )}

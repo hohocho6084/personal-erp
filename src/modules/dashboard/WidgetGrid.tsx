@@ -53,7 +53,7 @@ export function WidgetGrid() {
   return <DesktopGrid />;
 }
 
-const HIGHLIGHT = 'rounded-card ring-2 ring-ink ring-offset-2 transition-shadow';
+const HIGHLIGHT = 'rounded-card ring-2 ring-primary ring-offset-2 transition-shadow';
 
 function DesktopGrid() {
   const stored = useDashboardLayout((s) => s.stored);

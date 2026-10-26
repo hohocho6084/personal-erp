@@ -16,7 +16,7 @@ export function GmailStatusChip({ connection }: { connection: MailConnection }) 
       to="/settings/integrations"
       data-testid="gmail-chip"
       data-connection={connection}
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-ink/30 bg-canvas px-3 text-sm text-ink hover:bg-surface-1 md:min-h-9"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-ink/30 bg-surface-1 px-3 text-sm text-ink hover:bg-surface-1 md:min-h-9"
     >
       <span aria-hidden="true">{c.icon}</span>{' '}
       {c.text} <span aria-hidden="true">›</span>

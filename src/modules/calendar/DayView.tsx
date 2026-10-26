@@ -137,7 +137,7 @@ export function DayView() {
                   type="button"
                   data-preview="allday"
                   onClick={() => openEventDetail({ eventId: o.eventId, date })}
-                  className="min-h-6 max-w-full truncate bg-text px-2 text-canvas"
+                  className="min-h-6 max-w-full truncate bg-ink px-2 text-paper"
                 >
                   {o.event.title}
                 </button>
@@ -171,7 +171,7 @@ export function DayView() {
           // 스크롤 영역은 키보드로 스크롤할 수 있어야 한다 (axe scrollable-region-focusable)
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
-          className="relative h-[60vh] min-h-72 overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="relative h-[60vh] min-h-72 overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <div className="relative" style={{ height: 24 * HOUR_H }}>
             {HOURS.map((h) => (
@@ -180,7 +180,7 @@ export function DayView() {
                 className="absolute inset-x-0 flex border-t border-border"
                 style={{ top: h * HOUR_H, height: HOUR_H }}
               >
-                <span data-hour-label className="w-14 shrink-0 pl-2 text-left font-mono text-[11px] text-text/70">
+                <span data-hour-label className="w-14 shrink-0 pl-2 text-left font-mono text-[11px] text-slate">
                   {pad(h)}:00
                 </span>
               </div>
@@ -205,7 +205,7 @@ export function DayView() {
                     const min = a + Math.floor((e.clientY - r.top) / PX / 30) * 30;
                     requestAddEvent({ date, time: `${pad(Math.floor(min / 60))}:${pad(min % 60)}` });
                   }}
-                  className="absolute inset-x-0 flex items-center justify-center rounded border border-dashed border-ink/30 text-xs text-text/70 hover:bg-surface-1/60"
+                  className="absolute inset-x-0 flex items-center justify-center rounded border border-dashed border-ink/30 text-xs text-slate hover:bg-surface-1/60"
                   style={{ top: a * PX + 2, height: (b - a) * PX - 4 }}
                 >
                   {mobile ? '비어 있음 — 탭해 추가' : '비어 있음 — 클릭해 추가'}
@@ -249,7 +249,7 @@ export function DayView() {
                       <span
                         key={c.index}
                         data-more
-                        className="absolute right-0 rounded bg-text px-1 text-[11px] text-canvas"
+                        className="absolute right-0 rounded bg-ink px-1 text-[11px] text-paper"
                         style={{ top: Math.min(...hiddenOnes.map((h) => h.start)) * PX }}
                       >
                         +{hiddenOnes.length}
@@ -263,10 +263,10 @@ export function DayView() {
                 data-testid="now-line"
                 aria-label="현재 시각"
                 role="img"
-                className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-red-600"
+                className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-now"
                 style={{ top: nowMin * PX }}
               >
-                <span className="absolute -top-1.5 left-12 size-2.5 rounded-full bg-red-600" />
+                <span className="absolute -top-1.5 left-12 size-2.5 rounded-full bg-now" />
               </div>
             )}
           </div>

@@ -57,15 +57,15 @@ export function MemoCard({
           onClick={(e) => onOpen(e.currentTarget)}
           className={`flex min-h-11 min-w-0 flex-1 flex-col items-start gap-0.5 py-2 text-left hover:bg-surface-1 md:min-h-9 ${memo.isTask ? '' : 'pl-2'}`}
         >
-          <span className={`w-full truncate text-sm ${doneView ? 'text-text/70 line-through' : 'text-ink'}`} data-testid="memo-body">
+          <span className={`w-full truncate text-sm ${doneView ? 'text-slate line-through' : 'text-ink'}`} data-testid="memo-body">
             {memo.body}
           </span>
           {second.map((line) => (
-            <span key={line} className="w-full truncate text-xs text-text/70" data-testid="memo-second">
+            <span key={line} className="w-full truncate text-xs text-slate" data-testid="memo-second">
               {line}
             </span>
           ))}
-          {third && <span className="text-xs text-text/70">{third}</span>}
+          {third && <span className="text-xs text-slate">{third}</span>}
         </button>
         {!doneView && (
           <div className="flex flex-wrap gap-2 pb-2" data-testid="memo-actions">

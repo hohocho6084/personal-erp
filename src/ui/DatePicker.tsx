@@ -49,7 +49,7 @@ export function DatePicker({
               aria-pressed={isSel}
               onClick={() => onSelect(d)}
               className={`flex h-11 items-center justify-center rounded-control text-sm md:h-8 ${
-                isSel ? 'bg-ink text-canvas' : out ? 'text-text/65 hover:bg-surface-1' : 'hover:bg-surface-1'
+                isSel ? 'bg-primary text-paper' : out ? 'text-slate hover:bg-surface-1' : 'hover:bg-surface-1'
               } ${d === today && !isSel ? 'font-bold underline' : ''}`}
             >
               {Number(d.slice(8))}

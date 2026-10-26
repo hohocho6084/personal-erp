@@ -215,7 +215,7 @@ export function FinancePage() {
         <div className="flex flex-wrap items-baseline gap-x-3">
           <h2 className="text-base font-semibold text-ink">거래내역</h2>
           {data && (
-            <span data-testid="result-count" className="text-xs text-text/70">
+            <span data-testid="result-count" className="text-xs text-slate">
               {result.rows.length}건 · {dotted(stableRange[0])} ~ {dotted(stableRange[1])}
             </span>
           )}
@@ -249,7 +249,7 @@ export function FinancePage() {
             message={copy.title}
             cta={
               <div className="flex flex-col items-center gap-3" data-testid="finance-empty" data-empty={empty}>
-                {copy.hint && <p className="text-text/70">{copy.hint(query.q)}</p>}
+                {copy.hint && <p className="text-slate">{copy.hint(query.q)}</p>}
                 <div className="flex flex-wrap justify-center gap-2">
                   {empty === 'period' && addButton}
                   {(empty === 'filter' || empty === 'both') && (

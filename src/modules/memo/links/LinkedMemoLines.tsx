@@ -14,14 +14,14 @@ export function LinkedMemoLines({ kind, id }: { kind: 'event' | 'transaction'; i
   return (
     <ul className="flex flex-col gap-1 text-sm" data-testid="linked-memos">
       {deleted.map((m) => (
-        <li key={m.id} data-testid="linked-memo-deleted" className="flex min-h-11 items-center gap-2 text-text/50 md:min-h-9">
+        <li key={m.id} data-testid="linked-memo-deleted" className="flex min-h-11 items-center gap-2 text-slate md:min-h-9">
           <span className="shrink-0">연결된 메모 ·</span>
           <span>삭제된 메모</span>
         </li>
       ))}
       {(memos ?? []).map((m) => (
         <li key={m.id} className="flex min-h-11 items-center gap-2 md:min-h-9">
-          <span className="shrink-0 text-text/70">연결된 메모 ·</span>
+          <span className="shrink-0 text-slate">연결된 메모 ·</span>
           <span className="min-w-0 truncate" data-testid="linked-memo-title">
             “{m.body}”
           </span>

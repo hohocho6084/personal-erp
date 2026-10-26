@@ -3,7 +3,7 @@ import { budgetsRepo } from '../../../platform/storage/repositories/budgets';
 import { Button } from '../../../ui/Button';
 import { amountValue, formatAmountInput } from '../forms/txFormModel';
 
-const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9';
+const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-surface-1 px-3 text-sm md:min-h-9';
 const MAX = Number.MAX_SAFE_INTEGER;
 
 /** 4-2-1 월 예산 금액 1개. 0 · 빈 값 = 저장 불가. 삭제 Action 없음. */
@@ -60,7 +60,7 @@ export function BudgetSheet({ current, month, onExit }: { current: number | null
             ⚠ 0보다 큰 금액을 입력하세요.
           </p>
         )}
-        <p className="text-xs text-text/70">숫자만 · 천 단위 , 자동 · 0보다 큰 값 · 설정한 예산은 다음 달에도 그대로 적용됩니다.</p>
+        <p className="text-xs text-slate">숫자만 · 천 단위 , 자동 · 0보다 큰 값 · 설정한 예산은 다음 달에도 그대로 적용됩니다.</p>
       </div>
       {fail && (
         <p role="alert" className="text-xs text-warning-ink">

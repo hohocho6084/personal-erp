@@ -13,7 +13,7 @@ import { DatePicker } from '../../../ui/DatePicker';
 import { formatAmountInput, formatDateInput, parseDotted } from '../forms/txFormModel';
 import { initialRuleValues, toRuleRecord, validateRule, type RuleFormErrors, type RuleFormValues } from './ruleForm';
 
-const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9 disabled:opacity-50';
+const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-surface-1 px-3 text-sm md:min-h-9 disabled:opacity-50';
 const ghost = 'min-h-11 rounded-control border border-ink/30 px-3 text-sm text-ink hover:bg-surface-1 md:min-h-9';
 const FREQS: Freq[] = ['weekly', 'monthly', 'yearly'];
 
@@ -173,7 +173,7 @@ export function RecurringSheet({ existing, onExit }: { existing: RecurringRuleRe
                 role="radio"
                 aria-checked={on}
                 onClick={() => set('freq', f, 'freq')}
-                className={`min-h-11 rounded-control text-sm md:min-h-8 ${on ? 'bg-ink text-canvas' : 'text-ink hover:bg-surface-1'}`}
+                className={`min-h-11 rounded-control text-sm md:min-h-8 ${on ? 'bg-surface-3 font-semibold text-ink' : 'text-ink hover:bg-surface-1'}`}
               >
                 {FREQ_LABEL[f]}
               </button>
@@ -211,7 +211,7 @@ export function RecurringSheet({ existing, onExit }: { existing: RecurringRuleRe
           </button>
         </div>
         {pickerOpen && (
-          <div id={`${uid}-picker`} role="dialog" aria-label="달력" className="rounded-card border border-border bg-canvas p-3">
+          <div id={`${uid}-picker`} role="dialog" aria-label="달력" className="rounded-card border border-border bg-paper p-3">
             <DatePicker
               selected={startIso ?? todayStr()}
               today={todayStr()}
@@ -230,7 +230,7 @@ export function RecurringSheet({ existing, onExit }: { existing: RecurringRuleRe
         )}
         {err('startDate')}
         {v.freq && startIso && (
-          <p className="text-xs text-text/70" data-testid="cadence-hint">
+          <p className="text-xs text-slate" data-testid="cadence-hint">
             {cadenceHint(v.freq, startIso)}
           </p>
         )}
@@ -241,7 +241,7 @@ export function RecurringSheet({ existing, onExit }: { existing: RecurringRuleRe
           저장하지 못했습니다. 잠시 후 다시 시도해 주세요.
         </p>
       )}
-      <div className="sticky bottom-0 -mx-1 flex items-center gap-2 bg-canvas px-1 py-2">
+      <div className="sticky bottom-0 -mx-1 flex items-center gap-2 bg-paper px-1 py-2">
         {existing && (
           <Button variant="secondary" className="min-h-11 md:min-h-9" onClick={askDelete}>
             삭제

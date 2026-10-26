@@ -60,7 +60,7 @@ export function SearchBox({ mobile = false, focusOnMount = false }: { mobile?: b
 
   const h = mobile ? 'min-h-11' : 'min-h-9';
   return (
-    <div className={`flex min-w-0 flex-1 items-center rounded-control border border-border bg-canvas px-2 ${h}`}>
+    <div className={`flex min-w-0 flex-1 items-center rounded-control border border-border bg-paper px-2 ${h}`}>
       <select
         aria-label="검색 범위"
         value={scope}

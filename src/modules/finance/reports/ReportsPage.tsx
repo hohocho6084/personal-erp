@@ -10,7 +10,7 @@ import { useFinanceData } from '../list/useFinanceData';
 
 const dotted = (m: string) => m.replace('-', '.');
 const seg = (on: boolean) =>
-  `min-h-11 md:min-h-9 px-3 text-sm border border-border ${on ? 'bg-ink text-canvas font-semibold' : 'bg-transparent text-ink'}`;
+  `min-h-11 md:min-h-9 px-3 text-sm border border-border ${on ? 'bg-surface-3 font-semibold text-ink' : 'bg-transparent text-ink'}`;
 
 /** 4-4 리포트(월별 추이 · 카테고리별). View/기간은 URL(view, range)이 원천. */
 export function ReportsPage() {
@@ -64,7 +64,7 @@ export function ReportsPage() {
       return (
         <EmptyState
           message="선택한 기간에 거래가 없습니다."
-          cta={<p className="text-text/70">최근 6개월 / 최근 12개월 중 다른 기간을 선택해 보세요.</p>}
+          cta={<p className="text-slate">최근 6개월 / 최근 12개월 중 다른 기간을 선택해 보세요.</p>}
         />
       );
     if (view === 'trend') {
@@ -72,7 +72,7 @@ export function ReportsPage() {
         return (
           <EmptyState
             message="추이를 표시할 데이터가 부족합니다."
-            cta={<p className="text-text/70">거래가 쌓이면 월별 흐름을 확인할 수 있습니다.</p>}
+            cta={<p className="text-slate">거래가 쌓이면 월별 흐름을 확인할 수 있습니다.</p>}
           />
         );
       const rows = report.months.map((m, i) => ({ ...m, label: monthLabel(m.month, i === 0) }));
@@ -113,7 +113,7 @@ export function ReportsPage() {
                 <caption className="sr-only">월별 수입 지출 수치</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className="text-left font-normal text-text/70">구분</th>
+                    <th scope="col" className="text-left font-normal text-slate">구분</th>
                     {rows.map((r) => (
                       <th key={r.month} scope="col" className="text-right font-mono font-normal" data-month={r.month}>
                         {r.label}{r.current ? '*' : ''}
@@ -145,14 +145,14 @@ export function ReportsPage() {
       return (
         <EmptyState
           message="선택한 기간에 지출 내역이 없습니다."
-          cta={<p className="text-text/70">지출을 기록하면 카테고리별 비중을 확인할 수 있습니다.</p>}
+          cta={<p className="text-slate">지출을 기록하면 카테고리별 비중을 확인할 수 있습니다.</p>}
         />
       );
     return (
       <div className="flex flex-col gap-3" data-testid="category-view">
         <p className="text-sm">
           기간 내 총 지출 <span className="font-mono font-semibold" data-testid="total-expense">{formatWon(report.totalExpense)}</span>
-          <span className="text-text/70"> · 비중 = 카테고리 지출 ÷ 기간 총 지출</span>
+          <span className="text-slate"> · 비중 = 카테고리 지출 ÷ 기간 총 지출</span>
         </p>
         <ul className="flex flex-col">
           {report.categories.map((c) => (

@@ -88,13 +88,13 @@ export function WidgetMenu({ label, entries }: { label: string; entries: MenuEnt
             tabIndex={-1}
             onKeyDown={onKeyDown}
             style={{ top: pos.top, right: pos.right }}
-            className="fixed z-[55] min-w-52 max-w-72 rounded-card border border-border bg-canvas py-1 shadow-lg"
+            className="fixed z-[55] min-w-52 max-w-72 rounded-card border border-border bg-paper py-1 shadow-lg"
           >
             {entries.map((e) => {
               if ('separator' in e) return <div key={e.key} role="separator" className="my-1 border-t border-border" />;
               if ('note' in e)
                 return (
-                  <p key={e.key} className="px-3 pb-1 text-xs text-text/70">
+                  <p key={e.key} className="px-3 pb-1 text-xs text-slate">
                     {e.note}
                   </p>
                 );

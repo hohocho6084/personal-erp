@@ -11,7 +11,7 @@ export function Topbar({ mobile, title }: { mobile: boolean; title: string }) {
   if (mobile) {
     return (
       <header className="flex items-center justify-between border-b border-border px-4 py-2">
-        <span className="font-serif text-lg font-light text-ink">{title}</span>
+        <span className="text-lg font-semibold text-ink">{title}</span>
         <div className="flex">
           <IconButton
             label="통합 검색"

@@ -76,11 +76,11 @@ export function NotificationPanelBody({ onClose, getReturnTo }: { onClose: () =>
                 className={`border-b border-border py-2 ${money ? 'border-l-4 border-l-warning-ink pl-2' : 'border-l-4 border-l-event pl-2'}`}
               >
                 <button type="button" className="flex min-h-11 w-full flex-col items-start gap-0.5 text-left md:min-h-9" onClick={() => open(n)}>
-                  <span className={`text-sm ${unread ? 'font-semibold' : 'text-text/70'}`}>
+                  <span className={`text-sm ${unread ? 'font-semibold' : 'text-slate'}`}>
                     {unread && <span aria-hidden="true" className="mr-1 text-ink">●</span>}
                     {n.label}
                   </span>
-                  {n.detail && <span className="text-xs text-text/70">{n.detail}</span>}
+                  {n.detail && <span className="text-xs text-slate">{n.detail}</span>}
                 </button>
                 {n.payment && (
                   <div className="mt-1 flex gap-2">

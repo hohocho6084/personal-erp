@@ -11,7 +11,7 @@ import { openTransactionForm } from '../forms/openTransactionForm';
 import { openRecurringSheet } from './openRecurringSheet';
 import { useRecurringData } from './useRecurringData';
 
-const th = 'px-3 py-2 text-left text-xs font-semibold text-text/70';
+const th = 'px-3 py-2 text-left text-xs font-semibold text-slate';
 const td = 'px-3 py-3 align-top';
 
 /** 4-5 예정·반복 결제. 자동 거래 생성은 없다 — [지출로 기록]으로 4-3 을 열고 저장해야 실제 지출이 된다. */
@@ -99,7 +99,7 @@ export function RecurringPage() {
           message="등록된 반복 결제가 없습니다."
           cta={
             <>
-              <p className="text-text/70">월세 · 구독료처럼 반복되는 지출을 등록해 두면 예정일을 확인할 수 있습니다.</p>
+              <p className="text-slate">월세 · 구독료처럼 반복되는 지출을 등록해 두면 예정일을 확인할 수 있습니다.</p>
               <Button className="min-h-11 md:min-h-9" onClick={(e) => openRule(null, e.currentTarget)}>
                 + 반복 결제
               </Button>
@@ -117,7 +117,7 @@ export function RecurringPage() {
                 {titleBtn(p)}
                 <span className="shrink-0 font-mono">{formatSigned('expense', p.amount)}</span>
               </div>
-              <p className="text-sm text-text/80">
+              <p className="text-sm text-slate">
                 {dueText(p)} · {FREQ_LABEL[p.freq]} · {categoryName(options, p.categoryId)}
               </p>
               <div className="pt-1">{recordBtn(p)}</div>
@@ -162,7 +162,7 @@ export function RecurringPage() {
         </div>
       )}
 
-      <p className="text-xs text-text/70" data-testid="recurring-notice">
+      <p className="text-xs text-slate" data-testid="recurring-notice">
         예정 결제는 자동으로 거래가 되지 않습니다. [지출로 기록]에서 확인하고 저장해야 실제 지출로 기록됩니다.
       </p>
     </div>

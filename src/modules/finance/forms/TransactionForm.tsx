@@ -30,7 +30,7 @@ export interface TransactionFormProps {
   onSaved?: (tx: TransactionRecord) => void;
 }
 
-const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9 disabled:opacity-50';
+const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-surface-1 px-3 text-sm md:min-h-9 disabled:opacity-50';
 const ghost = 'min-h-11 rounded-control border border-ink/30 px-3 text-sm text-ink hover:bg-surface-1 md:min-h-9';
 
 /** 페이지 이동 시도 시 Unsaved 확인(T12 "다른 Page · Module 이동"). */
@@ -228,7 +228,7 @@ export function TransactionForm({ mode, options, existing, prefill, lockType, re
                 tabIndex={on ? 0 : -1}
                 onClick={() => setType(t)}
                 onKeyDown={onRadioKey}
-                className={`min-h-11 rounded-control text-sm md:min-h-8 ${on ? 'bg-ink text-canvas' : 'text-ink hover:bg-surface-1'} ${locked ? 'opacity-50' : ''}`}
+                className={`min-h-11 rounded-control text-sm md:min-h-8 ${on ? 'bg-surface-3 font-semibold text-ink' : 'text-ink hover:bg-surface-1'} ${locked ? 'opacity-50' : ''}`}
               >
                 {t === 'expense' ? '지출' : '수입'}
               </button>
@@ -324,7 +324,7 @@ export function TransactionForm({ mode, options, existing, prefill, lockType, re
             id={`${uid}-picker`}
             role="dialog"
             aria-label="달력"
-            className="rounded-card border border-border bg-canvas p-3"
+            className="rounded-card border border-border bg-paper p-3"
           >
             <DatePicker
               selected={dateIso ?? todayStr()}
@@ -372,7 +372,7 @@ export function TransactionForm({ mode, options, existing, prefill, lockType, re
           placeholder="선택 입력"
           value={v.memo}
           onChange={(e) => set('memo', e.target.value)}
-          className="w-full rounded-control border border-ink/30 bg-canvas p-3 text-sm"
+          className="w-full rounded-control border border-ink/30 bg-surface-1 p-3 text-sm"
         />
       </div>
 
@@ -418,7 +418,7 @@ export function TransactionForm({ mode, options, existing, prefill, lockType, re
         )}
       </div>
 
-      <div className="sticky bottom-0 -mx-1 flex flex-col gap-2 bg-canvas px-1 py-2">
+      <div className="sticky bottom-0 -mx-1 flex flex-col gap-2 bg-paper px-1 py-2">
         {saveError && (
           <div role="alert" className="flex flex-wrap items-center gap-3 rounded-control bg-warning-wash p-3 text-sm text-warning-ink">
             <span>거래를 저장하지 못했습니다. 다시 시도해주세요.</span>

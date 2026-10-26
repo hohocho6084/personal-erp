@@ -65,27 +65,27 @@ export function TransactionDetail({ close }: { close: () => void }) {
         <span className="shrink-0 font-mono text-lg">{formatSigned(tx.type, tx.amount)}</span>
       </div>
       <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-3 text-sm">
-        <dt className="text-text/70">카테고리</dt>
+        <dt className="text-slate">카테고리</dt>
         <dd>{categoryName(categoryOptions(data.custom), tx.categoryId)}</dd>
-        <dt className="text-text/70">날짜</dt>
+        <dt className="text-slate">날짜</dt>
         <dd>{dotted(tx.date)}</dd>
-        <dt className="text-text/70">{income ? '입금 방식' : '결제수단'}</dt>
+        <dt className="text-slate">{income ? '입금 방식' : '결제수단'}</dt>
         <dd>{METHOD_LABEL[tx.method]}</dd>
-        <dt className="text-text/70">메모</dt>
+        <dt className="text-slate">메모</dt>
         <dd className="whitespace-pre-wrap break-words">{tx.memo || '메모 없음'}</dd>
         {tx.recurringRuleId && (
           <>
-            <dt className="text-text/70">출처</dt>
+            <dt className="text-slate">출처</dt>
             <dd data-testid="recurring-origin">반복 결제에서 생성됨</dd>
           </>
         )}
-        <dt className="text-text/70">영수증</dt>
+        <dt className="text-slate">영수증</dt>
         <dd>
           <Receipt receiptId={tx.receiptId} />
         </dd>
       </dl>
       <LinkedMemoLines kind="transaction" id={tx.id} />
-      <div className="sticky bottom-0 flex justify-start gap-2 bg-canvas py-2">
+      <div className="sticky bottom-0 flex justify-start gap-2 bg-paper py-2">
         <Button className="min-h-11 md:min-h-9" onClick={() => useSelectedTx.setState({ editing: true })}>
           수정
         </Button>

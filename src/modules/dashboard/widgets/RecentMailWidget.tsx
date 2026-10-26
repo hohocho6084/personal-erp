@@ -19,7 +19,7 @@ function MailRow({ mail, large }: { mail: MailSummary; large: boolean }) {
         data-testid="widget-mail-row"
         data-read={mail.read}
         onClick={(e) => openMailDetail(mail, e.currentTarget)}
-        className={`flex min-w-0 flex-1 items-center gap-2 text-left text-sm ${mail.read ? 'text-text/70' : 'font-semibold text-ink'}`}
+        className={`flex min-w-0 flex-1 items-center gap-2 text-left text-sm ${mail.read ? 'text-slate' : 'font-semibold text-ink'}`}
       >
         <span aria-label={mail.read ? '읽음' : '안 읽음'} className="shrink-0">
           {mail.read ? '○' : '●'}
@@ -74,7 +74,7 @@ export function RecentMailWidget({ variant }: { variant: WidgetVariant }) {
           안 읽은 메일 {unread}건
         </p>
       )}
-      {shown.length === 0 && <p className="py-2 text-sm text-text/70">표시할 메일이 없습니다.</p>}
+      {shown.length === 0 && <p className="py-2 text-sm text-slate">표시할 메일이 없습니다.</p>}
       {shown.map((m) => (
         <MailRow key={m.id} mail={m} large={variant === 'L'} />
       ))}

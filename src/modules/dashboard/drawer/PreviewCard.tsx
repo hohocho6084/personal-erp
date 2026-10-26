@@ -135,7 +135,7 @@ export function PreviewCard({ id, size, added, onClickAdd, onDragged, cardRef }:
           if (!added) onClickAdd(size);
         }}
         style={{ width, height, touchAction: 'none' }}
-        className={`relative shrink-0 select-none overflow-hidden rounded-card border border-border ${added ? 'cursor-default' : 'cursor-grab hover:ring-2 hover:ring-ink/40 focus-visible:ring-2 focus-visible:ring-ink'}`}
+        className={`relative shrink-0 select-none overflow-hidden rounded-card border border-border ${added ? 'cursor-default' : 'cursor-grab hover:ring-2 hover:ring-primary/40 focus-visible:ring-2 focus-visible:ring-primary'}`}
       >
         <div inert className="h-full w-full">
           <WidgetBody id={id} variant={size} />
@@ -146,7 +146,7 @@ export function PreviewCard({ id, size, added, onClickAdd, onDragged, cardRef }:
           <div
             data-testid="add-ghost"
             aria-hidden="true"
-            className="pointer-events-none fixed z-[60] rounded-control bg-ink px-2 py-1 text-xs text-canvas shadow-lg"
+            className="pointer-events-none fixed z-[60] rounded-control bg-ink px-2 py-1 text-xs text-paper shadow-lg"
             style={{ left: ghost.x + 12, top: ghost.y + 12 }}
           >
             {name} · {footprintLabel(id, size)}

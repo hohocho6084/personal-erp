@@ -69,7 +69,7 @@ function SortableItem({ item, index, count }: { item: MobileItem; index: number;
       data-widget-slot={item.id}
       data-placeholder={isDragging ? 'true' : undefined}
       data-highlight={highlight ? 'true' : undefined}
-      className={highlight ? 'relative rounded-card ring-2 ring-ink ring-offset-2' : 'relative'}
+      className={highlight ? 'relative rounded-card ring-2 ring-primary ring-offset-2' : 'relative'}
       style={{ transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined, transition }}
     >
       <div className={isDragging ? 'invisible' : ''}>

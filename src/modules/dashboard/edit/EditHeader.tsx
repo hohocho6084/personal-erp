@@ -37,7 +37,7 @@ export function EditHeader({
       </button>
       <div className="flex min-w-0 flex-1 items-baseline gap-2" {...onTitleDrag}>
         <h2 className="min-w-0 truncate text-sm font-semibold text-ink">{title}</h2>
-        <span data-testid="size-label" className="shrink-0 font-mono text-xs text-text/70">
+        <span data-testid="size-label" className="shrink-0 font-mono text-xs text-slate">
           {sizeText}
         </span>
       </div>

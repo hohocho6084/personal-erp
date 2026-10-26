@@ -20,7 +20,7 @@ export function EditBar() {
           <p className="text-sm font-semibold text-ink">
             <span data-testid="edit-badge">{mobile ? '편집 중' : '대시보드 편집 중'}</span>
           </p>
-          {!mobile && <p className="text-xs text-text/70">끌어서 옮기고, 모서리를 끌어 크기를 바꿉니다</p>}
+          {!mobile && <p className="text-xs text-slate">끌어서 옮기고, 모서리를 끌어 크기를 바꿉니다</p>}
         </div>
         <Button variant="secondary" data-testid="widget-add-open" onClick={() => useDrawerStore.getState().setOpen(true)}>
           + 위젯 추가

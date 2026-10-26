@@ -32,14 +32,14 @@ export function Modal({ title, onClose, active = true, children }: LayerProps) {
   useFocusTrap(ref, active, true);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div aria-hidden="true" data-testid="backdrop" className="absolute inset-0 bg-black/30" onClick={onClose} />
+      <div aria-hidden="true" data-testid="backdrop" className="absolute inset-0 bg-ink/40" onClick={onClose} />
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative max-h-[85vh] w-[min(560px,92vw)] overflow-auto rounded-card border border-border bg-canvas"
+        className="relative max-h-[85vh] w-[min(560px,92vw)] overflow-auto rounded-card border border-border bg-paper shadow-xl"
       >
         <Header title={title} titleId={titleId} onClose={onClose} />
         <div className="p-7">{children}</div>
@@ -55,14 +55,14 @@ export function Sheet({ title, onClose, active = true, tall, children }: LayerPr
   useFocusTrap(ref, active, true);
   return (
     <div className="fixed inset-0 z-50 flex items-end">
-      <div aria-hidden="true" data-testid="backdrop" className="absolute inset-0 bg-black/30" onClick={onClose} />
+      <div aria-hidden="true" data-testid="backdrop" className="absolute inset-0 bg-ink/40" onClick={onClose} />
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`relative w-full overflow-auto border border-border bg-canvas ${tall ? 'h-dvh' : 'max-h-[90vh] rounded-t-card'}`}
+        className={`relative w-full overflow-auto border border-border bg-paper ${tall ? 'h-dvh' : 'max-h-[90vh] rounded-t-card'} shadow-xl`}
       >
         <Header title={title} titleId={titleId} onClose={onClose} />
         <div className="p-5">{children}</div>
@@ -84,7 +84,7 @@ export function Drawer({ title, onClose, active = true, children }: LayerProps) 
       aria-labelledby={titleId}
       tabIndex={-1}
       style={{ width: 'min(var(--drawer-w), 80vw)' }}
-      className="fixed inset-y-0 right-0 z-40 overflow-auto border-l border-border bg-canvas"
+      className="fixed inset-y-0 right-0 z-40 overflow-auto border-l border-border bg-paper shadow-xl"
     >
       <Header title={title} titleId={titleId} onClose={onClose} />
       <div className="p-5">{children}</div>
@@ -119,14 +119,14 @@ export function ConfirmDialog({
   useFocusTrap(ref, active, true);
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center">
-      <div aria-hidden="true" data-testid="backdrop" className="absolute inset-0 bg-black/40" onClick={onCancel} />
+      <div aria-hidden="true" data-testid="backdrop" className="absolute inset-0 bg-ink/40" onClick={onCancel} />
       <div
         ref={ref}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative w-[min(400px,90vw)] rounded-card border border-border bg-canvas p-7"
+        className="relative w-[min(400px,90vw)] rounded-card border border-border bg-paper shadow-xl p-7"
       >
         <h2 id={titleId} className="text-base font-semibold text-ink">
           {title}
@@ -143,7 +143,7 @@ export function ConfirmDialog({
           </button>
           <button
             type="button"
-            className={`min-h-9 rounded-control px-4 text-sm text-canvas ${destructive ? 'bg-destructive' : 'bg-ink'}`}
+            className={`min-h-9 rounded-control px-4 text-sm text-paper ${destructive ? 'bg-destructive' : 'bg-primary hover:bg-primary-hover'}`}
             onClick={onConfirm}
           >
             {confirmLabel}

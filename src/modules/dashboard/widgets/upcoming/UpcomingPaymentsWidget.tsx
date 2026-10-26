@@ -59,7 +59,7 @@ export function UpcomingPaymentsWidget({ variant }: { variant: WidgetVariant }) 
       {up.count}건 · {formatWon(up.total)}
     </p>
   );
-  const empty = <p className="py-2 text-sm text-text/70">예정된 결제가 없습니다.</p>;
+  const empty = <p className="py-2 text-sm text-slate">예정된 결제가 없습니다.</p>;
   const frame = (children: React.ReactNode) => (
     <WidgetFrame id={ID} sizeLabel={variant} title={title} footer={cta}>
       {children}
@@ -94,7 +94,7 @@ export function UpcomingPaymentsWidget({ variant }: { variant: WidgetVariant }) 
         </p>
       )}
       {context && (
-        <p className="text-xs text-text/70" data-testid="upcoming-context">
+        <p className="text-xs text-slate" data-testid="upcoming-context">
           {context}
         </p>
       )}

@@ -22,7 +22,7 @@ function GmailCard({ mobile }: { mobile: boolean }) {
       aria-label="Gmail"
       data-testid="gmail-card"
       data-connection={connection}
-      className="rounded-card border border-border bg-canvas p-5"
+      className="rounded-card border border-border bg-paper p-5"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold text-ink">
@@ -75,7 +75,7 @@ function GmailCard({ mobile }: { mobile: boolean }) {
 
 function CalendarCard() {
   return (
-    <section aria-label="Google Calendar" data-testid="gcal-card" className="rounded-card border border-border bg-canvas p-5">
+    <section aria-label="Google Calendar" data-testid="gcal-card" className="rounded-card border border-border bg-paper p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold text-ink">
           <span aria-hidden="true" className="mr-2">C</span>Google Calendar

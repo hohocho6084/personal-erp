@@ -55,7 +55,7 @@ export function MailDetailView({ mail, close }: { mail: MailSummary; close: () =
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center justify-center rounded-control bg-ink px-4 text-sm text-canvas hover:bg-ink-hover md:min-h-9"
+          className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-sm text-paper hover:bg-primary-hover md:min-h-9"
         >
           Gmail에서 열기 ↗
         </a>

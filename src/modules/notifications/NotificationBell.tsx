@@ -73,7 +73,7 @@ export function NotificationBell() {
           <span
             aria-hidden="true"
             data-testid="notification-badge"
-            className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-ink px-1 text-center text-[10px] leading-4 text-canvas"
+            className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] leading-4 text-paper"
           >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
@@ -90,7 +90,7 @@ export function NotificationBell() {
             const next = e.relatedTarget as Node | null;
             if (next && !root.current?.contains(next)) setOpen(false);
           }}
-          className="absolute right-0 top-full z-40 mt-1 max-h-[70vh] w-[min(360px,92vw)] overflow-auto rounded-card border border-border bg-canvas p-4"
+          className="absolute right-0 top-full z-40 mt-1 max-h-[70vh] w-[min(360px,92vw)] overflow-auto rounded-card border border-border bg-paper p-4 shadow-lg"
         >
           <h2 className="mb-2 text-base font-semibold text-ink">알림</h2>
           <NotificationPanelBody onClose={() => setOpen(false)} getReturnTo={() => btn.current} />
