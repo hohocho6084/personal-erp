@@ -43,7 +43,7 @@ export function Popover({
         <div
           role="dialog"
           aria-label={label}
-          className="absolute left-0 top-full z-50 mt-1 min-w-48 rounded-card border border-border bg-canvas p-3"
+          className="absolute left-0 top-full z-50 mt-1 min-w-48 rounded-card border border-border bg-paper p-3 shadow-lg"
         >
           {children}
         </div>

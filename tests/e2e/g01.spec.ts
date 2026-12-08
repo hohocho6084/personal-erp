@@ -186,12 +186,9 @@ test.describe('@G-01 tokens, fonts, storage, hooks', () => {
       return [cs.getPropertyValue('--row-min-h').trim(), cs.getPropertyValue('--row-pad-y').trim()];
     });
     expect(v).toEqual(['26px', '3px']);
-    await page.evaluate(() => document.fonts.load('300 28px "Noto Serif KR Variable"', '대시보드'));
-    await page.evaluate(() => document.fonts.load('400 14px "Space Mono"', '0123'));
+    await page.evaluate(() => document.fonts.load('600 28px "Pretendard Variable"', '대시보드'));
     const faces = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));
     expect(faces.join(' ')).toMatch(/Pretendard/);
-    expect(faces.join(' ')).toMatch(/Noto Serif KR/);
-    expect(faces.join(' ')).toMatch(/Space Mono/);
     expect(external).toEqual([]);
   });
 

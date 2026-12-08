@@ -25,7 +25,7 @@ const md = (date: string, today: string) => {
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section aria-label={title} data-testid={`search-group-${title}`} className="flex flex-col">
-      <h2 className="mb-1 text-sm font-semibold text-text/70">{title}</h2>
+      <h2 className="mb-1 text-sm font-semibold text-slate">{title}</h2>
       {children}
     </section>
   );
@@ -105,19 +105,19 @@ export function SearchPage() {
               aria-selected={tab === t.id}
               data-testid={`search-tab-${t.id}`}
               onClick={() => setParam('tab', t.id, 'all')}
-              className={`rounded-full border px-3 text-sm ${h} ${tab === t.id ? 'border-ink bg-ink font-semibold text-canvas' : 'border-border text-text/70'}`}
+              className={`rounded-full border px-3 text-sm ${h} ${tab === t.id ? 'border-badge bg-badge font-semibold text-badge-ink' : 'border-border text-slate'}`}
             >
               {t.label} {t.n}
             </button>
           ))}
         </div>
-        <label className="ml-auto flex items-center gap-1 text-xs text-text/70">
+        <label className="ml-auto flex items-center gap-1 text-xs text-slate">
           기간
           <select
             aria-label="기간"
             value={period}
             onChange={(e) => setParam('period', e.target.value as SearchPeriod, 'all')}
-            className={`rounded-control border border-border bg-canvas px-2 text-sm text-text ${h}`}
+            className={`rounded-control border border-border bg-paper px-2 text-sm text-text ${h}`}
           >
             <option value="all">전체 기간</option>
             <option value="month">이번 달</option>
@@ -171,7 +171,7 @@ export function SearchPage() {
                         onClick={() => openEventDetail({ eventId: e.id, date: h2.date })}
                         className={`flex items-center gap-2 border-b border-dotted border-border px-2 py-1 text-left text-sm hover:bg-surface-1 ${mobile ? 'min-h-11' : 'min-h-9'}`}
                       >
-                        <span className="shrink-0 text-xs text-text/70">{when}</span>
+                        <span className="shrink-0 text-xs text-slate">{when}</span>
                         <span className="min-w-0 flex-1 truncate md:truncate">{e.title}</span>
                       </button>
                     );
@@ -191,7 +191,7 @@ export function SearchPage() {
                       <span className="max-w-[40%] shrink-0 truncate">{m.senderName}</span>
                       <span className="shrink-0">·</span>
                       <span className="min-w-0 flex-1 truncate">{m.subject}</span>
-                      <span className="shrink-0 text-xs text-text/70">{formatListTime(m.receivedAt, today)}</span>
+                      <span className="shrink-0 text-xs text-slate">{formatListTime(m.receivedAt, today)}</span>
                     </button>
                   ))}
                 </Group>
@@ -206,7 +206,7 @@ export function SearchPage() {
                       onClick={() => navigate(`/finance?tx=${encodeURIComponent(t.id)}`)}
                       className={`flex items-center gap-2 border-b border-dotted border-border px-2 py-1 text-left text-sm hover:bg-surface-1 ${mobile ? 'min-h-11' : 'min-h-9'}`}
                     >
-                      <span className="shrink-0 text-xs text-text/70">{md(t.date, todayStr)}</span>
+                      <span className="shrink-0 text-xs text-slate">{md(t.date, todayStr)}</span>
                       <span className="min-w-0 flex-1 truncate">
                         <b className="font-semibold">{t.title}</b> · {categoryName(cats, t.categoryId)}
                       </span>

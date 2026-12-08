@@ -4,10 +4,10 @@ import type { PayMethod } from '../../../platform/storage/db';
 import { dotted, hasFilter, type FinanceQuery, type Period } from './filters';
 
 const chip = (on: boolean) =>
-  `min-h-11 rounded-full border px-4 text-sm md:min-h-9 ${on ? 'border-ink bg-ink text-canvas' : 'border-border bg-canvas text-ink hover:bg-surface-1'}`;
+  `min-h-11 rounded-full border px-4 text-sm md:min-h-9 ${on ? 'border-badge bg-badge font-semibold text-badge-ink' : 'border-border bg-paper text-ink hover:bg-surface-1'}`;
 const seg = (on: boolean) =>
-  `min-h-11 px-4 text-sm md:min-h-9 ${on ? 'bg-surface-3 font-semibold text-ink' : 'bg-canvas text-ink hover:bg-surface-1'}`;
-const field = 'min-h-11 rounded-control border border-border bg-canvas px-2 text-sm md:min-h-9';
+  `min-h-11 px-4 text-sm md:min-h-9 ${on ? 'bg-surface-3 font-semibold text-ink' : 'bg-paper text-ink hover:bg-surface-1'}`;
+const field = 'min-h-11 rounded-control border border-border bg-surface-1 px-2 text-sm md:min-h-9';
 
 const PERIODS: { id: Period; label: string }[] = [
   { id: 'month', label: '이번 달' },
@@ -38,7 +38,7 @@ function RangePicker({ initial, onApply }: { initial: [string, string]; onApply:
       <button
         type="button"
         disabled={bad}
-        className="min-h-11 rounded-control bg-ink px-4 text-sm text-canvas disabled:opacity-40 md:min-h-9"
+        className="min-h-11 rounded-control bg-primary px-4 text-sm text-paper hover:bg-primary-hover disabled:opacity-40 md:min-h-9"
         onClick={() => onApply(from, to)}
       >
         적용
@@ -86,7 +86,7 @@ export function FilterBar({
               {p.label}
             </button>
           ))}
-          <span data-testid="period-range" className="font-mono text-xs text-text/80">
+          <span data-testid="period-range" className="font-mono text-xs text-slate">
             {dotted(rangeText[0])} ~ {dotted(rangeText[1])}
           </span>
         </div>

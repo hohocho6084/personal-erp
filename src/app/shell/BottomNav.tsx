@@ -4,12 +4,12 @@ import { openOverlay } from '../../platform/overlay/store';
 import { MoreSheetContent } from './MoreSheet';
 
 const link = ({ isActive }: { isActive: boolean }) =>
-  `flex min-h-11 flex-1 flex-col items-center justify-center text-xs ${isActive ? 'font-semibold text-ink' : 'text-text'}`;
+  `flex min-h-11 flex-1 flex-col items-center justify-center text-xs ${isActive ? 'bg-badge font-semibold text-badge-ink' : 'text-slate'}`;
 
 /** Mobile(<=767) Bottom Nav: 대시보드 · 캘린더 · ＋ · 가계부 · 더보기 */
 export function BottomNav() {
   return (
-    <nav aria-label="하단 메뉴" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-canvas">
+    <nav aria-label="하단 메뉴" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-paper">
       <NavLink to="/" end className={link}>
         <span aria-hidden="true">▦</span>대시보드
       </NavLink>

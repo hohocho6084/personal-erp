@@ -58,13 +58,13 @@ function MemoRow({ memo, targets, done }: { memo: MemoRecord; targets?: LinkTarg
         className={`flex min-w-0 flex-1 flex-col items-start py-0.5 text-left ${memo.isTask ? '' : 'pl-2'}`}
       >
         <span className="flex w-full items-baseline gap-2 text-sm">
-          <span className={`min-w-0 flex-1 truncate ${done ? 'text-text/70 line-through' : 'text-ink'}`} data-testid="memo-widget-body">
+          <span className={`min-w-0 flex-1 truncate ${done ? 'text-slate line-through' : 'text-ink'}`} data-testid="memo-widget-body">
             {memo.body}
           </span>
-          <span className="shrink-0 font-mono text-xs text-text/70">{done && memo.doneAt ? shortDate(datePart(memo.doneAt)) : shortDate(datePart(memo.createdAt))}</span>
+          <span className="shrink-0 font-mono text-xs text-slate">{done && memo.doneAt ? shortDate(datePart(memo.doneAt)) : shortDate(datePart(memo.createdAt))}</span>
         </span>
         {second && (
-          <span className="w-full truncate text-xs text-text/70" data-testid="memo-widget-second">
+          <span className="w-full truncate text-xs text-slate" data-testid="memo-widget-second">
             {second}
           </span>
         )}
@@ -139,14 +139,14 @@ export function MemoWidget({ variant }: { variant: WidgetVariant }) {
     }
   };
 
-  const empty = <p className="py-2 text-sm text-text/70">메모가 없습니다.</p>;
+  const empty = <p className="py-2 text-sm text-slate">메모가 없습니다.</p>;
   const list = (rows: MemoRecord[], isDone = false) => rows.map((m) => <MemoRow key={m.id} memo={m} targets={targets} done={isDone} />);
 
   if (wide)
     return (
       <WidgetFrame id={ID} sizeLabel={variant} title={title} footer={footer}>
         {editing ? (
-          <p data-testid="memo-widget-locked" className="mb-1 flex h-8 items-center text-sm text-text/70">
+          <p data-testid="memo-widget-locked" className="mb-1 flex h-8 items-center text-sm text-slate">
             편집 중에는 입력할 수 없습니다
           </p>
         ) : (
@@ -164,9 +164,9 @@ export function MemoWidget({ variant }: { variant: WidgetVariant }) {
                 void quickSave();
               }
             }}
-            className="h-8 min-w-0 flex-1 rounded-control border border-ink/30 bg-canvas px-2 text-sm"
+            className="h-8 min-w-0 flex-1 rounded-control border border-ink/30 bg-surface-1 px-2 text-sm"
           />
-          <span role="status" aria-live="polite" data-testid="memo-widget-saved" className="w-14 shrink-0 text-xs text-text/70">
+          <span role="status" aria-live="polite" data-testid="memo-widget-saved" className="w-14 shrink-0 text-xs text-slate">
             {saved ? '저장됨 ✓' : ''}
           </span>
           <button
@@ -189,7 +189,7 @@ export function MemoWidget({ variant }: { variant: WidgetVariant }) {
             {shownActive.length === 0 ? empty : list(shownActive)}
           </section>
           <section aria-label="최근 완료" data-testid="memo-widget-done">
-            {shownDone.length === 0 ? <p className="py-2 text-sm text-text/70">완료한 할 일이 없습니다.</p> : list(shownDone, true)}
+            {shownDone.length === 0 ? <p className="py-2 text-sm text-slate">완료한 할 일이 없습니다.</p> : list(shownDone, true)}
           </section>
         </div>
       </WidgetFrame>

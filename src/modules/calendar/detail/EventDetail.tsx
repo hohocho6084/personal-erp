@@ -19,25 +19,25 @@ export function EventDetail({ eventId, date, close }: { eventId: string; date: s
     <div className="flex flex-col gap-4" data-testid="event-detail">
       <h3 className="whitespace-pre-wrap break-words text-lg font-semibold">{event.title}</h3>
       <dl className="grid grid-cols-[4rem_1fr] gap-x-3 gap-y-2 text-sm">
-        <dt className="text-text/70">날짜</dt>
+        <dt className="text-slate">날짜</dt>
         <dd>{longDate(date)}</dd>
-        <dt className="text-text/70">시간</dt>
+        <dt className="text-slate">시간</dt>
         <dd>{timeText(event)}</dd>
         {event.repeat && (
           <>
-            <dt className="text-text/70">반복</dt>
+            <dt className="text-slate">반복</dt>
             <dd>{repeatSummary(event.repeat, event.date)}</dd>
           </>
         )}
         {event.note && (
           <>
-            <dt className="text-text/70">메모</dt>
+            <dt className="text-slate">메모</dt>
             <dd className="whitespace-pre-wrap break-words">{event.note}</dd>
           </>
         )}
       </dl>
       <LinkedMemoLines kind="event" id={event.id} />
-      <div className="sticky bottom-0 flex justify-end gap-2 bg-canvas py-2">
+      <div className="sticky bottom-0 flex justify-end gap-2 bg-paper py-2">
         <Button variant="secondary" className="min-h-11 md:min-h-9" onClick={() => confirmDeleteEvent({ event, date, onDeleted: close })}>
           삭제
         </Button>

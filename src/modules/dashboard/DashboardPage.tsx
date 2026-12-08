@@ -36,7 +36,7 @@ export default function DashboardPage() {
               <h2 id="my-dashboard" className="text-base font-semibold text-ink">
                 내 대시보드
               </h2>
-              <p className="text-xs text-text/70">위젯 배치는 내가 정한다</p>
+              <p className="text-xs text-slate">위젯 배치는 내가 정한다</p>
             </div>
             <button type="button" data-testid="widget-add-open" onClick={openDrawer} className="min-h-9 rounded-control border border-ink/30 px-3 text-sm text-ink hover:bg-surface-1">
               + 위젯 추가

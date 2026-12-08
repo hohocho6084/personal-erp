@@ -9,8 +9,8 @@ import { monthTotals } from '../list/filters';
 import { useFinanceData } from '../list/useFinanceData';
 import { openBudgetSheet } from './openBudgetSheet';
 
-const card = 'flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface-1 p-4';
-const label = 'text-xs text-text/70';
+const card = 'flex min-w-0 flex-col gap-1 rounded-card border border-border bg-paper p-4 shadow-card';
+const label = 'text-xs text-slate';
 const value = 'truncate font-mono text-lg text-ink';
 
 const STATE_TEXT = { normal: null, warning: '⚠ 예산 경고', full: '⚠ 예산 모두 사용', over: '⚠ 예산 초과' } as const;
@@ -71,7 +71,7 @@ export function BudgetPage() {
           message="예산이 설정되지 않았습니다."
           cta={
             <>
-              <p className="text-text/70">월 예산을 설정하면 이번 달 지출과 남은 예산을 확인할 수 있습니다.</p>
+              <p className="text-slate">월 예산을 설정하면 이번 달 지출과 남은 예산을 확인할 수 있습니다.</p>
               <Button className="min-h-11 md:min-h-9" onClick={(e) => open(e.currentTarget)}>
                 예산 설정
               </Button>
@@ -89,9 +89,9 @@ export function BudgetPage() {
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.min(100, view.pct)}
-              className="h-1.5 w-full overflow-hidden rounded-full bg-canvas"
+              className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2"
             >
-              <div className="h-full bg-ink" style={{ width: `${view.barPct}%` }} />
+              <div className="h-full bg-primary" style={{ width: `${view.barPct}%` }} />
             </div>
             <span className="text-xs">{view.pct}% 사용</span>
             {STATE_TEXT[view.state] && (
@@ -111,7 +111,7 @@ export function BudgetPage() {
         </section>
       )}
 
-      <p className="text-xs text-text/70">설정한 예산은 다음 달에도 그대로 적용됩니다. 카테고리별 예산은 없습니다.</p>
+      <p className="text-xs text-slate">설정한 예산은 다음 달에도 그대로 적용됩니다. 카테고리별 예산은 없습니다.</p>
     </div>
   );
 }

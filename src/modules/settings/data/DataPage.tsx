@@ -100,7 +100,7 @@ export function DataPage() {
     }
   };
 
-  const card = 'rounded-card border border-border bg-canvas p-5';
+  const card = 'rounded-card border border-border bg-paper p-5';
   const row = mobile ? 'flex flex-col gap-3' : 'flex items-start justify-between gap-6';
   const full = mobile ? 'w-full' : '';
 

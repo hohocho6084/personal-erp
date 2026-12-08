@@ -74,7 +74,7 @@ export function MonthCalendarWidget({ variant }: { variant: WidgetVariant }) {
   const calendar = (
     <div role="grid" aria-label={`${monthLabel(month)} 달력`} data-testid="month-grid" className="grid grid-cols-7 text-center text-[11px]">
       {names.map((n) => (
-        <div key={n} role="columnheader" className="h-4 text-text/70">
+        <div key={n} role="columnheader" className="h-4 text-slate">
           {n}
         </div>
       ))}
@@ -84,7 +84,7 @@ export function MonthCalendarWidget({ variant }: { variant: WidgetVariant }) {
         const isToday = date === today;
         const body = (
           <>
-            <span className={`mx-auto flex size-4 items-center justify-center rounded-full ${isToday ? 'bg-ink text-canvas' : ''}`}>{Number(date.slice(8))}</span>
+            <span className={`mx-auto flex size-4 items-center justify-center rounded-full ${isToday ? 'bg-primary text-paper' : ''}`}>{Number(date.slice(8))}</span>
             <span className="block h-2 text-[7px] leading-none tracking-tighter text-event" aria-hidden="true">
               {dots(count)}
             </span>
@@ -120,7 +120,7 @@ export function MonthCalendarWidget({ variant }: { variant: WidgetVariant }) {
                 + 일정 추가
               </button>
             </div>
-            {list.length === 0 && <p className="py-2 text-sm text-text/70">일정이 없습니다.</p>}
+            {list.length === 0 && <p className="py-2 text-sm text-slate">일정이 없습니다.</p>}
             {list.slice(0, 5).map((o) => (
               <DensityRow key={`${o.eventId}-${o.date}`}>
                 <button type="button" onClick={() => openEventDetail({ eventId: o.eventId, date: o.date })} className="flex min-w-0 flex-1 items-center gap-2 text-left text-sm">

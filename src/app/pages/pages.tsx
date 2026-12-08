@@ -34,7 +34,7 @@ export function NotFound() {
 }
 
 const tabClass = ({ isActive }: { isActive: boolean }) =>
-  `whitespace-nowrap rounded-control px-3 py-2 text-sm ${isActive ? "bg-ink text-canvas" : "bg-surface-1 text-ink"}`;
+  `whitespace-nowrap rounded-control px-3 py-2 text-sm ${isActive ? "bg-surface-3 font-semibold text-ink" : "bg-surface-1 text-ink"}`;
 
 export function FinanceLayout() {
   return (

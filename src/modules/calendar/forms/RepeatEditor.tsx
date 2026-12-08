@@ -82,7 +82,7 @@ export function RepeatEditor({
                 type="button"
                 aria-pressed={days.includes(w)}
                 onClick={() => setDays((cur) => (cur.includes(w) ? cur.filter((x) => x !== w) : [...cur, w]))}
-                className={`size-11 rounded-control border border-ink/30 md:size-8 ${days.includes(w) ? 'bg-ink text-canvas' : ''}`}
+                className={`size-11 rounded-control border border-ink/30 md:size-8 ${days.includes(w) ? 'bg-surface-3 font-semibold text-ink' : ''}`}
               >
                 {WEEKDAY_KO[w]}
               </button>

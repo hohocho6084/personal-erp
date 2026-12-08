@@ -27,7 +27,7 @@ export interface EventFormProps {
   close: () => void;
 }
 
-const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9 disabled:opacity-50';
+const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-surface-1 px-3 text-sm md:min-h-9 disabled:opacity-50';
 
 /** 종료 제안값: 시작 + 1시간(자정을 넘으면 제안하지 않는다). */
 function suggestEnd(start: string): string {
@@ -242,7 +242,7 @@ export function EventForm({ event, date, time, focusDate, title: prefillTitle, e
               data-testid="end-suggestion"
               aria-label={`제안 종료 시간 ${suggestion} 적용`}
               onClick={() => setEnd(suggestion)}
-              className="min-h-11 rounded-control border border-dashed border-ink/50 px-2 text-sm text-text/70 md:min-h-8"
+              className="min-h-11 rounded-control border border-dashed border-ink/50 px-2 text-sm text-slate md:min-h-8"
             >
               {suggestion}
             </button>
@@ -272,7 +272,7 @@ export function EventForm({ event, date, time, focusDate, title: prefillTitle, e
           <span id={`${uid}-repeat-sum`}>{repeatSummary(repeat, day)}</span>
         </button>
         {repeatOpen && !mobile && (
-          <div role="dialog" aria-label="반복 설정" className="mt-1 rounded-card border border-border bg-canvas p-3">
+          <div role="dialog" aria-label="반복 설정" className="mt-1 rounded-card border border-border bg-paper p-3">
             <RepeatEditor
               date={day}
               value={repeat}
@@ -295,11 +295,11 @@ export function EventForm({ event, date, time, focusDate, title: prefillTitle, e
           rows={3}
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          className="w-full rounded-control border border-ink/30 bg-canvas p-3 text-sm"
+          className="w-full rounded-control border border-ink/30 bg-surface-1 p-3 text-sm"
         />
       </div>
 
-      <div className="sticky bottom-0 -mx-1 flex justify-end gap-2 bg-canvas px-1 py-2">
+      <div className="sticky bottom-0 -mx-1 flex justify-end gap-2 bg-paper px-1 py-2">
         <Button variant="secondary" className="min-h-11 md:min-h-9" onClick={close}>
           취소
         </Button>

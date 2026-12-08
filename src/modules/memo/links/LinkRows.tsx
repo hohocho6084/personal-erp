@@ -20,8 +20,8 @@ export function LinkRows({
   onUnlink?: (kind: 'event' | 'transaction') => void;
 }) {
   const targets = useLinkTargets({ eventIds: eventId ? [eventId] : [], txIds: txId ? [txId] : [] });
-  if (!eventId && !txId) return <p className="text-sm text-text/70">연결된 항목 없음</p>;
-  if (!targets) return <p className="text-sm text-text/70">불러오는 중</p>;
+  if (!eventId && !txId) return <p className="text-sm text-slate">연결된 항목 없음</p>;
+  if (!targets) return <p className="text-sm text-slate">불러오는 중</p>;
   const ev = eventId ? targets.events.get(eventId) : undefined;
   const tx = txId ? targets.txs.get(txId) : undefined;
 
@@ -74,10 +74,10 @@ function Row({
 }) {
   return (
     <li data-testid={testid} data-deleted={deleted || undefined} className="flex items-center gap-3 rounded-control border border-border px-3 py-2 text-sm">
-      <span className="w-8 shrink-0 text-text/70">{kind}</span>
-      <div role="group" aria-label={kind} aria-disabled={deleted || undefined} className={`min-w-0 flex-1 ${deleted ? 'text-text/50' : ''}`}>
+      <span className="w-8 shrink-0 text-slate">{kind}</span>
+      <div role="group" aria-label={kind} aria-disabled={deleted || undefined} className={`min-w-0 flex-1 ${deleted ? 'text-slate' : ''}`}>
         <div className="break-words">{deleted ? deletedLabel : main}</div>
-        <div className="text-xs text-text/70">{sub}</div>
+        <div className="text-xs text-slate">{sub}</div>
       </div>
       {children}
     </li>

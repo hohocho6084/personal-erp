@@ -25,7 +25,7 @@ export function CategorySummary({
     <section aria-label="카테고리별 지출" className="rounded-card border border-border p-4">
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <h2 className="text-sm font-semibold text-ink">
-          카테고리별 지출 · {monthLabel} <span className="font-normal text-text/70">(당월 고정)</span>
+          카테고리별 지출 · {monthLabel} <span className="font-normal text-slate">(당월 고정)</span>
         </h2>
         <Link to="/finance/reports" className="shrink-0 text-xs text-ink underline">
           리포트에서 자세히 보기 →
@@ -38,7 +38,7 @@ export function CategorySummary({
           ))}
         </div>
       ) : totals.categories.length === 0 ? (
-        <p className="text-sm text-text/70">이번 달 지출이 없습니다.</p>
+        <p className="text-sm text-slate">이번 달 지출이 없습니다.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {totals.categories.slice(0, limit).map((c) => (
@@ -49,7 +49,7 @@ export function CategorySummary({
             >
               <span className="truncate">{categoryName(options, c.id)}</span>
               <span aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-surface-1">
-                <span className="block h-full bg-ink" style={{ width: `${totals.expense > 0 ? (c.amount / totals.expense) * 100 : 0}%` }} />
+                <span className="block h-full bg-primary" style={{ width: `${totals.expense > 0 ? (c.amount / totals.expense) * 100 : 0}%` }} />
               </span>
               <span className="text-right font-mono">{formatWon(c.amount)}</span>
               {showPct && <span className="text-right font-mono text-xs">{c.pct}%</span>}

@@ -40,7 +40,7 @@ export function BudgetStatusWidget({ variant }: { variant: WidgetVariant }) {
     return (
       <WidgetFrame id={ID} sizeLabel={variant} title={title} footer={<Link to="/finance/budget" className="text-ink hover:underline">예산 설정하기 →</Link>}>
         <p className="font-mono text-lg text-ink" data-testid="budget-unset">예산 미설정</p>
-        <p className="text-xs text-text/70">이번 달 지출 {formatWon(spent)}</p>
+        <p className="text-xs text-slate">이번 달 지출 {formatWon(spent)}</p>
       </WidgetFrame>
     );
 
@@ -54,7 +54,7 @@ export function BudgetStatusWidget({ variant }: { variant: WidgetVariant }) {
           {warn ? '⚠ ' : ''}사용률 {v.pct}%
         </p>
         <span aria-hidden="true" className="my-1 block h-2 overflow-hidden rounded-full bg-surface-2">
-          <span className={`block h-full ${warn ? 'bg-warning-ink' : 'bg-ink'}`} style={{ width: `${v.barPct}%` }} />
+          <span className={`block h-full ${warn ? 'bg-warning-ink' : 'bg-primary'}`} style={{ width: `${v.barPct}%` }} />
         </span>
         <p className="font-mono text-xs" data-testid="budget-remaining">
           {v.state === 'over' ? `초과 ${formatWon(v.over)}` : `남은 예산 ${formatWon(v.remaining)}`}

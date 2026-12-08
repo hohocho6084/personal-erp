@@ -28,7 +28,7 @@ export function WidgetFrame({
       data-testid="widget"
       data-widget-id={id}
       data-widget-size={sizeLabel}
-      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-card bg-surface-1 p-3.5"
+      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-card border border-border bg-paper p-3.5 shadow-card"
     >
       {chrome ? (
         chrome.header(title)

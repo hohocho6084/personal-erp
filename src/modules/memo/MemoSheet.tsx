@@ -49,9 +49,9 @@ export interface SheetControl {
 
 type Initial = { mode: 'new'; body?: string; onSaved?: (m: MemoRecord) => void } | { mode: 'detail'; memoId: string };
 
-const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9 disabled:opacity-50';
+const field = 'min-h-11 w-full rounded-control border border-ink/30 bg-surface-1 px-3 text-sm md:min-h-9 disabled:opacity-50';
 const linkBtn = 'min-h-11 rounded-control border border-ink/30 px-3 text-sm text-ink hover:bg-surface-1 disabled:opacity-50 md:min-h-9';
-const area = 'w-full rounded-control border border-ink/30 bg-canvas px-3 py-2 text-sm';
+const area = 'w-full rounded-control border border-ink/30 bg-surface-1 px-3 py-2 text-sm';
 const TITLE: Record<Mode, string> = { new: '메모 작성', detail: '메모 상세', edit: '메모 수정' };
 
 export function MemoSheet({ ctl, initial, close }: { ctl: SheetControl; initial: Initial; close: () => void }) {
@@ -100,7 +100,7 @@ export function MemoSheet({ ctl, initial, close }: { ctl: SheetControl; initial:
 
 function Detail({ memo, onEdit, close }: { memo: MemoRecord; onEdit: () => void; close: () => void }) {
   const navigate = useNavigate();
-  const label = 'text-text/70';
+  const label = 'text-slate';
 
   const remove = async (): Promise<void> => {
     try {
@@ -140,7 +140,7 @@ function Detail({ memo, onEdit, close }: { memo: MemoRecord; onEdit: () => void;
         <dt className={label}>본문</dt>
         <dd className="whitespace-pre-wrap break-words" data-testid="detail-body">{memo.body}</dd>
         <dt className={label}>설명</dt>
-        <dd className={`whitespace-pre-wrap break-words ${memo.description ? '' : 'text-text/70'}`}>{memo.description || '설명 없음'}</dd>
+        <dd className={`whitespace-pre-wrap break-words ${memo.description ? '' : 'text-slate'}`}>{memo.description || '설명 없음'}</dd>
         <dt className={label}>할 일로 표시</dt>
         <dd>{memo.isTask ? `ON · ${memo.done ? '완료' : '미완료'}` : 'OFF · 순수 메모'}</dd>
         {memo.isTask && (
@@ -160,8 +160,8 @@ function Detail({ memo, onEdit, close }: { memo: MemoRecord; onEdit: () => void;
           />
         </dd>
       </dl>
-      {memo.isTask && memo.done && memo.doneAt && <p className="text-xs text-text/70">완료 {dotted(memo.doneAt.slice(0, 10))}</p>}
-      <div className="sticky bottom-0 flex justify-end gap-2 bg-canvas py-2">
+      {memo.isTask && memo.done && memo.doneAt && <p className="text-xs text-slate">완료 {dotted(memo.doneAt.slice(0, 10))}</p>}
+      <div className="sticky bottom-0 flex justify-end gap-2 bg-paper py-2">
         <Button className="min-h-11 md:min-h-9" onClick={onEdit}>
           수정
         </Button>
@@ -303,7 +303,7 @@ function MemoForm({
               role="radio"
               aria-checked={v.isTask === on}
               onClick={() => setTask(on)}
-              className={`min-h-11 rounded-control text-sm md:min-h-8 ${v.isTask === on ? 'bg-ink text-canvas' : 'text-ink hover:bg-surface-1'}`}
+              className={`min-h-11 rounded-control text-sm md:min-h-8 ${v.isTask === on ? 'bg-surface-3 font-semibold text-ink' : 'text-ink hover:bg-surface-1'}`}
             >
               {on ? 'ON' : 'OFF'}
             </button>
@@ -340,7 +340,7 @@ function MemoForm({
             </button>
           </div>
           {pickerOpen && (
-            <div id={`${uid}-picker`} role="dialog" aria-label="달력" className="rounded-card border border-border bg-canvas p-3">
+            <div id={`${uid}-picker`} role="dialog" aria-label="달력" className="rounded-card border border-border bg-paper p-3">
               <DatePicker
                 selected={dueIso ?? todayStr()}
                 today={todayStr()}
@@ -390,7 +390,7 @@ function MemoForm({
           </button>
         </div>
       )}
-      <div className="sticky bottom-0 flex justify-end gap-2 bg-canvas py-2">
+      <div className="sticky bottom-0 flex justify-end gap-2 bg-paper py-2">
         <Button variant="secondary" className="min-h-11 md:min-h-9" onClick={() => cancel()}>
           취소
         </Button>

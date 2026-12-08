@@ -25,7 +25,7 @@ function Bar({ row, name, withAmount }: { row: CategorySpendRow; name: string; w
       >
         <span className="truncate">{name}</span>
         <span aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-surface-2">
-          <span className={`block h-full ${row.increased ? 'bg-warning-ink' : 'bg-ink'}`} style={{ width: `${row.pct}%` }} />
+          <span className={`block h-full ${row.increased ? 'bg-warning-ink' : 'bg-primary'}`} style={{ width: `${row.pct}%` }} />
         </span>
         <span className="text-right font-mono text-xs">
           {withAmount ? `${formatWon(row.amount)} · ` : ''}
@@ -73,7 +73,7 @@ export function CategorySpendingWidget({ variant }: { variant: WidgetVariant }) 
   const spend = categorySpend(data.transactions, todayStr());
   const shown = spend.rows.slice(0, COUNT[variant]);
   const nameOf = (r: CategorySpendRow) => categoryName(options, r.id);
-  const empty = <p className="py-2 text-sm text-text/70">이번 달 지출이 없습니다.</p>;
+  const empty = <p className="py-2 text-sm text-slate">이번 달 지출이 없습니다.</p>;
   const frame = (children: React.ReactNode) => (
     <WidgetFrame id={ID} sizeLabel={variant} title={title} headerRight={add} footer={cta}>
       {children}
@@ -122,7 +122,7 @@ export function CategorySpendingWidget({ variant }: { variant: WidgetVariant }) 
       <>
         {spend.rows.length === 0 ? empty : bars}
         {comment && (
-          <p data-testid="category-comment" className="pt-1 text-xs text-text/70">
+          <p data-testid="category-comment" className="pt-1 text-xs text-slate">
             {comment}
           </p>
         )}

@@ -11,7 +11,7 @@ function Item({ item, rail }: { item: NavItem; rail: boolean }) {
       title={rail ? item.label : undefined}
       className={({ isActive }) =>
         `flex min-h-9 items-center gap-2 rounded-nav px-2 text-sm text-text ${rail ? 'justify-center' : ''} ${
-          isActive ? 'bg-surface-2 font-semibold text-ink' : 'hover:bg-surface-1'
+          isActive ? 'bg-badge font-semibold text-badge-ink' : 'hover:bg-surface-1'
         }`
       }
     >
@@ -28,7 +28,7 @@ export function Sidebar({ rail }: { rail: boolean }) {
       aria-label="주 메뉴"
       className={`flex shrink-0 flex-col gap-1 border-r border-border p-3 ${rail ? 'w-16' : 'w-56'}`}
     >
-      {!rail && <div className="mb-3 px-2 font-serif text-xl font-light text-ink">MY.ERP</div>}
+      {!rail && <div className="mb-3 px-2 text-xl font-semibold text-ink">MY.ERP</div>}
       {MODULES.map((m) => (
         <Item key={m.to} item={m} rail={rail} />
       ))}

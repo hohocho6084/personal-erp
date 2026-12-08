@@ -3,7 +3,7 @@ import { useBreakpoint } from '../../platform/breakpoint';
 import { openOverlay } from '../../platform/overlay/store';
 
 const arrow =
-  'inline-flex size-11 items-center justify-center rounded-control border border-border bg-canvas text-ink hover:bg-surface-1 md:size-9';
+  'inline-flex size-11 items-center justify-center rounded-control border border-border bg-paper text-ink hover:bg-surface-1 md:size-9';
 
 /**
  * 월/일 뷰 공통 헤더: ‹ · Date Selector · › · [오늘] · [+ 일정].
@@ -91,7 +91,7 @@ export function CalendarHeader({
           <div
             role="dialog"
             aria-label={pickerTitle}
-            className="absolute left-0 top-full z-30 mt-1 rounded-card border border-border bg-canvas p-3 shadow-sm"
+            className="absolute left-0 top-full z-30 mt-1 rounded-card border border-border bg-paper p-3 shadow-sm"
           >
             {renderPicker(() => setOpen(false))}
           </div>
@@ -110,7 +110,7 @@ export function CalendarHeader({
       <button
         type="button"
         onClick={onAdd}
-        className="ml-auto inline-flex min-h-11 items-center rounded-control bg-ink px-4 text-sm text-canvas hover:bg-ink-hover md:min-h-9"
+        className="ml-auto inline-flex min-h-11 items-center rounded-control bg-primary px-4 text-sm text-paper hover:bg-primary-hover md:min-h-9"
       >
         + 일정
       </button>

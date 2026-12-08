@@ -124,12 +124,12 @@ export function QuickAddButton() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="min-h-9 rounded-control bg-ink px-4 text-sm text-canvas hover:bg-ink-hover"
+        className="min-h-9 rounded-control bg-primary px-4 text-sm text-paper hover:bg-primary-hover"
       >
         + 빠른 등록
       </button>
       {open && (
-        <div ref={menu} role="menu" aria-label="빠른 등록" className="absolute right-0 top-full z-40 mt-1 min-w-64 rounded-card border border-border bg-canvas py-1">
+        <div ref={menu} role="menu" aria-label="빠른 등록" className="absolute right-0 top-full z-40 mt-1 min-w-64 rounded-card border border-border bg-paper py-1 shadow-lg">
           <MenuBody
             itemRole="menuitem"
             onPick={(it) => {

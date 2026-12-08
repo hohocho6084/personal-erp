@@ -59,7 +59,7 @@ function GapRow({ time, date }: { time: string; date: string }) {
         type="button"
         data-testid="timeline-gap"
         onClick={() => openEventForm({ date, time })}
-        className="flex min-w-0 flex-1 items-center gap-2 text-left text-sm text-text/70"
+        className="flex min-w-0 flex-1 items-center gap-2 text-left text-sm text-slate"
       >
         <span className="w-11 shrink-0 font-mono text-xs">{time}</span>
         <span className="min-w-0 flex-1 truncate">비어 있음 — 클릭해 추가</span>
@@ -125,7 +125,7 @@ export function TimelineWidget({ variant }: { variant: WidgetVariant }) {
         <p className="font-mono text-lg text-ink" data-testid="timeline-count">
           오늘 {todayOccs.length}건
         </p>
-        {todayOccs[0] ? <EventRow occ={todayOccs[0]} date={today} /> : <p className="text-sm text-text/70">오늘 일정이 없습니다.</p>}
+        {todayOccs[0] ? <EventRow occ={todayOccs[0]} date={today} /> : <p className="text-sm text-slate">오늘 일정이 없습니다.</p>}
       </WidgetFrame>
     );
   }
@@ -164,7 +164,7 @@ export function TimelineWidget({ variant }: { variant: WidgetVariant }) {
         <div className="grid grid-cols-2 gap-4">
           <section aria-label="오늘">{todayList}</section>
           <section aria-label="내일 이후" data-testid="timeline-after">
-            {after.length === 0 && <p className="py-2 text-sm text-text/70">내일 이후 일정이 없습니다.</p>}
+            {after.length === 0 && <p className="py-2 text-sm text-slate">내일 이후 일정이 없습니다.</p>}
             {after.map((o) => (
               <DensityRow key={`${o.eventId}-${o.date}`}>
                 <button type="button" onClick={() => openEventDetail({ eventId: o.eventId, date: o.date })} className="flex min-w-0 flex-1 items-center gap-2 text-left text-sm">
@@ -181,7 +181,7 @@ export function TimelineWidget({ variant }: { variant: WidgetVariant }) {
 
   const tomorrowLine =
     variant === 'L' ? (
-      <p className="py-1 text-xs text-text/70" data-testid="timeline-tomorrow">
+      <p className="py-1 text-xs text-slate" data-testid="timeline-tomorrow">
         {tomorrowOccs.length === 0 ? '내일 일정 없음' : `내일 ${tomorrowOccs.length}건 · ${timeOf(tomorrowOccs[0])} ${tomorrowOccs[0].event.title}`}
       </p>
     ) : null;

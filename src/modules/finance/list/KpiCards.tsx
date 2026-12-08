@@ -3,8 +3,8 @@ import { budgetView } from '../../../domain/budget';
 import { formatWon } from '../../../domain/money';
 import { Skeleton } from '../../../ui/StatePrimitives';
 
-const card = 'flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface-1 p-4';
-const label = 'text-xs text-text/70';
+const card = 'flex min-w-0 flex-col gap-1 rounded-card border border-border bg-paper p-4 shadow-card';
+const label = 'text-xs text-slate';
 const value = 'truncate font-mono text-lg text-ink';
 
 /** KPI 4개(고정): 이번 달 수입 · 예산 · 이번 달 지출 · 남은 예산. 항상 당월 기준(기간 Filter 무관). */
@@ -33,7 +33,7 @@ export function KpiCards({
   const remainLabel = view.kind === 'set' && view.state === 'over' ? '예산 초과' : '남은 예산';
   return (
     <section aria-label="이번 달 요약" className="flex flex-col gap-2">
-      <p className="text-xs text-text/70">{monthLabel} 기준 · 아래 기간 필터와 무관합니다.</p>
+      <p className="text-xs text-slate">{monthLabel} 기준 · 아래 기간 필터와 무관합니다.</p>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className={card} data-kpi="income">
           <span className={label}>이번 달 수입</span>
@@ -66,9 +66,9 @@ export function KpiCards({
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.min(100, view.pct)}
-                className="h-1.5 w-full overflow-hidden rounded-full bg-canvas"
+                className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2"
               >
-                <div className="h-full bg-ink" style={{ width: `${view.barPct}%` }} />
+                <div className="h-full bg-primary" style={{ width: `${view.barPct}%` }} />
               </div>
               <span className="text-xs">
                 {view.state === 'warning' && <span aria-hidden="true">⚠ </span>}

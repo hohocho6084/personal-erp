@@ -8,10 +8,10 @@ import { now } from '../../platform/clock';
 import { Skeleton } from '../../ui/StatePrimitives';
 import { useDashboardKpiData } from './useDashboardData';
 
-const card = 'flex min-w-0 flex-col gap-1 rounded-card bg-surface-1 p-4 hover:bg-surface-2';
-const label = 'text-xs text-text/70';
+const card = 'flex min-w-0 flex-col gap-1 rounded-card border border-border bg-paper p-4 shadow-card hover:bg-surface-1';
+const label = 'text-xs text-slate';
 const value = 'truncate font-mono text-xl text-ink';
-const sub = 'break-words text-xs text-text/70';
+const sub = 'break-words text-xs text-slate';
 
 interface KpiProps {
   to: string;

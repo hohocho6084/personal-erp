@@ -20,7 +20,7 @@ import { openMemoSheet } from './openMemoSheet';
 import { useMemoData } from './useMemoData';
 
 const ghost = 'min-h-11 rounded-control border border-ink/30 px-4 text-sm text-ink hover:bg-surface-1 md:min-h-9';
-const seg = (on: boolean) => `min-h-11 px-4 text-sm md:min-h-9 ${on ? 'bg-surface-3 font-semibold text-ink' : 'bg-canvas text-ink hover:bg-surface-1'}`;
+const seg = (on: boolean) => `min-h-11 px-4 text-sm md:min-h-9 ${on ? 'bg-surface-3 font-semibold text-ink' : 'bg-paper text-ink hover:bg-surface-1'}`;
 
 const PERIODS: { id: MemoPeriod; label: string }[] = [
   { id: 'all', label: '전체' },
@@ -36,7 +36,7 @@ const STATUSES: { id: MemoStatus; label: string }[] = [
 function Segment<T extends string>({ label, items, value, onChange }: { label: string; items: { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-xs font-semibold tracking-wide text-text/70">{label === '기간' ? 'PERIOD' : 'STATUS'}</span>
+      <span className="text-xs font-semibold tracking-wide text-slate">{label === '기간' ? 'PERIOD' : 'STATUS'}</span>
       <div role="group" aria-label={label} className="inline-flex divide-x divide-border overflow-hidden rounded-control border border-border">
         {items.map((it) => (
           <button key={it.id} type="button" aria-pressed={value === it.id} onClick={() => onChange(it.id)} className={seg(value === it.id)}>
@@ -172,9 +172,9 @@ export function MemoPage() {
               e.preventDefault();
               void quickSave();
             }}
-            className="min-h-11 flex-1 rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9"
+            className="min-h-11 flex-1 rounded-control border border-ink/30 bg-surface-1 px-3 text-sm md:min-h-9"
           />
-          <span role="status" aria-live="polite" data-testid="saved-mark" className="w-16 shrink-0 text-xs text-text/70">
+          <span role="status" aria-live="polite" data-testid="saved-mark" className="w-16 shrink-0 text-xs text-slate">
             {savedMark ? '저장됨 ✓' : ''}
           </span>
         </div>
@@ -248,7 +248,7 @@ export function MemoPage() {
                 aria-expanded={doneOpen}
                 aria-controls="memo-done-list"
                 onClick={() => setDoneOpen((o) => !o)}
-                className="min-h-11 self-start text-left text-sm text-text/70 hover:text-ink md:min-h-9"
+                className="min-h-11 self-start text-left text-sm text-slate hover:text-ink md:min-h-9"
               >
                 {doneOpen ? `▾ 완료 ${done.length}개 접기` : `▸ 완료 ${done.length}개 보기`}
               </button>

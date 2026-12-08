@@ -156,14 +156,14 @@ export function MonthView() {
         {data.loading && <span role="status" className="sr-only">일정을 불러오는 중</span>}
         {empty && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="pointer-events-auto rounded-card border border-border bg-canvas/95 px-6 py-2">
+            <div className="pointer-events-auto rounded-card border border-border bg-paper/95 px-6 py-2">
               <EmptyState
                 message="아직 등록된 일정이 없습니다"
                 cta={
                   <button
                     type="button"
                     onClick={() => requestAddEvent({ date: prefill, focusDate: fallbackFirst })}
-                    className="min-h-11 rounded-control bg-ink px-4 text-sm text-canvas md:min-h-9"
+                    className="min-h-11 rounded-control bg-primary px-4 text-sm text-paper hover:bg-primary-hover md:min-h-9"
                   >
                     + 첫 일정 추가
                   </button>
@@ -183,7 +183,7 @@ export function MonthView() {
           시간 일정
         </span>
         <span className="inline-flex items-center gap-1">
-          <span aria-hidden="true" className="inline-block h-3 w-3 bg-text" />
+          <span aria-hidden="true" className="inline-block h-3 w-3 bg-ink" />
           종일
         </span>
       </div>
@@ -241,7 +241,7 @@ function Cell({
       />
       <div className="pointer-events-none relative flex h-full flex-col gap-0.5 p-1">
         <span
-          className={`text-xs ${outside ? 'text-text/65' : wd === 0 || wd === 6 ? 'text-event' : ''} ${isToday ? 'font-bold' : ''}`}
+          className={`text-xs ${outside ? 'text-slate' : wd === 0 || wd === 6 ? 'text-event' : ''} ${isToday ? 'font-bold' : ''}`}
         >
           {Number(date.slice(8))}
         </span>
@@ -259,7 +259,7 @@ function Cell({
                 data-preview={o.event.allDay ? 'allday' : 'timed'}
                 onClick={() => openEventDetail({ eventId: o.eventId, date })}
                 className={`pointer-events-auto block w-full truncate px-1 text-left text-[11px] leading-4 ${
-                  o.event.allDay ? 'bg-text text-canvas' : 'border-l-4 border-event bg-surface-1/70'
+                  o.event.allDay ? 'bg-ink text-paper' : 'border-l-4 border-event bg-surface-1/70'
                 } `}
               >
                 {previewText(o)}
@@ -284,7 +284,7 @@ function Cell({
           aria-label={`${dayLabel(date)} 일정 추가`}
           tabIndex={-1}
           onClick={onAdd}
-          className="absolute right-0.5 top-0.5 inline-flex size-6 items-center justify-center rounded-control bg-canvas text-sm text-ink opacity-0 hover:bg-surface-2 focus-visible:opacity-100 group-hover:opacity-100"
+          className="absolute right-0.5 top-0.5 inline-flex size-6 items-center justify-center rounded-control bg-paper text-sm text-ink opacity-0 hover:bg-surface-2 focus-visible:opacity-100 group-hover:opacity-100"
         >
           ＋
         </button>

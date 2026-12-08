@@ -24,7 +24,7 @@ const EMPTY: Record<MailFilter, { title: string; desc?: string }> = {
 function MailRow({ mail, today, mobile }: { mail: MailSummary; today: Date; mobile: boolean }) {
   const state = mail.read ? '○' : '●';
   const time = formatListTime(mail.receivedAt, today);
-  const tone = mail.read ? 'text-text/70' : 'font-bold text-ink';
+  const tone = mail.read ? 'text-slate' : 'font-bold text-ink';
   const stateLabel = (
     <span aria-label={mail.read ? '읽음' : '안 읽음'} className="shrink-0">
       {state}
@@ -95,7 +95,7 @@ export function MailPage() {
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => setSp({ filter: f.id }, { replace: true })}
-              className={`min-h-11 px-4 text-sm md:min-h-9 ${mobile ? 'flex-1' : ''} ${filter === f.id ? 'bg-surface-3 font-semibold text-ink' : 'bg-canvas text-ink hover:bg-surface-1'}`}
+              className={`min-h-11 px-4 text-sm md:min-h-9 ${mobile ? 'flex-1' : ''} ${filter === f.id ? 'bg-surface-3 font-semibold text-ink' : 'bg-paper text-ink hover:bg-surface-1'}`}
             >
               {f.label}
             </button>
@@ -132,8 +132,8 @@ export function MailPage() {
               message="Gmail이 연결되어 있지 않습니다"
               cta={
                 <>
-                  <p className="text-text/80">Gmail을 연결하면 최근 메일과 안 읽은 메일을 확인할 수 있습니다.</p>
-                  <Link to="/settings/integrations" className="inline-flex min-h-11 items-center rounded-control bg-ink px-4 text-sm text-canvas hover:bg-ink-hover md:min-h-9">
+                  <p className="text-slate">Gmail을 연결하면 최근 메일과 안 읽은 메일을 확인할 수 있습니다.</p>
+                  <Link to="/settings/integrations" className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 text-sm text-paper hover:bg-primary-hover md:min-h-9">
                     Gmail 연결
                   </Link>
                 </>
@@ -145,7 +145,7 @@ export function MailPage() {
           <div data-testid="mail-empty">
             <EmptyState
               message={EMPTY[filter].title}
-              cta={EMPTY[filter].desc ? <p className="text-text/80">{EMPTY[filter].desc}</p> : undefined}
+              cta={EMPTY[filter].desc ? <p className="text-slate">{EMPTY[filter].desc}</p> : undefined}
             />
           </div>
         )}
@@ -158,7 +158,7 @@ export function MailPage() {
         )}
       </section>
 
-      <p className="text-xs text-text/70" data-testid="mail-scope-note">
+      <p className="text-xs text-slate" data-testid="mail-scope-note">
         7일이 지난 읽은 메일은 이 목록에서만 제외됩니다. Gmail 원본은 삭제되지 않습니다.
       </p>
     </div>

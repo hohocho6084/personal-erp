@@ -66,7 +66,7 @@ export function Dropdown({
           setIndex(0);
           setOpen((v) => !v);
         }}
-        className="inline-flex min-h-9 items-center rounded-control bg-ink px-4 text-sm text-canvas"
+        className="inline-flex min-h-9 items-center rounded-control bg-primary px-4 text-sm text-paper hover:bg-primary-hover"
       >
         {trigger}
       </button>
@@ -75,7 +75,7 @@ export function Dropdown({
           ref={menu}
           role="menu"
           aria-label={label}
-          className="absolute right-0 top-full z-50 mt-1 min-w-44 rounded-card border border-border bg-canvas py-1"
+          className="absolute right-0 top-full z-50 mt-1 min-w-44 rounded-card border border-border bg-paper py-1 shadow-lg"
         >
           {items.map((it) => (
             <button

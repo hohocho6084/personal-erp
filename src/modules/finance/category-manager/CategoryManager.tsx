@@ -14,7 +14,7 @@ type Mode =
 
 const MSG = { empty: '카테고리명을 입력해주세요.', duplicate: '이미 존재하는 카테고리입니다.' };
 const SAVE_FAIL = '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
-const input = 'min-h-11 w-full rounded-control border border-ink/30 bg-canvas px-3 text-sm md:min-h-9';
+const input = 'min-h-11 w-full rounded-control border border-ink/30 bg-surface-1 px-3 text-sm md:min-h-9';
 const ghost = 'min-h-11 rounded-control border border-ink/30 px-3 text-sm text-ink hover:bg-surface-1 disabled:opacity-40 md:min-h-9';
 
 /** 4-1-3 카테고리 관리. 모든 확인 · 오류 · 경고는 이 안에서 Inline, 한 번에 하나의 작업만 활성. */
@@ -215,7 +215,7 @@ export function CategoryManager({ onClose }: { onClose: () => void }) {
       )}
 
       <section aria-label="기본 카테고리">
-        <h3 className="mb-2 text-xs font-semibold text-text/70">기본 카테고리</h3>
+        <h3 className="mb-2 text-xs font-semibold text-slate">기본 카테고리</h3>
         <ul className="flex flex-wrap gap-2">
           {DEFAULT_CATEGORIES.map((c) => (
             <li key={c.id} className="rounded-control border border-border px-2 py-1 text-sm">
@@ -226,7 +226,7 @@ export function CategoryManager({ onClose }: { onClose: () => void }) {
       </section>
 
       <section aria-label="내 카테고리" className="flex flex-col gap-2">
-        <h3 className="text-xs font-semibold text-text/70">내 카테고리</h3>
+        <h3 className="text-xs font-semibold text-slate">내 카테고리</h3>
         {list.length === 0 && mode.k !== 'add' && (
           <p data-testid="manager-empty" className="py-3 text-center text-sm">
             아직 추가한 카테고리가 없습니다.
