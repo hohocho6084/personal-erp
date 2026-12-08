@@ -159,11 +159,11 @@
 - **Evidence**: DASH3 1-1-3 · IA5 1-1-3. 임계값은 Product 미정 → TD-A01.
 - **Affected Files**: `src/domain/notifications.ts`.
 
-### TD-D22 — 배포는 정적 파일(`dist/`); 호스팅 선택은 Release 단계
-- **Decision**: 이번 범위에서 배포 대상을 정하지 않는다. 산출물은 정적 `dist/`(어느 정적 호스팅에도 가능). Docker 사용 안 함. 호스팅이 유료/외부 서비스면 Release 단계에서 Level 3로 올린다.
-- **Reason**: 서버가 없다 → Docker/서버 운영 복잡도 0. 비용 결정은 Product 결정이므로 필요 시점에 요청한다.
-- **Evidence**: TD-D01 · CLAUDE.md §2 Level 3(외부 서비스 비용).
-- **Affected Files**: 없음(`vite build` 산출물).
+### TD-D22 — 배포는 정적 파일(`dist/`); 호스팅 = GitHub Pages (Preview)
+- **Decision**: 호스팅은 GitHub Pages(`https://hohocho6084.github.io/personal-erp/`)로 확정(사용자 승인). 산출물은 정적 `dist/`. Docker 사용 안 함. Pages 빌드(`npm run build:pages`)에서만 Vite `base=/personal-erp/`(env `VITE_BASE`)를 쓰고, Router는 `basename = import.meta.env.BASE_URL`. SPA Deep link는 `dist/404.html = index.html` 복사로 처리. 배포는 `.github/workflows/deploy-pages.yml`(main push → check → upload-pages-artifact → deploy-pages). 로컬 dev/preview/e2e는 base `/` 그대로.
+- **Reason**: 서버가 없다 → 서버 운영 0. 무료, 외부 요청 0 유지(CSP 그대로).
+- **Evidence**: TD-D01 · 사용자 승인 · 운영 빌드는 Seed 없음(TD-D10) → 방문자용 샘플은 `docs/portfolio/sample-backup.json`(설정 > 데이터 가져오기).
+- **Affected Files**: `vite.config.ts`, `src/app/router.tsx`, `package.json`, `.github/workflows/deploy-pages.yml`, `docs/portfolio/sample-backup.json`.
 
 ---
 

@@ -51,4 +51,7 @@ export const routes: RouteObject[] = [
   },
 ];
 
-export const router = createBrowserRouter(routes);
+// Pages 하위 경로(/personal-erp/) 대응. 기본 base '/' 이면 basename 없음.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+
+export const router = createBrowserRouter(routes, { basename });

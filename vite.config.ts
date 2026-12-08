@@ -21,6 +21,8 @@ const csp = {
   },
 };
 
+// GitHub Pages 빌드(TD-D22)만 VITE_BASE=/personal-erp/ 로 하위 경로를 쓴다. 기본은 '/'.
 export default defineConfig({
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss(), csp],
 });
