@@ -7,6 +7,16 @@
 |---|---|
 | ![Dashboard Desktop](docs/design/screenshots/reskin/desktop-dashboard.png) | ![Dashboard Mobile](docs/design/screenshots/reskin/mobile-dashboard.png) |
 
+## 🔗 바로 써보기
+
+**https://hohocho6084.github.io/personal-erp/** (Preview)
+
+처음에는 데이터가 비어 있습니다. 샘플 데이터로 보려면:
+1. [sample-backup.json](https://raw.githubusercontent.com/hohocho6084/personal-erp/main/docs/portfolio/sample-backup.json) 다운로드 (링크 우클릭 → 다른 이름으로 저장)
+2. 사이트에서 **설정 → 데이터 관리 → 가져오기**로 파일 선택 → 복원
+
+샘플은 2026-10 ~ 2027-01 기간 데이터입니다. 모든 데이터는 방문자 브라우저에만 저장되고 서버로 전송되지 않습니다.
+
 ## 한눈에 보기
 
 | 항목 | 내용 |
