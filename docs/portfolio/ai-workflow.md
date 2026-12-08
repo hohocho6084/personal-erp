@@ -69,4 +69,9 @@ Re-skin 후 qa-tester가 브라우저에서 `getComputedStyle`로 실제 색을 
 
 ## 5. GitHub Issue · PR
 
-- Issue와 PR 링크는 저장소의 Issues / Pull requests 탭에서 확인할 수 있습니다.
+| 구분 | 링크 | 내용 |
+|---|---|---|
+| Issue #1 | https://github.com/hohocho6084/personal-erp/issues/1 | [Bug] Re-skin 후 시각 불일치 2건 |
+| Issue #2 | https://github.com/hohocho6084/personal-erp/issues/2 | [Feature] Gmail API 연동 (후속 Integration) |
+| Issue #3 | https://github.com/hohocho6084/personal-erp/issues/3 | [Perf] Route 단위 Code Splitting |
+| PR #4 | https://github.com/hohocho6084/personal-erp/pull/4 | #1 수정 — 2개 파일 각 1줄 · `npm run check` + 브라우저 측정 검증 |
