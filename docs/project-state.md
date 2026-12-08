@@ -52,7 +52,8 @@
 - Build Command: npm run build (dist/)
 - Local URL / Port: http://localhost:5173
 - Required Local Service: none (IndexedDB/Dexie 브라우저 내장)
-- Default Branch: main (원격 없음)
+- Default Branch: main · Remote: https://github.com/hohocho6084/personal-erp (Public)
+- Preview Hosting: GitHub Pages https://hohocho6084.github.io/personal-erp/ (main push → Actions deploy-pages.yml · build:pages) · Known: Deep link 직접 접속은 404.html fallback이라 화면은 정상이나 HTTP 404 + Console 1건
 
 ## Last Handoff
 <!-- 덮어쓴다. 누적하지 않는다. -->
