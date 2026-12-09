@@ -46,7 +46,7 @@
 | DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | DONE | feature/DEV-1-2-edit-mode (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 229/229 · e2e @1-2 21 pass/15 skip · 회귀 dash11/11w/g01 107 pass) | PASS 13/13 (BUG-1-2-01 RESOLVED) | 30abeb0 | - |
 | DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | DONE | feature/DEV-1-3-widget-drawer (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 237/237 · e2e @1-3 23 pass/13 skip · 회귀 dash11/11w/12/g01 pass) | PASS 9/9 (BUG-1-3-01 RESOLVED) | dce79ae (impl 4a13d2a, fix 8c1862b) | - |
 | DEV-5-3 | Yes | 설정 › 데이터 관리(JSON 내보내기·가져오기) | DONE | feature/DEV-5-3-data-backup (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 245/245 · e2e @5-3 25 pass/2 skip · g01/set51/set52 pass) | PASS 10/10 | ee51cbc (impl 7478f8e) | - |
-| DEV-G-05 | Yes | Visual Re-skin (DB42): Design_1.md Token · Typography · 전 화면 색/Radius/Shadow 치환 (기능·Layout·Density 불변) | QA | feature/DEV-G-05-reskin | 0/5 | 1/3 | PASS | - | - | - |
+| DEV-G-05 | Yes | Visual Re-skin (DB42): Design_1.md Token · Typography · 전 화면 색/Radius/Shadow 치환 (기능·Layout·Density 불변) | QA | feature/DEV-G-05-reskin | 0/5 | 1/3 | DONE | - | - | - |
 
 ## 실행 순서 · 의존성 (요약)
 
@@ -859,6 +859,7 @@ Human Checkpoint(Preview 보고, 승인 Gate 아님): DEV-2-3(첫 대표 Vertica
 - **Validation Commands**: `npm run check` · `npm run test:e2e` (axe 포함 Project 3종) · 위 AC01 grep · `npm run build && grep -rE "fonts.googleapis|fonts.gstatic|cdn" dist index.html`
 - **Technical Risk**: 대비 부족(Slate/Mist/Primary on Badge) · 폰트 교체로 Text 폭 변화에 의한 Layout Wrap · `text-canvas`/`bg-canvas` 의미 분리(Canvas=Page, Paper=Surface) 누락.
 - **Implementation Hint (dev-lead L2)**: `bg-canvas`(표면용)→`bg-paper`, `text-canvas`→`text-paper`, `bg-ink`(Primary 버튼)→`bg-primary`(Dark 버튼만 `bg-ink`), `text-text/NN`→`text-slate`, `bg-text`→`bg-ink`, `red-600`→`now` Token, `bg-black/NN`→`bg-ink/40`, Widget/KPI Card=`bg-paper border border-border shadow-card`.
+- Evidence (Final, 2026-12-09): BUG-G-05-01/02 RESOLVED(main c8d47b2, PR #4) · QA-G-05-01~08 DONE · QA-REG-18 DONE · npm run check exit 0 (Vitest 246/246) -> DONE
 - Evidence (Self Test):
   - `npm run check` -> PASS (vitest 245/245 · build OK) · `npm run test:e2e` 3 project -> 768 pass / 84 skip / 15 fail 중 전부 (a) 테스트의 구 Token 의존(Space Mono/Noto Serif 폰트 기대 · border-red-600 -> selector를 Pretendard/border-now로 갱신, 기능 기대값 불변) (b) 고부하 timeout flaky -> cal21/cal23/g01/mail31 단독 재실행 161 pass / 7 skip / 0 fail. axe(color-contrast 포함) PASS.
   - AC01 grep(하드코딩 Hex/rgb/Tailwind 기본 팔레트/bg-black, src - tokens.css 제외) -> 0 · `grep -rE "fonts.googleapis|fonts.gstatic|cdn" dist index.html` -> 0 · Noto Serif/Space Mono 참조 grep 0 (package.json에서 제거).

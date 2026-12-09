@@ -6,11 +6,11 @@
 - Current Stage: 7 Implementation (Visual Re-skin · DB42)
 - Stage Status: Visual Re-skin 마무리 — DEV-G-05 본체 main 병합(d322ee9, CEO L2: 남은 Minor 2건 BUG-G-05-01/02는 fix/BUG-G-05-visual-polish PR로 분리 · CEO 재검증 npm run check exit 0 · computed style 확인) · 남은 것 = PR Merge → QA Retest(RESOLVED는 qa-tester) → QA-REG-18 Final Regression → Stage 9 Release Gate · 포트폴리오 문서(README · docs/portfolio/) 작성 완료, GitHub 공개는 사용자 승인 대기
 - Level 3 Decisions: 2026-10-16 Platform = Responsive Web (Desktop + Mobile responsive · 현재 Wireframe의 Desktop / Mobile 구조 그대로) · v1 제외 = iOS Native App · Android Native App · 별도 Mobile App / 2026-10-16 Visual = 별도 Final Design 없음 · Wireframe = 구조 / UX / 정책 기준 · DESIGN.md = 구현 Visual Reference 출발점(REFERENCE ONLY) · Screen ID · Navigation · 기능 · Widget · Layout · Product Policy 변경 근거 아님 (같은 날 "Stage 5 ui-designer 진행" 결정을 정정)
-- Active Agent: qa-tester (Coverage)
-- Active Work Unit: DEV-G-05 (Visual Re-skin)
+- Active Agent: dev-lead
+- Active Work Unit: - (Stage 8 FINAL-REGRESSION PASS 대기: CEO Release Gate)
 - Blockers: none
 - Skipped Stages: 1 Discovery — 제품 정의가 Claude Design 문서로 이미 확정됨 · 3 Prioritization — v1 범위가 각 Module Wireframe · IA v5에 확정되어 별도 우선순위 문서 불필요 · 5 Design — 별도 Final Design 산출물을 만들지 않고, Current Wireframe을 구조 / UX 기준으로, docs/design/references/DESIGN.md를 Visual Reference로 사용하여 구현 단계에서 디자인을 적용하기로 사용자 확정(2026-10-16) · Final Design Artifact · design-system.md · final.html 없음 · ui-designer 추가 작업 없음   <!-- 예: "3 Prioritization — 기능 1개". Manifest에는 Skip을 적지 않는다 -->
-- Last Updated: 2026-12-08
+- Last Updated: 2026-12-09
 
 ## Source of Truth
 <!-- 행은 프로젝트에 맞게 자유롭게 추가/분리한다 (예: IA, Dashboard, Dashboard Policy, Calendar, Finance Policy ...).
@@ -60,9 +60,9 @@
 
 - From: dev-lead
 - To: CEO
-- Stage / Work Unit: Stage 8 · FINAL-REGRESSION PASS (main 150f7f2 + docs)
-- Completed IDs: QA-REG-01~17 17/17 DONE · 전체 Case 239/239 DONE · BUG-REG-03~09 (Minor 7건) 전부 RESOLVED (Retry 1/3)
-- Changed Files: zodConfig(jitless) · WidgetDrawer(대비·Esc) · DayView(timeline 키보드 접근) · calendar.test/playwright.config/g01/dash13 spec 안정화
-- Validation / Evidence: npm run check exit 0 (Vitest 245/245, build OK) · e2e 864: 781 pass/84 skip/2 flaky(cal23:29, mail31:44, 단독 PASS) · 미해결 Issue 0
-- Open Issues / Blockers: none · Known Risk = 고부하 시 e2e/Vitest timeout flaky
-- Next Entry Condition: Stage 9 Release Gate (CEO) · Human Acceptance 필요 여부 판단
+- Stage / Work Unit: Stage 8 · FINAL-REGRESSION 재실행 PASS (main c8d47b2 + docs)
+- Completed IDs: DEV-G-05 DONE · BUG-G-05-01/02 RESOLVED · QA-G-05-03/04 DONE · QA-REG-18 DONE · QA-REG-19(Pages smoke) DONE
+- Changed Files: docs/qa-checklist.md · docs/qa-issues.md · docs/development-checklist.md · docs/design/screenshots/reskin/*.png(27장 갱신) · project-state
+- Validation / Evidence: npm run check exit 0 (Vitest 246/246, build OK) · e2e 867: 782 pass/84 skip/1 fail(cal23 desktop timeout, 단독 20 PASS = flaky) · axe 24 PASS · build:pages exit 0 · Pages 로컬/실사이트 첫 화면·메뉴 이동 · sample-backup.json 가져오기 후 데이터 표시 OK(Console error 0)
+- Open Issues / Blockers: 미해결 Critical/Major/Minor 0 · Known Issue KNOWN-PAGES-01(Minor, Pages deep link 404 Console 1건, 비차단) · Known Risk = cal23 간헐 flaky
+- Next Entry Condition: Stage 9 Release Gate (CEO) · push는 CEO
