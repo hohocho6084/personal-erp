@@ -9,7 +9,7 @@
 
 ## 🔗 바로 써보기
 
-**https://hohocho6084.github.io/personal-erp/** (Preview)
+**https://hohocho6084.github.io/personal-erp/**
 
 처음에는 데이터가 비어 있습니다. 샘플 데이터로 보려면:
 1. [sample-backup.json](https://raw.githubusercontent.com/hohocho6084/personal-erp/main/docs/portfolio/sample-backup.json) 다운로드 (링크 우클릭 → 다른 이름으로 저장)
@@ -37,8 +37,8 @@
 ## 진행 현황 (2026-12 기준)
 
 - ✅ 기획(IA · Wireframe 7종 · Policy) → 기술 설계 → 구현(23 Work Unit) → 최종 회귀 검증 PASS
-- ✅ 시각 디자인 교체(Re-skin, DB42) 반영 — 남은 시각 결함 2건은 Issue + PR로 처리 중
-- ⏳ Re-skin 후 최종 회귀 재실행 → Release(사용자 수용 확인 · 호스팅 결정)
+- ✅ 시각 디자인 교체(Re-skin, DB42) — 시각 결함 2건은 [Issue #1](https://github.com/hohocho6084/personal-erp/issues/1) → [PR #4](https://github.com/hohocho6084/personal-erp/pull/4)로 수정
+- ✅ 최종 회귀 재실행 PASS → **v1 Release (2026-12-09, GitHub Pages)**
 - 🔜 후속: Gmail API 연동 · Google Calendar 연동(Phase 2) · 번들 Code Splitting 등 → [기획 요약 §6](docs/portfolio/planning-summary.md#6-남은-개발-영역)
 
 ## 실행

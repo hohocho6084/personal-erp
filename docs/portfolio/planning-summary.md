@@ -43,15 +43,15 @@
 | 기획 · 구조 | 완료 | IA v5 · Wireframe 7종 · Dashboard Policy v2 · Decision Log v5(결정 190건+) |
 | 기술 설계 | 완료 | tech-design(기술 결정 22건 · 가정 25건) · Work Unit 23개 · QA Case 248개 |
 | 구현 | 완료 | 6개 모듈 전체 · 소스 약 14.5k줄 |
-| 최종 회귀 검증 | 완료 (2026-10-20) | QA 239/239 · 결함 26건 전부 해결(Critical 0) · 단위 245/245 · E2E 3 Viewport · axe 접근성 0 |
-| 시각 디자인 교체 | 진행 중 | 새 Visual Reference 반영 완료, 시각 결함 2건 수정 PR 리뷰 중 → 회귀 재실행 |
-| Release | 대기 | 사용자 수용 확인 · 호스팅 방식 결정 |
+| 최종 회귀 검증 | 완료 (2026-10-20 · 재실행 2026-12-09) | QA 239/239 · 결함 26건 전부 해결(Critical 0) · 단위 245/245 · E2E 3 Viewport · axe 접근성 0 |
+| 시각 디자인 교체 | 완료 | 새 Visual Reference 반영 · 시각 결함 2건 PR #4로 수정 · 회귀 재실행 PASS |
+| Release | 완료 (2026-12-09) | 사용자 수용 확인 · GitHub Pages 배포 |
 
 ## 6. 남은 개발 영역
 
 | 영역 | 내용 | 우선순위 |
 |---|---|---|
-| Release 마무리 | Re-skin 회귀 재실행 · 수용 확인 · 정적 호스팅 배포 | 1 (v1) |
+| Pages Deep link 정리 | 하위 주소 직접 접속 시 HTTP 404 Console 1건(화면 정상) | 1 (Minor) |
 | 성능 | 단일 번들 835KB → Route 단위 Code Splitting | 2 (v1 품질) |
 | 테스트 안정성 | 고부하 시 E2E Timing flaky 제거 | 2 (v1 품질) |
 | Gmail API 연동 | OAuth · 동기화 · 본문 Sanitization. UI와 `MailProvider` 경계는 구현됨 | 3 (후속 Integration) |

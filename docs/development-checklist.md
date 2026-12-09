@@ -46,7 +46,7 @@
 | DEV-1-2 | Yes | 대시보드 편집 모드(드래그·리사이즈·메뉴·초기화·저장·모바일) | DONE | feature/DEV-1-2-edit-mode (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 229/229 · e2e @1-2 21 pass/15 skip · 회귀 dash11/11w/g01 107 pass) | PASS 13/13 (BUG-1-2-01 RESOLVED) | 30abeb0 | - |
 | DEV-1-3 | Yes | 위젯 추가 Drawer · Size Preview · Drag/Click Add | DONE | feature/DEV-1-3-widget-drawer (merged, deleted) | 0/5 | 1/3 | PASS (check · vitest 237/237 · e2e @1-3 23 pass/13 skip · 회귀 dash11/11w/12/g01 pass) | PASS 9/9 (BUG-1-3-01 RESOLVED) | dce79ae (impl 4a13d2a, fix 8c1862b) | - |
 | DEV-5-3 | Yes | 설정 › 데이터 관리(JSON 내보내기·가져오기) | DONE | feature/DEV-5-3-data-backup (merged, deleted) | 0/5 | 0/3 | PASS (check · vitest 245/245 · e2e @5-3 25 pass/2 skip · g01/set51/set52 pass) | PASS 10/10 | ee51cbc (impl 7478f8e) | - |
-| DEV-G-05 | Yes | Visual Re-skin (DB42): Design_1.md Token · Typography · 전 화면 색/Radius/Shadow 치환 (기능·Layout·Density 불변) | QA | feature/DEV-G-05-reskin | 0/5 | 1/3 | DONE | - | - | - |
+| DEV-G-05 | Yes | Visual Re-skin (DB42): Design_1.md Token · Typography · 전 화면 색/Radius/Shadow 치환 (기능·Layout·Density 불변) | DONE | feature/DEV-G-05-reskin (merged d322ee9) + fix/BUG-G-05-visual-polish (PR #4, merged c8d47b2) | 0/5 | 1/3 | PASS (check · vitest 246/246 · e2e 867: 782 pass/84 skip/1 flaky cal23 단독 PASS · axe 0) | PASS 8/8 (BUG-G-05-01/02 RESOLVED) | c8d47b2 (impl 8775b94 · fix f024fd2) | - |
 
 ## 실행 순서 · 의존성 (요약)
 

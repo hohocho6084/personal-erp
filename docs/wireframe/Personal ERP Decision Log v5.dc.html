@@ -222,5 +222,10 @@ a{color:#2a78d6}a:hover{color:#1b5599}
 </div>
 </section>
 </x-dc>
+<div class="box" id="retrospective-v1"><h6>Retrospective v1 · 2026-12-09</h6>
+<p><b>결과</b> v1 Released(GitHub Pages Preview → Release). 6 모듈 · DEV 23개 · QA Case 249개 · 결함 28건 해결(Critical 0 · Major 2) · Vitest 246 · e2e 867(3 Viewport) · axe 0. 기간 10-16 기획 확정 → 10-20 Final Regression PASS → 10-26 Visual Re-skin(DB42) → 12-09 Release.</p>
+<p><b>잘 된 것</b> ① L1/L2 자동 결정 + L3만 사용자 질문 → 사용자 Gate 4회(Platform · Visual · 공개 · Release)로 진행 ② Source of Truth Manifest로 OLD 문서 기준 구현 0 ③ QA 분리 + computed style 측정으로 스크린샷으로는 놓칠 결함(Tailwind 우선순위) 검출 ④ Harness 덕분에 에이전트 API 오류 중단 후에도 손실 없이 재개.</p>
+<p><b>문제</b> ① 고부하 e2e Timing flaky가 반복(BUG-REG-06/07 해결 후에도 cal23 간헐) ② 서브에이전트가 비동기로만 실행되어 "동기 의존 호출" 규칙을 CEO가 완료 알림 대기로 대체 ③ Checklist 칸 오기(DEV-G-05 Status 칸)를 CEO 검증에서 발견 → 정정 ④ 운영 빌드 Seed 부재로 Preview 첫 화면이 빈 상태 → 샘플 백업 파일로 보완.</p>
+<p><b>개선</b> ① e2e 병렬도 축소 또는 Timing 의존 spec 재설계(Issue 후보) ② Stage Close 시 CEO가 Checklist Status 칸을 명시 확인 ③ 후속 우선순위: Code Splitting(#3) → Gmail 연동(#2, 보안 정책 L3 선행) → Pages deep link 404 정리(KNOWN-PAGES-01) → Google Calendar(Phase 2).</p></div>
 </body>
 </html>
